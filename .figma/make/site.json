@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore Julie Manceau's intimate portfolio showcasing her game design projects, CV, and contact information, presented like a personal diary.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
