@@ -33,7 +33,7 @@ body {
 /* ── Card pin dot ── */
 .card-pin {
   position: absolute;
-  top: -7px;
+  top: -12px;
   left: 50%;
   transform: translateX(-50%);
   width: 14px;
@@ -41,7 +41,7 @@ body {
   border-radius: 50%;
   background: #d4cfc4;
   border: 2.5px solid #faf9f4;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.22);
   z-index: 10;
 }
 
@@ -123,9 +123,13 @@ body {
 .font-script  { font-family: 'Dancing Script', cursive; }
 
 /* ── Highlight underline ── */
-.hl-yellow { background: linear-gradient(transparent 60%, rgba(245,200,50,0.55) 60%); }
-.hl-pink   { background: linear-gradient(transparent 60%, rgba(240,150,170,0.5) 60%); }
-.hl-green  { background: linear-gradient(transparent 60%, rgba(120,180,80,0.4) 60%); }
+.hl-yellow { background: linear-gradient(transparent 62%, rgba(245,200,50,0.55) 62%); }
+.hl-pink   { background: linear-gradient(transparent 62%, rgba(240,150,170,0.5) 62%); }
+.hl-green  { background: linear-gradient(transparent 62%, rgba(120,180,80,0.4) 62%); }
+
+/* ── Font helpers ── */
+.font-display { font-family: 'Abril Fatface', serif; }
+.font-script  { font-family: 'Dancing Script', cursive; font-weight: 700; }
 
 /* ── Form ── */
 .form-input {
