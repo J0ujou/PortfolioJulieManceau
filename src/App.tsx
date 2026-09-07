@@ -224,6 +224,7 @@ function ProfilePage() {
         <div className="card px-8 py-7 relative" style={rot(0)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 56, top: -8, right: 48, transform: "rotate(4deg)" }}/>
+          <div className="tape-coral absolute" style={{ width: 44, top: -8, left: 36, transform: "rotate(-5deg)" }}/>
           <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05 }}>
             <span style={{ color: "#1c1a16" }}>Game Design </span>
             <span style={{ color: "#3d5525" }}>Portfolio</span>
@@ -238,6 +239,8 @@ function ProfilePage() {
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(1)}>
           <div className="card-pin"/>
+          <div className="tape-blue absolute" style={{ width: 60, top: -8, right: 70, transform: "rotate(-3deg)" }}/>
+          <div className="tape-green absolute" style={{ width: 40, top: -8, left: 80, transform: "rotate(6deg)" }}/>
           <div className="grid md:grid-cols-[200px_1fr] gap-8 items-start">
             <div>
               <div className="relative">
@@ -268,6 +271,8 @@ function ProfilePage() {
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(2)}>
           <div className="card-pin"/>
+          <div className="tape-pink absolute" style={{ width: 52, top: -8, left: 44, transform: "rotate(-4deg)" }}/>
+          <div className="tape-yellow absolute" style={{ width: 40, top: -8, right: 60, transform: "rotate(3deg)" }}/>
           <div className="font-script mb-0.5" style={{ color: "#d090a0", fontSize: "1rem" }}>en dehors du jeu</div>
           <h2 className="font-display mb-6" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>
             Hobbies &amp; <span style={{ color: "#3d5525" }}>inspirations</span>
@@ -291,6 +296,7 @@ function ProfilePage() {
         <div className="card p-8 relative" style={rot(3)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 64, top: -8, left: 60, transform: "rotate(-3deg)" }}/>
+          <div className="tape-purple absolute" style={{ width: 48, top: -8, right: 50, transform: "rotate(5deg)" }}/>
           <div className="font-script mb-0.5" style={{ color: "#5a7a40", fontSize: "1rem" }}>mon parcours</div>
           <h2 className="font-display mb-6" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Expérience</h2>
           <div className="space-y-5">
@@ -330,6 +336,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
         <div className="card px-8 py-7 relative" style={rot(0)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 60, top: -8, right: 56, transform: "rotate(3deg)" }}/>
+          <div className="tape-coral absolute" style={{ width: 44, top: -8, left: 48, transform: "rotate(-4deg)" }}/>
           <div className="font-script mb-1" style={{ color: "#7a8a70", fontSize: "1rem" }}>mes travaux</div>
           <h1 className="font-display mb-3" style={{ fontSize: "clamp(2.5rem,6vw,4rem)", color: "#1c1a16" }}>Projets</h1>
           <p className="text-sm mb-5" style={{ color: "#5a5550" }}>De l'écran au carton — chaque jeu, sa mécanique et son pourquoi.</p>
@@ -364,6 +371,13 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               onClick={() => onSelectProject(proj.id)}
             >
               <div className="card-pin"/>
+              {[
+                <div key="t" className="tape-blue absolute" style={{ width: 50, top: -8, left: 40, transform: "rotate(-3deg)" }}/>,
+                <div key="t" className="tape-pink absolute" style={{ width: 44, top: -8, right: 44, transform: "rotate(4deg)" }}/>,
+                <div key="t" className="tape-green absolute" style={{ width: 52, top: -8, left: 50, transform: "rotate(-5deg)" }}/>,
+                <div key="t" className="tape-yellow absolute" style={{ width: 46, top: -8, right: 38, transform: "rotate(3deg)" }}/>,
+                <div key="t" className="tape-purple absolute" style={{ width: 48, top: -8, left: 42, transform: "rotate(-4deg)" }}/>,
+              ][i % 5]}
               <div className="p-5 pb-3">
                 <div className="text-xs font-semibold" style={{ color: "#a0a898" }}>{proj.num}</div>
               </div>
@@ -404,6 +418,7 @@ function ContactPage() {
         <div className="card px-8 py-7 relative" style={rot(0)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 52, top: -8, right: 40, transform: "rotate(5deg)" }}/>
+          <div className="tape-blue absolute" style={{ width: 46, top: -8, left: 50, transform: "rotate(-4deg)" }}/>
           <div className="font-script mb-1" style={{ color: "#7a8a70", fontSize: "1rem" }}>restons en contact</div>
           <h1 className="font-display mb-2" style={{ fontSize: "clamp(2rem,5vw,3.5rem)", color: "#1c1a16" }}>Travaillons ensemble</h1>
           <p className="text-sm" style={{ color: "#5a5550" }}>Un projet de jeu ? Décrivez-le, je réponds sous 48h.</p>
@@ -414,6 +429,7 @@ function ContactPage() {
         <div className="pt-4">
           <div className="card p-8 relative" style={rot(1)}>
             <div className="tape-yellow absolute" style={{ width: 68, top: -8, left: 24, transform: "rotate(-2deg)" }}/>
+            <div className="tape-coral absolute" style={{ width: 44, top: -8, right: 32, transform: "rotate(4deg)" }}/>
             {sent ? (
               <div className="text-center py-12">
                 <div className="flex justify-center mb-4"><StarSolid size={40} color="#f0c840"/></div>
@@ -455,6 +471,7 @@ function ContactPage() {
           <div className="pt-4">
             <div className="card-sm p-6 relative" style={rot(2)}>
               <div className="card-pin"/>
+              <div className="tape-green absolute" style={{ width: 42, top: -8, left: 30, transform: "rotate(-3deg)" }}/>
               <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>directement</div>
               <div className="space-y-3">
                 {[{label:"Email",value:"julie.manceau@atelier-ludo.fr"},{label:"Basée à",value:"Paris, France"},{label:"Disponible",value:"Freelance & collaborations"}].map(item=>(
@@ -469,6 +486,7 @@ function ContactPage() {
           <div className="pt-4">
             <div className="card-sm p-6 relative" style={rot(3)}>
               <div className="card-pin"/>
+              <div className="tape-purple absolute" style={{ width: 46, top: -8, right: 28, transform: "rotate(5deg)" }}/>
               <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>ailleurs</div>
               <div className="space-y-2">
                 {[{label:"LinkedIn",value:"linkedin.com/in/juliemanceau"},{label:"itch.io",value:"@julie.gd"}].map(item=>(

@@ -72,6 +72,58 @@ body {
   );
   z-index: 5;
 }
+.tape-coral {
+  position: absolute;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(230,110,90,0.6) 0px,
+    rgba(230,110,90,0.6) 4px,
+    rgba(245,150,130,0.4) 4px,
+    rgba(245,150,130,0.4) 8px
+  );
+  z-index: 5;
+}
+.tape-blue {
+  position: absolute;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(100,160,210,0.6) 0px,
+    rgba(100,160,210,0.6) 4px,
+    rgba(140,190,230,0.4) 4px,
+    rgba(140,190,230,0.4) 8px
+  );
+  z-index: 5;
+}
+.tape-green {
+  position: absolute;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(90,160,110,0.6) 0px,
+    rgba(90,160,110,0.6) 4px,
+    rgba(130,190,140,0.4) 4px,
+    rgba(130,190,140,0.4) 8px
+  );
+  z-index: 5;
+}
+.tape-pink {
+  position: absolute;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(220,130,160,0.6) 0px,
+    rgba(220,130,160,0.6) 4px,
+    rgba(240,160,185,0.4) 4px,
+    rgba(240,160,185,0.4) 8px
+  );
+  z-index: 5;
+}
 
 /* ── Nav pills ── */
 .nav-pill {
