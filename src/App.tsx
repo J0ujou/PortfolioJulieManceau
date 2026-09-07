@@ -224,7 +224,6 @@ function ProfilePage() {
         <div className="card px-8 py-7 relative" style={rot(0)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 56, top: -8, right: 48, transform: "rotate(4deg)" }}/>
-          <div className="font-script mb-1" style={{ color: "#c8b040", fontSize: "1.1rem" }}>portfolio</div>
           <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05 }}>
             <span style={{ color: "#1c1a16" }}>Game Design </span>
             <span style={{ color: "#3d5525" }}>Portfolio</span>
@@ -247,13 +246,13 @@ function ProfilePage() {
                   <div className="font-display text-4xl mb-2" style={{ color: "#3d3530" }}>JM</div>
                   <div className="font-script text-sm mb-3" style={{ color: "#7a7060" }}>ton portrait</div>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
-                  <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "1rem" }}>Julie Manceau</div>
-                  <div className="text-xs mt-1" style={{ color: "#7a7060" }}>Game Designer · Paris</div>
+                  <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
+                  <div className="text-xs mt-1" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
                 </div>
               </div>
             </div>
             <div>
-              <div className="font-script mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>Mais qui ça ?</div>
+              <div className="font-script mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>Mais qui est-ce ?</div>
               <h2 className="font-display mb-4" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)", color: "#1c1a16" }}>Salut, moi c'est Julie</h2>
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: "#3a3830" }}>
                 <p>Je <span className="hl-green">conçois des mécaniques</span>, j'<span className="hl-yellow">équilibre des économies</span> et je <span className="hl-pink">prototyppe beaucoup</span>. Mon obsession : qu'un jeu reste <span className="hl-yellow">lisible sans jamais perdre sa profondeur</span>.</p>
