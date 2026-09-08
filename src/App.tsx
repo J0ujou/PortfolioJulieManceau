@@ -1,4 +1,5 @@
 import { useState } from "react";
+import cvPdf from "./imports/CV_Manceau_Julie_Game_Design.pdf?url";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Bénévolat";
@@ -101,6 +102,15 @@ const PROJECTS = [
     tags: ["Stratégie", "PC", "Équipe 4", "Prototype"],
     img: "https://images.unsplash.com/photo-1617850332221-2c039479d407?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Notion GDD", "Miro", "Figma"] },
+  { id: 5, num: "N°06", title: "Fantômes de Pixels",       category: "Jeux vidéo", year: "2024",
+    type: "Platformer / Exploration · PC (Game Jam)",
+    tagline: "Et si la mort n'était qu'une autre façon de jouer ?",
+    desc: "Jeu de plateformes où l'on incarne le fantôme d'un ancien joueur ayant échoué à finir le niveau. Le plateau est parsemé des traces des runs précédents — erreurs et victoires partielles deviennent des indices.",
+    challenge: "Transformer l'échec en mécanique de jeu positive. Chaque mort doit apporter une information concrète au joueur suivant, sans rendre le jeu trop facile.",
+    result: "Réalisé en 48h lors de la Global Game Jam 2024. 1er prix « Mécanique originale » parmi 23 équipes. Disponible sur itch.io.",
+    tags: ["Platformer", "PC", "Game Jam", "48h"],
+    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700&h=400&fit=crop&auto=format",
+    tools: ["Unity", "Aseprite", "GitHub"] },
   { id: 4, num: "N°05", title: "Ludobiblio",              category: "Bénévolat", year: "2022–23",
     type: "Bénévolat · Médiathèque de Paris 13e",
     tagline: "Rendre les jeux de plateau accessibles à tous.",
@@ -123,11 +133,31 @@ const HOBBIES = [
   { emoji: "🌿", label: "Botanique",               note: "herbier, plantes rares, potager urbain" },
 ];
 const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Level design","UX"];
+
+const TOOLS = [
+  { label: "Unreal",      bg: "#1a1a1a", color: "#fff",    abbr: "UE"  },
+  { label: "Unity",       bg: "#000",    color: "#fff",    abbr: "U"   },
+  { label: "Photoshop",   bg: "#001e36", color: "#31a8ff", abbr: "Ps"  },
+  { label: "Illustrator", bg: "#330000", color: "#ff9a00", abbr: "Ai"  },
+  { label: "InDesign",    bg: "#49021f", color: "#ff3366", abbr: "Id"  },
+  { label: "Miro",        bg: "#ffd02f", color: "#050038", abbr: "Mi"  },
+  { label: "GitHub",      bg: "#24292e", color: "#fff",    abbr: "GH"  },
+  { label: "Word",        bg: "#2b579a", color: "#fff",    abbr: "W"   },
+  { label: "Excel",       bg: "#217346", color: "#fff",    abbr: "X"   },
+  { label: "PowerPoint",  bg: "#d24726", color: "#fff",    abbr: "PP"  },
+];
+
+const FORMATIONS = [
+  { year: "2024 —",   role: "Études de Game Design — BRASSART",       note: "Aix-en-Provence · Game Design, Level Design, Narrative Design, Unity & Unreal." },
+  { year: "2021–24",  role: "Bac Général Mention Très bien",           note: "Lycée Monté Cristo · Allauch · Numérique, Maths, Physique." },
+  { year: "2017–21",  role: "DNB Mention Très bien",                   note: "Collège privé Sévigné · Marseille." },
+];
 const CV_ITEMS = [
-  { year: "2024 —", role: "Game Designer — Atelier Ludo",        note: "Systèmes de jeu, écriture narrative, prototypage papier et numérique." },
-  { year: "2022–24", role: "Game Designer Jr. — Studio Éclipse", note: "2 titres mobiles, rédaction GDD, tests utilisateurs." },
-  { year: "2021–22", role: "Stagiaire — Méridien Games",          note: "Balancing économique, création de niveaux, documentation." },
-  { year: "2019–22", role: "Formation — Gobelins, Paris",         note: "Création de jeux vidéo & interactifs. Diplômée avec mention." },
+  { year: "2026",     role: "Contrat Saisonnier — Protection Incendie", note: "Allauch · Surveillance zone naturelle, communication radio, travail d'équipe." },
+  { year: "2024 —",   role: "Game Jam",                                 note: "Développement de jeu vidéo ou plateau, seule ou en équipe, thème imposé (2–3 jours)." },
+  { year: "2024 —",   role: "Workshop — BRASSART",                      note: "Aix-en-Provence · Conception et développement d'un jeu vidéo sur cahier des charges en temps limité (~1 mois)." },
+  { year: "2022",     role: "Stage — Programmation Python",             note: "Epitech · Marseille · Initiation au langage Python." },
+  { year: "2021",     role: "Stage de 3e — Observation",               note: "Architecte / cheffe de projet en milieu médical · Marseille · Gestion de projets simultanés." },
 ];
 
 // ── Floating decorations (scattered) ─────────────────────────────────────────
@@ -291,14 +321,52 @@ function ProfilePage() {
         </div>
       </div>
 
-      {/* CV card */}
+      {/* Tools/Skills card */}
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(3)}>
+          <div className="card-pin"/>
+          <div className="tape-blue absolute" style={{ width: 54, top: -8, left: 48, transform: "rotate(-3deg)" }}/>
+          <div className="tape-coral absolute" style={{ width: 40, top: -8, right: 56, transform: "rotate(4deg)" }}/>
+          <div className="font-script mb-0.5" style={{ color: "#d090a0", fontSize: "1rem" }}>boîte à outils</div>
+          <h2 className="font-display mb-6" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Compétences</h2>
+          <div className="flex flex-wrap gap-3 mb-6">
+            {TOOLS.map(t => (
+              <div key={t.label} className="flex flex-col items-center gap-1.5">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm"
+                  style={{ background: t.bg, color: t.color, fontFamily: "'Inter', sans-serif", letterSpacing: "0.01em" }}>
+                  {t.abbr}
+                </div>
+                <span className="text-xs" style={{ color: "#7a7570" }}>{t.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="w-full h-px mb-5" style={{ background: "#e8e4da" }}/>
+          <div className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#a0a898" }}>Compétences transversales</div>
+          <div className="flex flex-wrap gap-2">{SKILLS.map(s=><span key={s} className="skill-tag">{s}</span>)}</div>
+        </div>
+      </div>
+
+      {/* CV card */}
+      <div className="pt-4">
+        <div className="card p-8 relative" style={rot(4)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 64, top: -8, left: 60, transform: "rotate(-3deg)" }}/>
           <div className="tape-purple absolute" style={{ width: 48, top: -8, right: 50, transform: "rotate(5deg)" }}/>
           <div className="font-script mb-0.5" style={{ color: "#5a7a40", fontSize: "1rem" }}>mon parcours</div>
-          <h2 className="font-display mb-6" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Expérience</h2>
+          <h2 className="font-display mb-2" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Formation</h2>
+          <div className="space-y-4 mb-7">
+            {FORMATIONS.map((item,i)=>(
+              <div key={i} className="flex gap-4 items-start">
+                <div className="text-xs font-semibold flex-shrink-0 mt-0.5 w-16 text-right" style={{ color: "#a0a898" }}>{item.year}</div>
+                <div className="w-px self-stretch mx-1" style={{ background: "#e0ddd4" }}/>
+                <div>
+                  <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{item.role}</div>
+                  <div className="text-xs mt-0.5" style={{ color: "#7a7570" }}>{item.note}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <h2 className="font-display mb-4" style={{ fontSize: "clamp(1.4rem,3vw,1.9rem)", color: "#1c1a16" }}>Expérience professionnelle</h2>
           <div className="space-y-5">
             {CV_ITEMS.map((item,i)=>(
               <div key={i} className="flex gap-4 items-start">
@@ -312,7 +380,7 @@ function ProfilePage() {
             ))}
           </div>
           <div className="mt-6">
-            <a href="#" className="text-sm font-medium" style={{ color: "#5a7a40" }}>↓ Télécharger le CV complet (PDF)</a>
+            <a href={cvPdf} download="CV_Manceau_Julie_Game_Design.pdf" className="text-sm font-medium" style={{ color: "#5a7a40" }}>↓ Télécharger le CV complet (PDF)</a>
           </div>
         </div>
       </div>
@@ -474,7 +542,11 @@ function ContactPage() {
               <div className="tape-green absolute" style={{ width: 42, top: -8, left: 30, transform: "rotate(-3deg)" }}/>
               <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>directement</div>
               <div className="space-y-3">
-                {[{label:"Email",value:"julie.manceau@atelier-ludo.fr"},{label:"Basée à",value:"Paris, France"},{label:"Disponible",value:"Freelance & collaborations"}].map(item=>(
+                {[
+                  {label:"Email",value:"julie12manceau@gmail.com"},
+                  {label:"Basée à",value:"Bouches-du-Rhône, France"},
+                  {label:"Disponible",value:"Recherche de stage (validation diplôme Game Design), bénévolat & autres projets"},
+                ].map(item=>(
                   <div key={item.label}>
                     <div className="text-xs font-semibold mb-0.5" style={{ color: "#a0a898" }}>{item.label}</div>
                     <div className="text-sm font-medium" style={{ color: "#1c1a16" }}>{item.value}</div>
@@ -489,10 +561,14 @@ function ContactPage() {
               <div className="tape-purple absolute" style={{ width: 46, top: -8, right: 28, transform: "rotate(5deg)" }}/>
               <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>ailleurs</div>
               <div className="space-y-2">
-                {[{label:"LinkedIn",value:"linkedin.com/in/juliemanceau"},{label:"itch.io",value:"@julie.gd"}].map(item=>(
+                {[
+                  {label:"LinkedIn",value:"Julie Manceau",href:"https://www.linkedin.com/in/juliemanceau/"},
+                  {label:"itch.io",value:"J0ujou",href:"https://j0ujou.itch.io"},
+                ].map(item=>(
                   <div key={item.label}>
                     <div className="text-xs font-semibold mb-0.5" style={{ color: "#a0a898" }}>{item.label}</div>
-                    <div className="text-sm font-medium" style={{ color: "#3d5525" }}>{item.value}</div>
+                    <a href={item.href} target="_blank" rel="noopener noreferrer"
+                      className="text-sm font-medium hover:underline" style={{ color: "#3d5525" }}>{item.value}</a>
                   </div>
                 ))}
               </div>
