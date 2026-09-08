@@ -125,12 +125,27 @@ const PROJECTS = [
 const CATEGORIES: Category[] = ["Tous", "Jeux vidéo", "Jeux de société", "Bénévolat"];
 
 const HOBBIES = [
-  { emoji: "🎲", label: "Jeux de société",         note: "éurogames, jeux à l'ancienne, prototypes maison" },
-  { emoji: "✂️", label: "Prototypage cartonné",    note: "découpé, collé, testé à la maison" },
-  { emoji: "📷", label: "Photographie de plateau", note: "figer le matériel en belle lumière" },
-  { emoji: "📚", label: "BD franco-belges",         note: "narration visuelle et rythme" },
-  { emoji: "🥾", label: "Randonnée",               note: "les meilleures idées marchent avec moi" },
-  { emoji: "🌿", label: "Botanique",               note: "herbier, plantes rares, potager urbain" },
+  {
+    emoji: "✏️",
+    label: "Le dessin",
+    short: "Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs.",
+    full: "Cela a toujours fait partie de ma vie. Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs. Il m'arrive de dessiner pour le loisir ou même lors de projets en tant qu'autodidacte. Cela m'apprend à explorer le côté création visuelle d'un projet et de comprendre leur manière de travailler.",
+    hl: ["création visuelle", "autodidacte"],
+  },
+  {
+    emoji: "🎢",
+    label: "Les parcs d'attractions",
+    short: "Un lien fort avec la création et l'immersion — penser pour le visiteur, c'est penser pour le joueur.",
+    full: "Il y a un lien fort avec la création et l'immersion. Que cela soit des décors thématiques, le lore des attractions, les files d'attente, et même les sensations qu'elles me procurent, je ne me sentirai jamais mieux ailleurs que dans un endroit coupé du présent qui offre à tout le monde une pause et un moment de bonheur. Cette passion m'inspire énormément : chaque décor, chaque réflexion qu'un scénographe a effectuée pour embellir le parc, c'est exactement la réflexion que doit avoir un game designer. Penser pour le visiteur, c'est comme penser pour le joueur. Le feeling, l'immersion : là est le plus important.",
+    hl: ["immersion", "feeling", "penser pour le joueur"],
+  },
+  {
+    emoji: "🎬",
+    label: "Le montage",
+    short: "Raconter une expérience personnelle à travers les images, le son et le montage.",
+    full: "Le souvenir est une des choses les plus importantes à mes yeux. Pour les conserver, je réalise avec mon meilleur ami des montages de vlogs de séjours en vacances. Raconter une expérience personnelle à travers les images, le son et le montage permet de redécouvrir les souvenirs d'une autre manière.",
+    hl: ["images, le son et le montage", "redécouvrir les souvenirs"],
+  },
 ];
 const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Level design","UX"];
 
@@ -244,6 +259,50 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
   );
 }
 
+// ── Hobbies Card (expandable) ─────────────────────────────────────────────────
+function HobbiesCard() {
+  const [expanded, setExpanded] = useState<Record<string,boolean>>({});
+  const toggle = (label: string) => setExpanded(prev => ({ ...prev, [label]: !prev[label] }));
+  return (
+    <div className="pt-4">
+      <div className="card p-8 relative" style={rot(2)}>
+        <div className="card-pin"/>
+        <div className="tape-pink absolute" style={{ width: 52, top: -8, left: 44, transform: "rotate(-4deg)" }}/>
+        <div className="tape-yellow absolute" style={{ width: 40, top: -8, right: 60, transform: "rotate(3deg)" }}/>
+        <div className="font-script mb-0.5" style={{ color: "#d090a0", fontSize: "1rem" }}>en dehors du jeu</div>
+        <h2 className="font-display mb-2" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>
+          Hobbies &amp; <span style={{ color: "#3d5525" }}>inspirations</span>
+        </h2>
+        <p className="text-sm mb-6" style={{ color: "#7a7570" }}>
+          Au-delà de la passion pour la création de projets ludiques, <span className="hl-yellow">d'autres passions nourrissent ma créativité</span> et ma façon d'aborder le Game Design.
+        </p>
+        <div className="space-y-5">
+          {HOBBIES.map(h => {
+            const open = !!expanded[h.label];
+            return (
+              <div key={h.label} className="rounded-2xl p-4" style={{ background: "#f5f2e8" }}>
+                <div className="flex items-center gap-3 mb-2">
+                  <HobbyIcon emoji={h.emoji}/>
+                  <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{h.label}</div>
+                </div>
+                <p className="text-sm leading-relaxed" style={{ color: "#5a5550" }}>
+                  {open ? h.full : h.short}
+                </p>
+                <button
+                  onClick={() => toggle(h.label)}
+                  className="mt-2 text-xs font-semibold"
+                  style={{ color: "#5a7a40", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+                  {open ? "▲ Réduire" : "▼ Lire la suite"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── Profile Page ──────────────────────────────────────────────────────────────
 function ProfilePage() {
   return (
@@ -288,38 +347,19 @@ function ProfilePage() {
               <div className="font-script mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>Mais qui est-ce ?</div>
               <h2 className="font-display mb-4" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)", color: "#1c1a16" }}>Salut, moi c'est Julie</h2>
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: "#3a3830" }}>
-                <p>Je <span className="hl-green">conçois des mécaniques</span>, j'<span className="hl-yellow">équilibre des économies</span> et je <span className="hl-pink">prototyppe beaucoup</span>. Mon obsession : qu'un jeu reste <span className="hl-yellow">lisible sans jamais perdre sa profondeur</span>.</p>
-                <p>J'aime les <span className="hl-yellow">boucles courtes</span>, le <span className="hl-pink">feedback clair</span> et les playtests qui remettent tout le monde sur les rails.</p>
+                <p>Je suis actuellement en <span className="hl-yellow">dernière année d'un cursus de 3 ans</span> dans une école de Game Design : <span className="hl-green">BRASSART Aix-en-Provence</span>.</p>
+                <p>De nature curieuse, j'ai toujours été intéressée par l'origine de toute chose, même jusqu'aux étymologies, et à comment elles ont été créées. C'est pour cela que le <span className="hl-pink">Game Design est devenu une mine d'or</span> : c'est ici que l'on découvre les déroulés de création de tellement de domaines.</p>
+                <p>Ce cursus m'a permis de développer un attrait pour la <span className="hl-yellow">gestion de projet, la PAO</span> et toutes réflexions concernant la <span className="hl-green">Direction Artistique, l'UI/UX et le Level design</span>.</p>
+                <p>Tout m'intéresse — je suis une personne <span className="hl-pink">polyvalente</span> et toujours prête à apprendre de nouvelles choses et découvrir de nouveaux univers.</p>
+                <p className="font-medium" style={{ color: "#3d5525" }}>Je suis actuellement à la recherche d'un <span className="hl-yellow">stage de 2 à 6 mois</span> en Game Design à partir de <span className="hl-pink">juillet 2027</span>.</p>
               </div>
-              <div className="flex flex-wrap gap-2 mt-5">{SKILLS.map(s=><span key={s} className="skill-tag">{s}</span>)}</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Hobbies card */}
-      <div className="pt-4">
-        <div className="card p-8 relative" style={rot(2)}>
-          <div className="card-pin"/>
-          <div className="tape-pink absolute" style={{ width: 52, top: -8, left: 44, transform: "rotate(-4deg)" }}/>
-          <div className="tape-yellow absolute" style={{ width: 40, top: -8, right: 60, transform: "rotate(3deg)" }}/>
-          <div className="font-script mb-0.5" style={{ color: "#d090a0", fontSize: "1rem" }}>en dehors du jeu</div>
-          <h2 className="font-display mb-6" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>
-            Hobbies &amp; <span style={{ color: "#3d5525" }}>inspirations</span>
-          </h2>
-          <div className="space-y-4">
-            {HOBBIES.map(h=>(
-              <div key={h.label} className="flex items-start gap-4">
-                <HobbyIcon emoji={h.emoji}/>
-                <div>
-                  <div className="font-semibold text-sm mb-0.5" style={{ color: "#1c1a16" }}>{h.label}</div>
-                  <div className="text-sm" style={{ color: "#7a7570" }}>{h.note}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <HobbiesCard />
 
       {/* Tools/Skills card */}
       <div className="pt-4">
