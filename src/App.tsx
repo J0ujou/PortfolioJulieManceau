@@ -324,7 +324,12 @@ function WazaProjectContent({ details, tags, tools }: {
               className={`rounded-2xl overflow-hidden p-2 ${index === 0 ? "sm:col-span-2" : ""}`}
               style={{ background: "#f0ece2" }}
             >
-              <img src={image.src} alt={image.alt} className="w-full aspect-[4/3] object-contain rounded-xl" />
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="w-full aspect-[4/3] object-contain rounded-xl"
+                style={image.src === wazaKeyArt ? { width: 47, height: 35 } : undefined}
+              />
               <figcaption className="text-xs px-2 pt-2 pb-1" style={{ color: "#7a7060" }}>{image.alt}</figcaption>
             </figure>
           ))}
