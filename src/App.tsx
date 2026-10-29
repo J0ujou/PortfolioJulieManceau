@@ -1,5 +1,6 @@
 import { useState } from "react";
 import cvPdf from "./imports/CV_Manceau_Julie_Game_Design.pdf?url";
+import julieBird from "./imports/julie-bird.png";
 import characterOne from "./imports/decorations/character-1.png";
 import characterTwo from "./imports/decorations/character-2.png";
 import characterThree from "./imports/decorations/character-3.png";
@@ -10,14 +11,14 @@ import doodleStarburst from "./imports/decorations/doodle-starburst.png";
 import doodleSun from "./imports/decorations/doodle-sun.png";
 
 type Tab = "profil" | "projets" | "contact";
-type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Bénévolat";
+type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
 
 // ── Category ambiance ─────────────────────────────────────────────────────────
 const AMBIANCE: Record<Category, { bg: string; star: string; deco: string; accent: string }> = {
   "Tous":           { bg: "#8c9e7e", star: "#f0c840", deco: "rgba(30,50,20,0.35)",  accent: "#3d5525" },
   "Jeux vidéo":     { bg: "#7a9494", star: "#80d8d0", deco: "rgba(20,60,60,0.3)",   accent: "#2a5548" },
   "Jeux de société":{ bg: "#9a9a6c", star: "#f5d060", deco: "rgba(50,50,10,0.35)",  accent: "#4a5018" },
-  "Bénévolat":      { bg: "#9e8a74", star: "#f0a870", deco: "rgba(60,35,15,0.35)",  accent: "#5a3820" },
+  "Annexe":         { bg: "#9e8a74", star: "#f0a870", deco: "rgba(60,35,15,0.35)",  accent: "#5a3820" },
 };
 
 // ── Card rotations ─────────────────────────────────────────────────────────────
@@ -119,7 +120,7 @@ const PROJECTS = [
     tags: ["Platformer", "PC", "Game Jam", "48h"],
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Aseprite", "GitHub"] },
-  { id: 4, num: "N°05", title: "Ludobiblio",              category: "Bénévolat", year: "2022–23",
+  { id: 4, num: "N°05", title: "Ludobiblio",              category: "Annexe", year: "2022–23",
     type: "Bénévolat · Médiathèque de Paris 13e",
     tagline: "Rendre les jeux de plateau accessibles à tous.",
     desc: "Animation d'ateliers jeux de plateau hebdomadaires à la médiathèque de Paris 13e — familles, enfants, seniors. Sélection, conseil et initiation à une centaine de titres.",
@@ -130,7 +131,7 @@ const PROJECTS = [
     tools: ["Facilitation", "Sélection de jeux", "Atelier"] },
 ];
 
-const CATEGORIES: Category[] = ["Tous", "Jeux vidéo", "Jeux de société", "Bénévolat"];
+const CATEGORIES: Category[] = ["Tous", "Jeux vidéo", "Jeux de société", "Annexe"];
 
 const HOBBIES = [
   {
@@ -190,13 +191,21 @@ function ScatteredDecos({ ambiance }: { ambiance: typeof AMBIANCE["Tous"] }) {
     <>
       {/* Left column — varied heights */}
       <div className="fixed pointer-events-none" style={{ top: 80,  left: 8,  transform: "rotate(-12deg)", zIndex: 0 }}><StarSolid size={34} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 235, left: 28, transform: "rotate(9deg)", zIndex: 0 }}><Sparkle4 size={14} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 405, left: 6, transform: "rotate(-8deg)", zIndex: 0 }}><StarSolid size={18} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ top: 550, left: 22, transform: "rotate(5deg)",   zIndex: 0 }}><Sparkle4 size={18} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 690, left: 24, transform: "rotate(13deg)", zIndex: 0 }}><StarSolid size={22} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ bottom: 180, left: 12, transform: "rotate(12deg)",  zIndex: 0 }}><DiamondSpark size={16} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ bottom: 28, left: 30, transform: "rotate(-5deg)", zIndex: 0 }}><Sparkle4 size={20} color={star}/></div>
 
       {/* Right column — varied heights */}
       <div className="fixed pointer-events-none" style={{ top: 95,  right: 14, transform: "rotate(14deg)",  zIndex: 0 }}><DiamondSpark size={20} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ top: 165, right: 8,  transform: "rotate(-9deg)",  zIndex: 0 }}><Sparkle4 size={24} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 255, right: 30, transform: "rotate(6deg)", zIndex: 0 }}><Sparkle4 size={14} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ top: 340, right: 6,  transform: "rotate(-11deg)", zIndex: 0 }}><StarSolid size={24} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 465, right: 26, transform: "rotate(8deg)", zIndex: 0 }}><StarSolid size={18} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ top: 640, right: 8, transform: "rotate(-12deg)", zIndex: 0 }}><Sparkle4 size={20} color={star}/></div>
+      <div className="fixed pointer-events-none" style={{ bottom: 215, right: 28, transform: "rotate(5deg)", zIndex: 0 }}><StarSolid size={15} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ bottom: 100, right: 10, transform: "rotate(-14deg)", zIndex: 0 }}><Sparkle4 size={16} color={star}/></div>
     </>
   );
@@ -354,7 +363,10 @@ function ProfilePage() {
                   <div className="font-display text-4xl mb-2" style={{ color: "#3d3530" }}>JM</div>
                   <div className="font-script text-sm mb-3" style={{ color: "#7a7060" }}>ton portrait</div>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
-                  <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
+                  <div className="flex items-center justify-center gap-2">
+                    <img src={julieBird} alt="" className="w-11 h-11 object-contain" aria-hidden="true" />
+                    <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
+                  </div>
                   <div className="text-xs mt-1" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
                 </div>
               </div>
