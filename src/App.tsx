@@ -888,7 +888,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                   style={{ background: amb.accent, opacity: 0.9 }}>{proj.category}</div>
               </div>
               <div className="p-5">
-                <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>{proj.id === 0 ? "WAZA!" : proj.title}</h3>
+                <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>
+                  {proj.id === 0 ? "WAZA!" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
+                </h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
                 {proj.details && (
