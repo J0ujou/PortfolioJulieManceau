@@ -601,7 +601,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
           </button>
           <div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "#a0a898" }}>{proj.num}</div>
           <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>{proj.details ? proj.details.type : proj.type}</div>
-          <h1 className="font-display text-5xl md:text-6xl mb-2" style={{ color: "#1c1a16" }}>{proj.title}</h1>
+          <h1 className="font-display text-5xl md:text-6xl mb-2" style={{ color: "#1c1a16" }}>{proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}</h1>
           {!proj.details && (
             <p className="text-lg italic mb-6" style={{ color: "#6a6560", fontFamily: "'Dancing Script', cursive" }}>« {proj.tagline} »</p>
           )}
