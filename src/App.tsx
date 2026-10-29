@@ -1,5 +1,13 @@
 import { useState } from "react";
 import cvPdf from "./imports/CV_Manceau_Julie_Game_Design.pdf?url";
+import characterOne from "./imports/decorations/character-1.png";
+import characterTwo from "./imports/decorations/character-2.png";
+import characterThree from "./imports/decorations/character-3.png";
+import doodleCrown from "./imports/decorations/doodle-crown.png";
+import doodleSpiral from "./imports/decorations/doodle-spiral.png";
+import doodleSpring from "./imports/decorations/doodle-spring.png";
+import doodleStarburst from "./imports/decorations/doodle-starburst.png";
+import doodleSun from "./imports/decorations/doodle-sun.png";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Bénévolat";
@@ -204,6 +212,27 @@ function ScatteredDecos({ ambiance }: { ambiance: typeof AMBIANCE["Tous"] }) {
       <div className="fixed pointer-events-none" style={{ bottom: 200, right: 14, transform: "rotate(9deg)",   zIndex: 0 }}><RingsDecor size={24} color={deco}/></div>
       <div className="fixed pointer-events-none" style={{ bottom: 100, right: 10, transform: "rotate(-14deg)", zIndex: 0 }}><Sparkle4 size={16} color={star}/></div>
     </>
+  );
+}
+
+const UPLOADED_DECOS = [
+  { src: characterOne, className: "uploaded-deco character-one" },
+  { src: characterTwo, className: "uploaded-deco character-two" },
+  { src: characterThree, className: "uploaded-deco character-three" },
+  { src: doodleCrown, className: "uploaded-deco doodle-crown" },
+  { src: doodleSpiral, className: "uploaded-deco doodle-spiral" },
+  { src: doodleSpring, className: "uploaded-deco doodle-spring" },
+  { src: doodleStarburst, className: "uploaded-deco doodle-starburst" },
+  { src: doodleSun, className: "uploaded-deco doodle-sun" },
+];
+
+function UploadedDecos() {
+  return (
+    <div className="uploaded-decos" aria-hidden="true">
+      {UPLOADED_DECOS.map(({ src, className }) => (
+        <img key={src} src={src} className={className} alt="" />
+      ))}
+    </div>
   );
 }
 
@@ -642,6 +671,7 @@ export default function App() {
 
       {/* Scattered decorations (react to ambiance) */}
       <ScatteredDecos ambiance={ambiance} />
+      <UploadedDecos />
 
       {/* ── NAVBAR ── */}
       <nav className="sticky top-0 z-50" style={{ background: `${ambiance.bg}e0`, backdropFilter: "blur(12px)" }}>

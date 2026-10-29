@@ -183,6 +183,134 @@ body {
 .font-display { font-family: 'Abril Fatface', serif; }
 .font-script  { font-family: 'Dancing Script', cursive; font-weight: 700; }
 
+/* ── Uploaded background doodles ── */
+.uploaded-decos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.uploaded-deco {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  filter: saturate(0.75);
+}
+
+.character-one {
+  top: 15%;
+  left: 1.5%;
+  width: 70px;
+  transform: rotate(-9deg);
+}
+
+.character-two {
+  top: 43%;
+  right: 1.5%;
+  width: 64px;
+  transform: rotate(8deg);
+}
+
+.character-three {
+  bottom: 9%;
+  left: 2.5%;
+  width: 68px;
+  transform: rotate(-13deg);
+}
+
+.doodle-crown {
+  top: 31%;
+  left: 1%;
+  width: 76px;
+  transform: rotate(-8deg);
+}
+
+.doodle-spiral {
+  right: 0.5%;
+  bottom: 17%;
+  width: 86px;
+  transform: rotate(9deg);
+}
+
+.doodle-spring {
+  right: 9%;
+  bottom: 4%;
+  width: 106px;
+  transform: rotate(-7deg);
+}
+
+.doodle-starburst {
+  top: 12%;
+  right: 2%;
+  width: 72px;
+  transform: rotate(10deg);
+}
+
+.doodle-sun {
+  bottom: 27%;
+  left: 0.5%;
+  width: 80px;
+  transform: rotate(-6deg);
+}
+
+@media (max-width: 767px) {
+  .uploaded-deco {
+    opacity: 0.28;
+  }
+
+  .character-one {
+    top: 19%;
+    left: -14px;
+    width: 54px;
+  }
+
+  .character-two {
+    top: 48%;
+    right: -12px;
+    width: 50px;
+  }
+
+  .character-three {
+    bottom: 7%;
+    left: -10px;
+    width: 52px;
+  }
+
+  .doodle-crown {
+    top: 35%;
+    left: -18px;
+    width: 62px;
+  }
+
+  .doodle-spiral {
+    right: -22px;
+    bottom: 19%;
+    width: 70px;
+  }
+
+  .doodle-spring {
+    right: 5%;
+    bottom: 2%;
+    width: 82px;
+  }
+
+  .doodle-starburst {
+    top: 22%;
+    right: -18px;
+    width: 58px;
+  }
+
+  .doodle-sun {
+    bottom: 31%;
+    left: -22px;
+    width: 68px;
+  }
+}
+
 /* ── Form ── */
 .form-input {
   width: 100%;
