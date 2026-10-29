@@ -185,31 +185,18 @@ const CV_ITEMS = [
 
 // ── Floating decorations (scattered) ─────────────────────────────────────────
 function ScatteredDecos({ ambiance }: { ambiance: typeof AMBIANCE["Tous"] }) {
-  const { star, deco } = ambiance;
+  const { star } = ambiance;
   return (
     <>
       {/* Left column — varied heights */}
       <div className="fixed pointer-events-none" style={{ top: 80,  left: 8,  transform: "rotate(-12deg)", zIndex: 0 }}><StarSolid size={34} color={star}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 175, left: 18, transform: "rotate(6deg)",   zIndex: 0 }}><FlowerDoodle size={32} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 270, left: 6,  transform: "rotate(-4deg)",  zIndex: 0 }}><RingsDecor size={26} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 370, left: 20, transform: "rotate(10deg)",  zIndex: 0 }}><Squiggle w={44} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 460, left: 10, transform: "rotate(-8deg)",  zIndex: 0 }}><TriangleDeco size={22} color={deco}/></div>
       <div className="fixed pointer-events-none" style={{ top: 550, left: 22, transform: "rotate(5deg)",   zIndex: 0 }}><Sparkle4 size={18} color={star}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 640, left: 8,  transform: "rotate(-15deg)", zIndex: 0 }}><CircleDeco size={20} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 730, left: 16, transform: "rotate(8deg)",   zIndex: 0 }}><CrossDeco size={18} color={deco}/></div>
       <div className="fixed pointer-events-none" style={{ bottom: 180, left: 12, transform: "rotate(12deg)",  zIndex: 0 }}><DiamondSpark size={16} color={star}/></div>
-      <div className="fixed pointer-events-none" style={{ bottom: 90,  left: 8,  transform: "rotate(-6deg)",  zIndex: 0 }}><FlowerDoodle size={28} color={deco}/></div>
 
       {/* Right column — varied heights */}
       <div className="fixed pointer-events-none" style={{ top: 95,  right: 14, transform: "rotate(14deg)",  zIndex: 0 }}><DiamondSpark size={20} color={star}/></div>
       <div className="fixed pointer-events-none" style={{ top: 165, right: 8,  transform: "rotate(-9deg)",  zIndex: 0 }}><Sparkle4 size={24} color={star}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 250, right: 16, transform: "rotate(7deg)",   zIndex: 0 }}><HeartOutline size={28} color="rgba(240,140,160,0.85)"/></div>
       <div className="fixed pointer-events-none" style={{ top: 340, right: 6,  transform: "rotate(-11deg)", zIndex: 0 }}><StarSolid size={24} color={star}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 420, right: 20, transform: "rotate(4deg)",   zIndex: 0 }}><Squiggle w={48} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 510, right: 10, transform: "rotate(-7deg)",  zIndex: 0 }}><TriangleDeco size={20} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 600, right: 18, transform: "rotate(13deg)",  zIndex: 0 }}><CircleDeco size={18} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ top: 690, right: 8,  transform: "rotate(-5deg)",  zIndex: 0 }}><FlowerDoodle size={30} color={deco}/></div>
-      <div className="fixed pointer-events-none" style={{ bottom: 200, right: 14, transform: "rotate(9deg)",   zIndex: 0 }}><RingsDecor size={24} color={deco}/></div>
       <div className="fixed pointer-events-none" style={{ bottom: 100, right: 10, transform: "rotate(-14deg)", zIndex: 0 }}><Sparkle4 size={16} color={star}/></div>
     </>
   );
@@ -708,6 +695,7 @@ export default function App() {
           </div>
           {/* Mobile tabs row */}
           <div className="flex items-center justify-center gap-2 px-4 pb-3">
+            <Squiggle w={44} color={ambiance.deco} />
             {NAV_ITEMS.map(({key,label,Icon})=>(
               <button key={key} onClick={()=>goTab(key)}
                 className={`nav-pill ${tab===key?"active":""}`}
@@ -715,6 +703,7 @@ export default function App() {
                 <Icon size={13} color={tab===key?"#fff":"#4a4540"}/>{label}
               </button>
             ))}
+            <Squiggle w={48} color={ambiance.deco} />
           </div>
         </div>
       </nav>
