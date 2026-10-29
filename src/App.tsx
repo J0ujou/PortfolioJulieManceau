@@ -463,7 +463,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
           <div className="tape-coral absolute" style={{ width: 44, top: -8, left: 48, transform: "rotate(-4deg)" }}/>
           <div className="font-script mb-1" style={{ color: "#7a8a70", fontSize: "1rem" }}>mes travaux</div>
           <h1 className="font-display mb-3" style={{ fontSize: "clamp(2.5rem,6vw,4rem)", color: "#1c1a16" }}>Projets</h1>
-          <p className="text-sm mb-5" style={{ color: "#5a5550" }}>De l'écran au carton — chaque jeu, sa mécanique et son pourquoi.</p>
+          <p className="text-sm mb-5" style={{ color: "#5a5550" }}>Une partie des travaux réalisés durant les 3 dernières années.</p>
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map(cat=>(
               <button key={cat} onClick={()=>setFilter(cat)}
