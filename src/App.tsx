@@ -340,7 +340,7 @@ function ProfilePage() {
           <div className="tape-yellow absolute" style={{ width: 56, top: -8, right: 48, transform: "rotate(4deg)" }}/>
           <div className="tape-coral absolute" style={{ width: 44, top: -8, left: 36, transform: "rotate(-5deg)" }}/>
           <div className="flex items-center justify-between gap-3 md:gap-5">
-            <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05 }}>
+            <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05, padding: 0 }}>
               <span style={{ color: "#1c1a16" }}>Game Design </span>
               <span style={{ color: "#3d5525" }}>Portfolio</span>
             </h1>
@@ -348,7 +348,7 @@ function ProfilePage() {
               src={julieBird}
               alt=""
               className="object-contain flex-shrink-0"
-              style={{ width: 50, height: 39, marginRight: 2, marginBottom: 3 }}
+              style={{ width: 50, height: 39, marginTop: 0, marginRight: 2, marginBottom: 3, marginLeft: 0, boxShadow: "none" }}
               aria-hidden="true"
             />
           </div>
