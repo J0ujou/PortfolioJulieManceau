@@ -15,11 +15,12 @@ import photoshopLogo from "./imports/logos/photoshop.svg";
 import indesignLogo from "./imports/logos/indesign.svg";
 import miroLogo from "./imports/logos/miro.svg";
 import githubLogo from "./imports/logos/github.svg";
-import wordLogo from "./imports/logos/word.svg";
-import excelLogo from "./imports/logos/excel.svg";
-import powerpointLogo from "./imports/logos/powerpoint.svg";
+import notionLogo from "./imports/logos/notion.svg";
 import linkedinLogo from "./imports/logos/linkedin.svg";
 import itchioLogo from "./imports/logos/itchio.svg";
+import pencilHobby from "./imports/hobbies/pencil.png";
+import attractionHobby from "./imports/hobbies/attraction.png";
+import montageHobby from "./imports/hobbies/montage.png";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -80,8 +81,12 @@ function IconMail({ size = 16, color = "currentColor" }: { size?: number; color?
   return <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="14" height="10" rx="2"/><polyline points="1,3 8,9 15,3"/></svg>;
 }
 
-function HobbyIcon({ emoji }: { emoji: string }) {
-  return <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg" style={{ background: "#f0ece2" }}>{emoji}</div>;
+function HobbyIcon({ src }: { src: string }) {
+  return (
+    <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center" style={{ background: "#f0ece2" }}>
+      <img src={src} alt="" className="w-9 h-9 object-contain" aria-hidden="true" />
+    </div>
+  );
 }
 
 // ── Data ──────────────────────────────────────────────────────────────────────
@@ -146,21 +151,21 @@ const CATEGORIES: Category[] = ["Tous", "Jeux vidéo", "Jeux de société", "Ann
 
 const HOBBIES = [
   {
-    emoji: "✏️",
+    icon: pencilHobby,
     label: "Le dessin",
     short: "Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs.",
     full: "Cela a toujours fait partie de ma vie. Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs. Il m'arrive de dessiner pour le loisir ou même lors de projets en tant qu'autodidacte. Cela m'apprend à explorer le côté création visuelle d'un projet et de comprendre leur manière de travailler.",
     hl: ["création visuelle", "autodidacte"],
   },
   {
-    emoji: "🎢",
+    icon: attractionHobby,
     label: "Les parcs d'attractions",
     short: "Un lien fort avec la création et l'immersion — penser pour le visiteur, c'est penser pour le joueur.",
     full: "Il y a un lien fort avec la création et l'immersion. Que cela soit des décors thématiques, le lore des attractions, les files d'attente, et même les sensations qu'elles me procurent, je ne me sentirai jamais mieux ailleurs que dans un endroit coupé du présent qui offre à tout le monde une pause et un moment de bonheur. Cette passion m'inspire énormément : chaque décor, chaque réflexion qu'un scénographe a effectuée pour embellir le parc, c'est exactement la réflexion que doit avoir un game designer. Penser pour le visiteur, c'est comme penser pour le joueur. Le feeling, l'immersion : là est le plus important.",
     hl: ["immersion", "feeling", "penser pour le joueur"],
   },
   {
-    emoji: "🎬",
+    icon: montageHobby,
     label: "Le montage",
     short: "Raconter une expérience personnelle à travers les images, le son et le montage.",
     full: "Le souvenir est une des choses les plus importantes à mes yeux. Pour les conserver, je réalise avec mon meilleur ami des montages de vlogs de séjours en vacances. Raconter une expérience personnelle à travers les images, le son et le montage permet de redécouvrir les souvenirs d'une autre manière.",
@@ -176,22 +181,7 @@ const TOOLS = [
   { label: "InDesign",    bg: "#49021f", logo: indesignLogo,   invert: false },
   { label: "Miro",        bg: "#ffd02f", logo: miroLogo,       invert: false },
   { label: "GitHub",      bg: "#24292e", logo: githubLogo,     invert: true  },
-  { label: "Word",        bg: "#f0ece2", logo: wordLogo,       invert: false },
-  { label: "Excel",       bg: "#f0ece2", logo: excelLogo,      invert: false },
-  { label: "PowerPoint",  bg: "#f0ece2", logo: powerpointLogo, invert: false },
-];
-
-const FORMATIONS = [
-  { year: "2024 —",   role: "Bachelor Game Design — BRASSART",          note: "Aix-en-Provence · Titre certifié RNCP niveau 6 · Game Design, Level Design, Narrative Design, Unity & Unreal." },
-  { year: "2021–24",  role: "Bac Général Mention Très bien",             note: "Lycée Monté Cristo · Allauch · Numérique, Maths, Physique." },
-  { year: "2022",     role: "Stage — Programmation Python",              note: "Epitech · Marseille · Découverte et initiation au langage Python." },
-];
-const CV_ITEMS = [
-  { year: "2026 —",   role: "IJANOO : Happy New Year !",                 note: "Projet de fin d'études sur Unity · Production, management, Lead DA, UI/UX et support développement." },
-  { year: "Fév. 2026",role: "Bénévolat — La Plateforme Gardanne",        note: "Création d'un hub Roblox regroupant des jeux accessibles aux jeunes pour des ateliers gaming." },
-  { year: "2025–26",  role: "Le Théâtre des Ombres",                     note: "Jeu VR en équipe 3D · Lead Game Design, gestion de projet, Narrative Design et support développement." },
-  { year: "2024",     role: "Waza !",                                    note: "Création collective d'un jeu de société · Règles, livret et direction artistique." },
-  { year: "Août 2026",role: "Contrat saisonnier — Protection Incendie",  note: "Allauch · Surveillance de zone naturelle, communication radio et travail d'équipe." },
+  { label: "Notion",      bg: "#f0ece2", logo: notionLogo,     invert: false },
 ];
 
 // ── Floating decorations (scattered) ─────────────────────────────────────────
@@ -317,7 +307,7 @@ function HobbiesCard() {
             return (
               <div key={h.label} className="rounded-2xl p-4" style={{ background: "#f5f2e8" }}>
                 <div className="flex items-center gap-3 mb-2">
-                  <HobbyIcon emoji={h.emoji}/>
+                  <HobbyIcon src={h.icon}/>
                   <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{h.label}</div>
                 </div>
                 <p className="text-sm leading-relaxed" style={{ color: "#5a5550" }}>
@@ -432,40 +422,22 @@ function ProfilePage() {
 
       {/* CV card */}
       <div className="pt-4">
-        <div className="card p-8 relative" style={rot(4)}>
+        <div className="card p-8 md:p-10 relative text-center" style={rot(4)}>
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 64, top: -8, left: 60, transform: "rotate(-3deg)" }}/>
           <div className="tape-purple absolute" style={{ width: 48, top: -8, right: 50, transform: "rotate(5deg)" }}/>
           <div className="font-script mb-0.5" style={{ color: "#5a7a40", fontSize: "1rem" }}>mon parcours</div>
-          <h2 className="font-display mb-2" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Formation</h2>
-          <div className="space-y-4 mb-7">
-            {FORMATIONS.map((item,i)=>(
-              <div key={i} className="flex gap-4 items-start">
-                <div className="text-xs font-semibold flex-shrink-0 mt-0.5 w-16 text-right" style={{ color: "#a0a898" }}>{item.year}</div>
-                <div className="w-px self-stretch mx-1" style={{ background: "#e0ddd4" }}/>
-                <div>
-                  <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{item.role}</div>
-                  <div className="text-xs mt-0.5" style={{ color: "#7a7570" }}>{item.note}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <h2 className="font-display mb-4" style={{ fontSize: "clamp(1.4rem,3vw,1.9rem)", color: "#1c1a16" }}>Expérience professionnelle</h2>
-          <div className="space-y-5">
-            {CV_ITEMS.map((item,i)=>(
-              <div key={i} className="flex gap-4 items-start">
-                <div className="text-xs font-semibold flex-shrink-0 mt-0.5 w-16 text-right" style={{ color: "#a0a898" }}>{item.year}</div>
-                <div className="w-px self-stretch mx-1" style={{ background: "#e0ddd4" }}/>
-                <div>
-                  <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{item.role}</div>
-                  <div className="text-xs mt-0.5" style={{ color: "#7a7570" }}>{item.note}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6">
-            <a href={cvPdf} download="CV_Manceau_Julie_Game_Design.pdf" className="text-sm font-medium" style={{ color: "#5a7a40" }}>↓ Télécharger le CV complet (PDF)</a>
-          </div>
+          <h2 className="font-display mb-3" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}>Envie d'en savoir plus ?</h2>
+          <p className="text-sm mb-6 max-w-lg mx-auto" style={{ color: "#7a7570" }}>Retrouvez mon parcours, mes expériences et mes compétences dans mon CV complet.</p>
+          <a
+            href={cvPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-transform hover:-translate-y-0.5"
+            style={{ background: "#3d5525", color: "#fff" }}
+          >
+            Consulter mon CV <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -592,23 +564,12 @@ function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="pt-4">
-        <div className="card px-8 py-7 relative" style={rot(0)}>
-          <div className="card-pin"/>
-          <div className="tape-yellow absolute" style={{ width: 52, top: -8, right: 40, transform: "rotate(5deg)" }}/>
-          <div className="tape-blue absolute" style={{ width: 46, top: -8, left: 50, transform: "rotate(-4deg)" }}/>
-          <div className="font-script mb-1" style={{ color: "#7a8a70", fontSize: "1rem" }}>restons en contact</div>
-          <h1 className="font-display mb-2" style={{ fontSize: "clamp(2rem,5vw,3.5rem)", color: "#1c1a16" }}>Un petit message ?</h1>
-          <p className="text-sm max-w-xl" style={{ color: "#5a5550" }}>Pour parler game design, partager une opportunité ou simplement échanger, choisissez le canal qui vous convient.</p>
-        </div>
-      </div>
-
-      <div className="pt-4">
         <div className="card p-7 md:p-9 relative" style={rot(1)}>
           <div className="card-pin"/>
           <div className="tape-coral absolute" style={{ width: 58, top: -8, left: 42, transform: "rotate(-4deg)" }}/>
           <div className="tape-purple absolute" style={{ width: 52, top: -8, right: 48, transform: "rotate(5deg)" }}/>
           <div className="font-script text-center mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>où me trouver</div>
-          <h2 className="font-display text-center text-3xl mb-7" style={{ color: "#1c1a16" }}>Choisissez votre chemin</h2>
+          <h2 className="font-display text-center text-3xl mb-7" style={{ color: "#1c1a16" }}>Contactez-moi</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {contactLinks.map((item, index) => (
               <a
