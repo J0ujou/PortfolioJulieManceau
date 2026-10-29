@@ -731,14 +731,17 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               <div className="relative overflow-hidden mx-4 rounded-2xl" style={{ height: 175 }}>
                 <img src={proj.img} alt={proj.title}
                   className="w-full h-full object-cover transition-transform duration-400 group-hover:scale-105"
-                  style={{ filter: "sepia(8%) contrast(1.02)" }}/>
+                  style={{
+                    filter: "sepia(8%) contrast(1.02)",
+                    ...(proj.id === 0 ? { height: 400, position: "static" as const } : {}),
+                  }}/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
                 {/* Category badge */}
                 <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-semibold text-white"
                   style={{ background: amb.accent, opacity: 0.9 }}>{proj.category}</div>
               </div>
               <div className="p-5">
-                <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>{proj.title}</h3>
+                <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>{proj.id === 0 ? "WAZA!" : proj.title}</h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
                 <div className="flex flex-wrap gap-1.5 mb-3">{proj.tags.map(t=><span key={t} className="skill-tag text-xs">{t}</span>)}</div>
