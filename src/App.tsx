@@ -9,6 +9,17 @@ import doodleSpiral from "./imports/decorations/doodle-spiral.png";
 import doodleSpring from "./imports/decorations/doodle-spring.png";
 import doodleStarburst from "./imports/decorations/doodle-starburst.png";
 import doodleSun from "./imports/decorations/doodle-sun.png";
+import unrealLogo from "./imports/logos/unrealengine.svg";
+import unityLogo from "./imports/logos/unity.svg";
+import photoshopLogo from "./imports/logos/photoshop.svg";
+import indesignLogo from "./imports/logos/indesign.svg";
+import miroLogo from "./imports/logos/miro.svg";
+import githubLogo from "./imports/logos/github.svg";
+import wordLogo from "./imports/logos/word.svg";
+import excelLogo from "./imports/logos/excel.svg";
+import powerpointLogo from "./imports/logos/powerpoint.svg";
+import linkedinLogo from "./imports/logos/linkedin.svg";
+import itchioLogo from "./imports/logos/itchio.svg";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -156,32 +167,31 @@ const HOBBIES = [
     hl: ["images, le son et le montage", "redécouvrir les souvenirs"],
   },
 ];
-const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Level design","UX"];
+const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Level design","UI/UX","Gestion de projet","Réflexions artistiques"];
 
 const TOOLS = [
-  { label: "Unreal",      bg: "#1a1a1a", color: "#fff",    abbr: "UE"  },
-  { label: "Unity",       bg: "#000",    color: "#fff",    abbr: "U"   },
-  { label: "Photoshop",   bg: "#001e36", color: "#31a8ff", abbr: "Ps"  },
-  { label: "Illustrator", bg: "#330000", color: "#ff9a00", abbr: "Ai"  },
-  { label: "InDesign",    bg: "#49021f", color: "#ff3366", abbr: "Id"  },
-  { label: "Miro",        bg: "#ffd02f", color: "#050038", abbr: "Mi"  },
-  { label: "GitHub",      bg: "#24292e", color: "#fff",    abbr: "GH"  },
-  { label: "Word",        bg: "#2b579a", color: "#fff",    abbr: "W"   },
-  { label: "Excel",       bg: "#217346", color: "#fff",    abbr: "X"   },
-  { label: "PowerPoint",  bg: "#d24726", color: "#fff",    abbr: "PP"  },
+  { label: "Unreal",      bg: "#1a1a1a", logo: unrealLogo,     invert: true  },
+  { label: "Unity",       bg: "#1a1a1a", logo: unityLogo,      invert: true  },
+  { label: "Photoshop",   bg: "#001e36", logo: photoshopLogo,  invert: false },
+  { label: "InDesign",    bg: "#49021f", logo: indesignLogo,   invert: false },
+  { label: "Miro",        bg: "#ffd02f", logo: miroLogo,       invert: false },
+  { label: "GitHub",      bg: "#24292e", logo: githubLogo,     invert: true  },
+  { label: "Word",        bg: "#f0ece2", logo: wordLogo,       invert: false },
+  { label: "Excel",       bg: "#f0ece2", logo: excelLogo,      invert: false },
+  { label: "PowerPoint",  bg: "#f0ece2", logo: powerpointLogo, invert: false },
 ];
 
 const FORMATIONS = [
-  { year: "2024 —",   role: "Études de Game Design — BRASSART",       note: "Aix-en-Provence · Game Design, Level Design, Narrative Design, Unity & Unreal." },
-  { year: "2021–24",  role: "Bac Général Mention Très bien",           note: "Lycée Monté Cristo · Allauch · Numérique, Maths, Physique." },
-  { year: "2017–21",  role: "DNB Mention Très bien",                   note: "Collège privé Sévigné · Marseille." },
+  { year: "2024 —",   role: "Bachelor Game Design — BRASSART",          note: "Aix-en-Provence · Titre certifié RNCP niveau 6 · Game Design, Level Design, Narrative Design, Unity & Unreal." },
+  { year: "2021–24",  role: "Bac Général Mention Très bien",             note: "Lycée Monté Cristo · Allauch · Numérique, Maths, Physique." },
+  { year: "2022",     role: "Stage — Programmation Python",              note: "Epitech · Marseille · Découverte et initiation au langage Python." },
 ];
 const CV_ITEMS = [
-  { year: "2026",     role: "Contrat Saisonnier — Protection Incendie", note: "Allauch · Surveillance zone naturelle, communication radio, travail d'équipe." },
-  { year: "2024 —",   role: "Game Jam",                                 note: "Développement de jeu vidéo ou plateau, seule ou en équipe, thème imposé (2–3 jours)." },
-  { year: "2024 —",   role: "Workshop — BRASSART",                      note: "Aix-en-Provence · Conception et développement d'un jeu vidéo sur cahier des charges en temps limité (~1 mois)." },
-  { year: "2022",     role: "Stage — Programmation Python",             note: "Epitech · Marseille · Initiation au langage Python." },
-  { year: "2021",     role: "Stage de 3e — Observation",               note: "Architecte / cheffe de projet en milieu médical · Marseille · Gestion de projets simultanés." },
+  { year: "2026 —",   role: "IJANOO : Happy New Year !",                 note: "Projet de fin d'études sur Unity · Production, management, Lead DA, UI/UX et support développement." },
+  { year: "Fév. 2026",role: "Bénévolat — La Plateforme Gardanne",        note: "Création d'un hub Roblox regroupant des jeux accessibles aux jeunes pour des ateliers gaming." },
+  { year: "2025–26",  role: "Le Théâtre des Ombres",                     note: "Jeu VR en équipe 3D · Lead Game Design, gestion de projet, Narrative Design et support développement." },
+  { year: "2024",     role: "Waza !",                                    note: "Création collective d'un jeu de société · Règles, livret et direction artistique." },
+  { year: "Août 2026",role: "Contrat saisonnier — Protection Incendie",  note: "Allauch · Surveillance de zone naturelle, communication radio et travail d'équipe." },
 ];
 
 // ── Floating decorations (scattered) ─────────────────────────────────────────
@@ -407,15 +417,15 @@ function ProfilePage() {
             {TOOLS.map(t => (
               <div key={t.label} className="flex flex-col items-center gap-1.5">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm"
-                  style={{ background: t.bg, color: t.color, fontFamily: "'Inter', sans-serif", letterSpacing: "0.01em" }}>
-                  {t.abbr}
+                  style={{ background: t.bg }}>
+                  <img src={t.logo} alt="" className={`w-7 h-7 object-contain ${t.invert ? "invert" : ""}`} aria-hidden="true" />
                 </div>
                 <span className="text-xs" style={{ color: "#7a7570" }}>{t.label}</span>
               </div>
             ))}
           </div>
           <div className="w-full h-px mb-5" style={{ background: "#e8e4da" }}/>
-          <div className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#a0a898" }}>Compétences transversales</div>
+          <div className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#a0a898" }}>Skills</div>
           <div className="flex flex-wrap gap-2">{SKILLS.map(s=><span key={s} className="skill-tag">{s}</span>)}</div>
         </div>
       </div>
@@ -552,8 +562,33 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
 
 // ── Contact Page ──────────────────────────────────────────────────────────────
 function ContactPage() {
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", msg: "" });
+  const contactLinks = [
+    {
+      label: "Email",
+      value: "julie12manceau@gmail.com",
+      href: "mailto:julie12manceau@gmail.com",
+      logo: null,
+      bg: "#f6e7a8",
+      accent: "#66541d",
+    },
+    {
+      label: "LinkedIn",
+      value: "Julie Manceau",
+      href: "https://www.linkedin.com/in/juliemanceau/",
+      logo: linkedinLogo,
+      bg: "#dceaf2",
+      accent: "#0a66c2",
+    },
+    {
+      label: "itch.io",
+      value: "j0ujou",
+      href: "https://j0ujou.itch.io",
+      logo: itchioLogo,
+      bg: "#f7dedb",
+      accent: "#b94245",
+    },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="pt-4">
@@ -562,91 +597,44 @@ function ContactPage() {
           <div className="tape-yellow absolute" style={{ width: 52, top: -8, right: 40, transform: "rotate(5deg)" }}/>
           <div className="tape-blue absolute" style={{ width: 46, top: -8, left: 50, transform: "rotate(-4deg)" }}/>
           <div className="font-script mb-1" style={{ color: "#7a8a70", fontSize: "1rem" }}>restons en contact</div>
-          <h1 className="font-display mb-2" style={{ fontSize: "clamp(2rem,5vw,3.5rem)", color: "#1c1a16" }}>Travaillons ensemble</h1>
-          <p className="text-sm" style={{ color: "#5a5550" }}>Un projet de jeu ? Décrivez-le, je réponds sous 48h.</p>
+          <h1 className="font-display mb-2" style={{ fontSize: "clamp(2rem,5vw,3.5rem)", color: "#1c1a16" }}>Un petit message ?</h1>
+          <p className="text-sm max-w-xl" style={{ color: "#5a5550" }}>Pour parler game design, partager une opportunité ou simplement échanger, choisissez le canal qui vous convient.</p>
         </div>
       </div>
 
-      <div className="grid md:grid-cols-[1fr_290px] gap-5">
-        <div className="pt-4">
-          <div className="card p-8 relative" style={rot(1)}>
-            <div className="tape-yellow absolute" style={{ width: 68, top: -8, left: 24, transform: "rotate(-2deg)" }}/>
-            <div className="tape-coral absolute" style={{ width: 44, top: -8, right: 32, transform: "rotate(4deg)" }}/>
-            {sent ? (
-              <div className="text-center py-12">
-                <div className="flex justify-center mb-4"><StarSolid size={40} color="#f0c840"/></div>
-                <h2 className="font-display text-3xl mb-2" style={{ color: "#1c1a16" }}>Message envoyé !</h2>
-                <p className="text-sm" style={{ color: "#7a7570" }}>Je vous répondrai sous 48 h.</p>
-                <button onClick={()=>{setSent(false);setForm({name:"",email:"",msg:""}); }} className="mt-5 text-sm font-medium" style={{ color: "#5a7a40" }}>
-                  ← envoyer un autre message
-                </button>
-              </div>
-            ):(
-              <div className="space-y-6">
-                {[{key:"name",label:"Comment vous appelez-vous ?",placeholder:"Votre nom",type:"text"},
-                  {key:"email",label:"Où dois-je répondre ?",placeholder:"vous@studio.com",type:"email"}].map(f=>(
-                  <div key={f.key}>
-                    <label className="block text-sm font-semibold mb-2" style={{ color: "#3a3830" }}>{f.label}</label>
-                    <input type={f.type} className="form-input"
-                      value={form[f.key as keyof typeof form]}
-                      onChange={e=>setForm({...form,[f.key]:e.target.value})}
-                      placeholder={f.placeholder}/>
+      <div className="pt-4">
+        <div className="card p-7 md:p-9 relative" style={rot(1)}>
+          <div className="card-pin"/>
+          <div className="tape-coral absolute" style={{ width: 58, top: -8, left: 42, transform: "rotate(-4deg)" }}/>
+          <div className="tape-purple absolute" style={{ width: 52, top: -8, right: 48, transform: "rotate(5deg)" }}/>
+          <div className="font-script text-center mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>où me trouver</div>
+          <h2 className="font-display text-center text-3xl mb-7" style={{ color: "#1c1a16" }}>Choisissez votre chemin</h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {contactLinks.map((item, index) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="group rounded-3xl p-5 min-h-44 flex flex-col justify-between transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4"
+                style={{ background: item.bg, transform: `rotate(${ROTS[(index + 2) % ROTS.length]})`, outlineColor: item.accent }}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "rgba(255,255,255,0.72)" }}>
+                    {item.logo ? (
+                      <img src={item.logo} alt="" className="w-7 h-7 object-contain" aria-hidden="true" />
+                    ) : (
+                      <IconMail size={24} color={item.accent} />
+                    )}
                   </div>
-                ))}
-                <div>
-                  <label className="block text-sm font-semibold mb-2" style={{ color: "#3a3830" }}>Votre message</label>
-                  <textarea className="form-input" rows={5} value={form.msg}
-                    onChange={e=>setForm({...form,msg:e.target.value})}
-                    placeholder="Décrivez votre jeu, ses ambitions, où vous en êtes…"/>
+                  <span className="text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: item.accent }}>↗</span>
                 </div>
-                <button onClick={()=>{if(form.name&&form.email&&form.msg)setSent(true);}}
-                  className="w-full py-3 rounded-full font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: "#3d5525", fontSize: "0.95rem" }}>
-                  Envoyer le message
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="pt-4">
-            <div className="card-sm p-6 relative" style={rot(2)}>
-              <div className="card-pin"/>
-              <div className="tape-green absolute" style={{ width: 42, top: -8, left: 30, transform: "rotate(-3deg)" }}/>
-              <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>directement</div>
-              <div className="space-y-3">
-                {[
-                  {label:"Email",value:"julie12manceau@gmail.com"},
-                  {label:"Basée à",value:"Bouches-du-Rhône, France"},
-                  {label:"Disponible",value:"Recherche de stage (validation diplôme Game Design), bénévolat & autres projets"},
-                ].map(item=>(
-                  <div key={item.label}>
-                    <div className="text-xs font-semibold mb-0.5" style={{ color: "#a0a898" }}>{item.label}</div>
-                    <div className="text-sm font-medium" style={{ color: "#1c1a16" }}>{item.value}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="pt-4">
-            <div className="card-sm p-6 relative" style={rot(3)}>
-              <div className="card-pin"/>
-              <div className="tape-purple absolute" style={{ width: 46, top: -8, right: 28, transform: "rotate(5deg)" }}/>
-              <div className="font-script mb-3" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>ailleurs</div>
-              <div className="space-y-2">
-                {[
-                  {label:"LinkedIn",value:"Julie Manceau",href:"https://www.linkedin.com/in/juliemanceau/"},
-                  {label:"itch.io",value:"J0ujou",href:"https://j0ujou.itch.io"},
-                ].map(item=>(
-                  <div key={item.label}>
-                    <div className="text-xs font-semibold mb-0.5" style={{ color: "#a0a898" }}>{item.label}</div>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer"
-                      className="text-sm font-medium hover:underline" style={{ color: "#3d5525" }}>{item.value}</a>
-                  </div>
-                ))}
-              </div>
-            </div>
+                <div>
+                  <div className="font-script text-lg mb-1" style={{ color: item.accent }}>{item.label}</div>
+                  <div className="text-sm font-semibold break-words" style={{ color: "#1c1a16" }}>{item.value}</div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
