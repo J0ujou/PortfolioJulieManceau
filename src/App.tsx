@@ -339,10 +339,13 @@ function ProfilePage() {
           <div className="card-pin"/>
           <div className="tape-yellow absolute" style={{ width: 56, top: -8, right: 48, transform: "rotate(4deg)" }}/>
           <div className="tape-coral absolute" style={{ width: 44, top: -8, left: 36, transform: "rotate(-5deg)" }}/>
-          <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05 }}>
-            <span style={{ color: "#1c1a16" }}>Game Design </span>
-            <span style={{ color: "#3d5525" }}>Portfolio</span>
-          </h1>
+          <div className="flex items-center justify-between gap-3 md:gap-5">
+            <h1 className="font-display leading-tight mb-3" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", lineHeight: 1.05 }}>
+              <span style={{ color: "#1c1a16" }}>Game Design </span>
+              <span style={{ color: "#3d5525" }}>Portfolio</span>
+            </h1>
+            <img src={julieBird} alt="" className="w-16 h-16 md:w-24 md:h-24 object-contain flex-shrink-0" aria-hidden="true" />
+          </div>
           <p className="text-base" style={{ color: "#5a5550" }}>
             Julie Manceau · <span className="hl-yellow">jeux vidéo</span> & <span className="hl-pink">jeux de société</span>
           </p>
@@ -363,10 +366,7 @@ function ProfilePage() {
                   <div className="font-display text-4xl mb-2" style={{ color: "#3d3530" }}>JM</div>
                   <div className="font-script text-sm mb-3" style={{ color: "#7a7060" }}>ton portrait</div>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
-                  <div className="flex items-center justify-center gap-2">
-                    <img src={julieBird} alt="" className="w-11 h-11 object-contain" aria-hidden="true" />
-                    <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
-                  </div>
+                  <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
                   <div className="text-xs mt-1" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
                 </div>
               </div>
@@ -678,7 +678,7 @@ export default function App() {
         {/* Desktop row: avatar left + nav right */}
         <div className="hidden md:flex items-center justify-between px-8 py-3">
           <div className="flex items-center gap-3 px-4 py-2 rounded-full" style={{ background: "rgba(30,26,22,0.9)" }}>
-            <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style={{ background: "#4a4540", color: "#f0e8d8" }}>:)</div>
+            <img src={julieBird} alt="" className="w-8 h-8 object-contain" aria-hidden="true" />
             <div>
               <div className="font-display text-sm leading-tight" style={{ color: "#f0e8d8" }}>Julie M.</div>
               <div className="text-xs" style={{ color: "#a09888" }}>game designer</div>
@@ -698,7 +698,7 @@ export default function App() {
         <div className="md:hidden">
           <div className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="flex items-center gap-2.5 px-3 py-2 rounded-full" style={{ background: "rgba(30,26,22,0.9)" }}>
-              <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: "#4a4540", color: "#f0e8d8" }}>:)</div>
+              <img src={julieBird} alt="" className="w-7 h-7 object-contain" aria-hidden="true" />
               <div>
                 <div className="font-display text-xs leading-tight" style={{ color: "#f0e8d8" }}>Julie M.</div>
                 <div style={{ fontSize: "0.65rem", color: "#a09888" }}>game designer</div>
