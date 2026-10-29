@@ -137,9 +137,10 @@ const WAZA_DETAILS = {
   artTeam: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"],
   gameDesignTeam: ["Rose Roy", "Hugo Rivals", "Noé Millias"],
   gallery: [
+    { src: wazaKeyArt, alt: "L'illustration principale de WAZA" },
+    { src: wazaOverview, alt: "Vue d'ensemble du prototype WAZA" },
     { src: wazaSession, alt: "Une partie de WAZA en cours" },
     { src: wazaGameBox, alt: "La boîte du prototype WAZA" },
-    { src: wazaKeyArt, alt: "L'illustration principale de WAZA" },
     { src: wazaShahiPaneer, alt: "La carte recette Shahi Paneer" },
     { src: wazaDalTadka, alt: "La carte recette Dal Tadka" },
     { src: wazaPoissonCurry, alt: "La carte recette Poisson Curry" },
@@ -157,7 +158,7 @@ const PROJECTS = [
     challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
     result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
     tags: ["Stratégie", "Tetris 3D", "Prototype", "ColorADD"],
-    img: wazaOverview,
+    img: wazaKeyArt,
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
   { id: 1, num: "N°02", title: "Tesselles",               category: "Jeux vidéo", year: "2023",
@@ -297,6 +298,11 @@ function WazaProjectContent({ details, tags, tools }: {
   tags: string[];
   tools: string[];
 }) {
+  const [activeImage, setActiveImage] = useState(0);
+  const currentImage = details.gallery[activeImage];
+  const showPrevious = () => setActiveImage(index => (index - 1 + details.gallery.length) % details.gallery.length);
+  const showNext = () => setActiveImage(index => (index + 1) % details.gallery.length);
+
   return (
     <div className="space-y-6">
       <section>
@@ -313,28 +319,6 @@ function WazaProjectContent({ details, tags, tools }: {
         <div className="font-script text-xl mb-3" style={{ color: "#75512f" }}>Pitch</div>
         <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#3d3026" }}>« {details.pitch} »</p>
       </blockquote>
-
-      <section>
-        <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>le prototype en images</div>
-        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Galerie WAZA</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {details.gallery.map((image, index) => (
-            <figure
-              key={image.src}
-              className={`rounded-2xl overflow-hidden p-2 ${index === 0 ? "sm:col-span-2" : ""}`}
-              style={{ background: "#f0ece2" }}
-            >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full aspect-[4/3] object-contain rounded-xl"
-                style={image.src === wazaKeyArt ? { width: 47, height: 35 } : undefined}
-              />
-              <figcaption className="text-xs px-2 pt-2 pb-1" style={{ color: "#7a7060" }}>{image.alt}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
       <div className="grid md:grid-cols-[1.4fr_0.8fr] gap-5">
         <section className="rounded-3xl p-6" style={{ background: "#f5f2e8" }}>
@@ -402,6 +386,60 @@ function WazaProjectContent({ details, tags, tools }: {
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
+
+      <section className="pt-4">
+        <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>le prototype en images</div>
+        <div className="flex items-end justify-between gap-4 mb-4">
+          <h2 className="font-display text-3xl" style={{ color: "#1c1a16" }}>Galerie WAZA</h2>
+          <div className="text-xs font-semibold" style={{ color: "#8b7d6b" }}>{activeImage + 1} / {details.gallery.length}</div>
+        </div>
+
+        <figure className="rounded-3xl overflow-hidden p-3 md:p-4" style={{ background: "#f0ece2" }}>
+          <div className="relative">
+            <img
+              src={currentImage.src}
+              alt={currentImage.alt}
+              className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
+              aria-live="polite"
+            />
+            <button
+              type="button"
+              onClick={showPrevious}
+              aria-label="Afficher l'image précédente"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
+              style={{ background: "rgba(250,249,244,0.92)", color: "#3d5525", boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={showNext}
+              aria-label="Afficher l'image suivante"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
+              style={{ background: "rgba(250,249,244,0.92)", color: "#3d5525", boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
+            >
+              ›
+            </button>
+          </div>
+          <figcaption className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>{currentImage.alt}</figcaption>
+        </figure>
+
+        <div className="flex gap-2 overflow-x-auto py-3" aria-label="Miniatures de la galerie WAZA">
+          {details.gallery.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => setActiveImage(index)}
+              aria-label={`Afficher : ${image.alt}`}
+              aria-pressed={activeImage === index}
+              className="flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
+              style={{ border: activeImage === index ? "3px solid #5a7a40" : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62 }}
+            >
+              <img src={image.src} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
@@ -426,7 +464,12 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
             <p className="text-lg italic mb-6" style={{ color: "#6a6560", fontFamily: "'Dancing Script', cursive" }}>« {proj.tagline} »</p>
           )}
           <div className="relative mb-6">
-            <img src={proj.img} alt={proj.title} className="w-full h-56 object-cover rounded-2xl" style={{ filter: "sepia(8%)" }}/>
+            <img
+              src={proj.img}
+              alt={proj.title}
+              className={`w-full rounded-2xl ${proj.details ? "h-80 object-contain" : "h-56 object-cover"}`}
+              style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
+            />
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style={{ background: "#3d5525" }}>{proj.year}</div>
           </div>
           {proj.details ? (
