@@ -548,7 +548,7 @@ function ProfilePage() {
                   <div className="font-script text-sm mb-3" style={{ color: "#7a7060" }}>ton portrait</div>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
                   <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
-                  <div className="text-xs mt-1" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
+                  <div className="text-xs mt-1 text-center" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
                 </div>
               </div>
             </div>
