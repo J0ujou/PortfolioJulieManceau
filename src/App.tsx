@@ -171,7 +171,7 @@ const PROJECTS = [
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
     challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
     result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
-    tags: ["Stratégie", "Tetris 3D", "Prototype", "ColorADD"],
+    tags: ["Stratégie", "2 joueurs", "Prototype", "ColorADD"],
     img: wazaKeyArt,
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
