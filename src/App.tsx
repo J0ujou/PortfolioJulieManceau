@@ -90,16 +90,67 @@ function HobbyIcon({ src }: { src: string }) {
 }
 
 // ── Data ──────────────────────────────────────────────────────────────────────
+const WAZA_DETAILS = {
+  previewGameplay: "Les joueurs doivent réaliser un maximum de recettes en manipulant des ingrédients en bois dans une casserole cubique, à la manière d'un Tetris en 3D, afin de gagner le plus de points possible.",
+  previewRole: [
+    "Gestion de projet",
+    "Conception des mécaniques",
+    "Conception manuelle du prototype : assemblage et collage",
+    "Rédaction des règles du jeu",
+    "Communication avec l'équipe artistique",
+    "Équilibrage",
+  ],
+  previewLearnings: [
+    "L'importance du matériau utilisé et de son coût",
+    "L'équilibrage",
+    "La rédaction de règles claires pour tous",
+  ],
+  introduction: [
+    "WAZA est un jeu de société réalisé en première année, représentant l'Inde et l'un de ses plus grands piliers : la cuisine.",
+    "Le prototype a été réalisé en 9 jours par une équipe de 4 Game Designers et 10 élèves en Art Graphique. Il a d'abord été présenté à des jurys, puis à des professionnels le 6 février 2026 : Camille Cherchour et Adrien Fenouillet de IELLO.",
+    "Leurs retours constructifs et positifs nous ont donné envie de reprendre prochainement le projet afin de l'équilibrer, de l'améliorer et de pouvoir le proposer à des éditeurs de jeux.",
+  ],
+  pitch: "Plongez au cœur d'une rue marchande animée en Inde et incarnez un cuisinier itinérant dans un duel culinaire palpitant ! Dans WAZA!, un jeu de stratégie et de réflexion en 3D, vous devez assembler des ingrédients dans votre casserole pour concocter des recettes typiques et gagner des roupies. Optimisez vos placements et déjouez votre adversaire grâce aux cartes actions pour devenir le prestigieux Waza, le chef le plus renommé de la région. Entre gestion spatiale, coups stratégiques et saveurs exotiques, chaque partie promet un voyage unique au cœur de la cuisine indienne !",
+  principle: [
+    "Le but de WAZA est de gagner le plus de points possible en réalisant un maximum de recettes. Chaque recette rapporte plus ou moins de points selon sa difficulté.",
+    "Pour les réaliser, les joueurs doivent placer des ingrédients dans une casserole cubique. À la manière d'un Tetris en 3D, aménager sa casserole pour placer les ingrédients, aux formes plus biscornues les unes que les autres, est primordial.",
+    "Le joueur peut également utiliser des avantages et poser des malus à ses adversaires à l'aide de cartes action et réaction.",
+    "Nous avons centré notre jeu sur la manipulation d'objets : des pièces complexes en bois représentant les ingrédients et de petites boîtes représentant les casseroles.",
+  ],
+  accessibility: "Une accessibilité supplémentaire a été pensée en intégrant ColorADD, un langage universel et inclusif d'identification des couleurs, afin de différencier les cartes sans dépendre uniquement de leur couleur.",
+  roleIntro: "Nous avons tous les quatre participé à la conception des mécaniques de jeu. Je me suis chargée de la gestion de production de ce premier prototype réalisé en équipe.",
+  roleItems: [
+    "Rédaction des règles du jeu",
+    "Communication avec l'équipe d'illustration",
+    "Conception manuelle du prototype",
+    "Équilibrage du jeu",
+  ],
+  learnings: [
+    "Ce projet m'a appris la polyvalence et m'a permis d'explorer la dimension matérielle et tactile du jeu de société.",
+    "Le choix du bois était intéressant pour le toucher, mais les retours du jury nous ont appris que le coût de conception devait être considéré dès le prototypage.",
+    "J'ai pris conscience de l'importance de règles suffisamment claires et précises pour être comprises par tous les joueurs.",
+    "Avec mes coéquipiers Game Designers, j'ai développé mes compétences en communication, en création de mécaniques originales et en équilibrage.",
+    "La conception d'un jeu de société apporte ainsi une dimension différente à la réflexion de Game Design.",
+  ],
+  collaboration: [
+    "Nous avons travaillé avec une équipe d'élèves en Art Graphique, qui a apporté une esthétique exceptionnelle et unique à notre prototype.",
+    "Leur regard extérieur a également enrichi le jeu et amélioré la compréhension de ses règles.",
+  ],
+  artTeam: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"],
+  gameDesignTeam: ["Julie Manceau", "Rose Roy", "Hugo Rivals", "Noé Millias"],
+};
+
 const PROJECTS = [
-  { id: 0, num: "N°01", title: "Ombres & Dés",           category: "Jeux de société", year: "2024",
-    type: "Jeu de rôle narratif · Print & Play",
-    tagline: "Quand l'obscurité a sa propre grammaire.",
-    desc: "Un jeu de rôle en papier où chaque choix du joueur modifie physiquement les tuiles du plateau. Inspiré des contes de fées sombres et de la mécanique des labyrinthes.",
-    challenge: "Comment rendre tangible une conséquence narrative ? Des tuiles qui se retournent, se déchirent, disparaissent — le joueur construit et détruit le monde en même temps.",
-    result: "Prototypé en 3 mois. Testé avec 12 groupes. Présenté à Paris Est Ludique 2024 avec un excellent accueil.",
-    tags: ["Narratif", "Print & Play", "Coopératif", "2–5 joueurs"],
+  { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
+    type: "Jeu de société · Game Design · Première année",
+    tagline: "Jeu de stratégie et de réflexion en 3D autour de la cuisine indienne, réalisé en 9 jours par 4 Game Designers et 10 artistes en Art Graphique.",
+    desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
+    challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
+    result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
+    tags: ["Stratégie", "Tetris 3D", "Prototype", "ColorADD"],
     img: "https://images.unsplash.com/photo-1600132806608-231446b2e7af?w=700&h=400&fit=crop&auto=format",
-    tools: ["Affinity Designer", "Notion GDD", "Playtesting itératif"] },
+    tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
+    details: WAZA_DETAILS },
   { id: 1, num: "N°02", title: "Tesselles",               category: "Jeux vidéo", year: "2023",
     type: "Puzzle / Mobile · iOS & Android",
     tagline: "La géométrie islamique comme langage de jeu.",
@@ -232,10 +283,129 @@ function UploadedDecos() {
   );
 }
 
+function WazaProjectContent({ details, tags, tools }: {
+  details: typeof WAZA_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section className="rounded-3xl p-6 md:p-7" style={{ background: "#f5edc7" }}>
+        <div className="font-script text-xl mb-2" style={{ color: "#7a5b20" }}>en bref</div>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.previewGameplay}</p>
+        <div className="grid md:grid-cols-2 gap-5">
+          <div>
+            <h2 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+            <ul className="space-y-2">
+              {details.previewRole.map(item => (
+                <li key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#4a4540" }}>
+                  <span style={{ color: "#7a5b20" }}>•</span>{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+            <ul className="space-y-2">
+              {details.previewLearnings.map(item => (
+                <li key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#4a4540" }}>
+                  <span style={{ color: "#7a5b20" }}>•</span>{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>le projet</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une cuisine indienne à manipuler</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <blockquote className="rounded-3xl p-6 md:p-8 relative" style={{ background: "#e9d7b8" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#75512f" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#3d3026" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <div className="grid md:grid-cols-[1.4fr_0.8fr] gap-5">
+        <section className="rounded-3xl p-6" style={{ background: "#f5f2e8" }}>
+          <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
+          <div className="space-y-3">
+            {details.principle.map(paragraph => (
+              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+        <section className="rounded-3xl p-6" style={{ background: "#e5ead8" }}>
+          <div className="font-script text-lg mb-2" style={{ color: "#5a7a40" }}>pour tous les joueurs</div>
+          <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}>Accessibilité</h2>
+          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.accessibility}</p>
+        </section>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-5">
+        <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
+          <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+          <ul className="space-y-2">
+            {details.roleItems.map(item => (
+              <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
+                <span style={{ color: "#5a7a40" }}>•</span>{item}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="rounded-3xl p-6" style={{ background: "#f3e3e3" }}>
+          <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+          <div className="space-y-3">
+            {details.learnings.map(paragraph => (
+              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>un projet collectif</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Collaboration avec l'Art Graphique</h2>
+        <div className="space-y-2 mb-6">
+          {details.collaboration.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#8b7d6b" }}>Équipe Art Graphique</h3>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+              {details.artTeam.map(name => <div key={name} className="text-sm" style={{ color: "#4a4540" }}>{name}</div>)}
+            </div>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#8b7d6b" }}>Équipe Game Design</h3>
+            <div className="space-y-1.5">
+              {details.gameDesignTeam.map(name => <div key={name} className="text-sm" style={{ color: "#4a4540" }}>{name}</div>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className={`${proj.details ? "max-w-4xl" : "max-w-3xl"} mx-auto`}>
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(0)}>
           <div className="card-pin"/>
@@ -253,6 +423,9 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
             <img src={proj.img} alt={proj.title} className="w-full h-56 object-cover rounded-2xl" style={{ filter: "sepia(8%)" }}/>
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style={{ background: "#3d5525" }}>{proj.year}</div>
           </div>
+          {proj.details ? (
+            <WazaProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+          ) : (
           <div className="grid md:grid-cols-3 gap-6">
             <div className="md:col-span-2 space-y-5">
               {[{label:"Le projet",text:proj.desc},{label:"Défi de design",text:proj.challenge},{label:"Résultats",text:proj.result}].map(s=>(
@@ -278,6 +451,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>
