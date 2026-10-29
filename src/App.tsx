@@ -344,7 +344,13 @@ function ProfilePage() {
               <span style={{ color: "#1c1a16" }}>Game Design </span>
               <span style={{ color: "#3d5525" }}>Portfolio</span>
             </h1>
-            <img src={julieBird} alt="" className="w-16 h-16 md:w-24 md:h-24 object-contain flex-shrink-0" aria-hidden="true" />
+            <img
+              src={julieBird}
+              alt=""
+              className="object-contain flex-shrink-0"
+              style={{ width: 50, height: 39, marginRight: 2, marginBottom: 3 }}
+              aria-hidden="true"
+            />
           </div>
           <p className="text-base" style={{ color: "#5a5550" }}>
             Julie Manceau · <span className="hl-yellow">jeux vidéo</span> & <span className="hl-pink">jeux de société</span>
@@ -697,11 +703,11 @@ export default function App() {
         {/* Mobile: avatar row then tabs row */}
         <div className="md:hidden">
           <div className="flex items-center justify-between px-4 pt-3 pb-2">
-            <div className="flex items-center gap-2.5 px-3 py-2 rounded-full" style={{ background: "rgba(30,26,22,0.9)" }}>
+            <div className="flex items-center gap-2.5 px-3 py-2 rounded-full" style={{ background: "rgba(210,215,174,0.898)" }}>
               <img src={julieBird} alt="" className="w-7 h-7 object-contain" aria-hidden="true" />
               <div>
-                <div className="font-display text-xs leading-tight" style={{ color: "#f0e8d8" }}>Julie M.</div>
-                <div style={{ fontSize: "0.65rem", color: "#a09888" }}>game designer</div>
+                <div className="font-display text-xs leading-tight" style={{ color: "#1c1a16" }}>Julie M.</div>
+                <div style={{ fontSize: "0.65rem", color: "#7a7060" }}>game designer</div>
               </div>
             </div>
           </div>
