@@ -102,6 +102,20 @@ function HobbyIcon({ src }: { src: string }) {
 // ── Data ──────────────────────────────────────────────────────────────────────
 const WAZA_DETAILS = {
   type: "Jeu de société — Première année",
+  hoverGameplay: "Les joueurs doivent réaliser un maximum de recettes en manipulant des ingrédients en bois dans une casserole cubique, à la manière d'un Tetris en 3D, afin de gagner le plus de points possibles.",
+  hoverRole: [
+    "Gestion de projet",
+    "Conception des mécaniques",
+    "Conception manuelle du prototype : assemblage, collage…",
+    "Rédaction des règles du jeu",
+    "Communication avec l'équipe artistique",
+    "Équilibrage",
+  ],
+  hoverLearnings: [
+    "L'importance du matériau utilisé et de son coût",
+    "L'équilibrage",
+    "Rédiger des règles claires pour tous",
+  ],
   introduction: [
     "WAZA est un jeu de société réalisé en première année, représentant l'Inde et un de ses plus grands piliers : la cuisine.",
     "Le prototype a été réalisé en 9 jours par une équipe de 4 Game Designers et 10 élèves en Art Graphique. Il a d'abord été présenté à des jurys, puis à des professionnels le 6 février 2026 : Camille Cherchour et Adrien Fenouillet de IELLO.",
@@ -744,6 +758,33 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                 <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>{proj.id === 0 ? "WAZA!" : proj.title}</h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
+                {proj.details && (
+                  <div className="max-h-0 opacity-0 overflow-hidden group-hover:max-h-[760px] group-hover:opacity-100 transition-all duration-500">
+                    <div className="rounded-2xl p-4 mb-4 space-y-4" style={{ background: "#f5f2e8" }}>
+                      <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>{proj.details.hoverGameplay}</p>
+                      <div>
+                        <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}>Mon rôle</div>
+                        <ul className="space-y-1">
+                          {proj.details.hoverRole.map(item => (
+                            <li key={item} className="flex gap-2 text-xs leading-relaxed" style={{ color: "#5a5550" }}>
+                              <span style={{ color: "#5a7a40" }}>•</span>{item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}>Ce que j'ai appris</div>
+                        <ul className="space-y-1">
+                          {proj.details.hoverLearnings.map(item => (
+                            <li key={item} className="flex gap-2 text-xs leading-relaxed" style={{ color: "#5a5550" }}>
+                              <span style={{ color: "#5a7a40" }}>•</span>{item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-1.5 mb-3">{proj.tags.map(t=><span key={t} className="skill-tag text-xs">{t}</span>)}</div>
                 <div className="flex justify-end">
                   <span className="text-sm font-medium group-hover:translate-x-1 transition-transform inline-block"
