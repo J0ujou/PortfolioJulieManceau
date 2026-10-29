@@ -687,6 +687,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
   filter: Category;
   setFilter: (c: Category) => void;
 }) {
+  const [mobileWazaExpanded, setMobileWazaExpanded] = useState(false);
   const filtered = filter === "Tous" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
   const amb = AMBIANCE[filter];
 
@@ -759,7 +760,21 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
                 {proj.details && (
-                  <div className="max-h-0 opacity-0 overflow-hidden group-hover:max-h-[760px] group-hover:opacity-100 transition-all duration-500">
+                  <button
+                    type="button"
+                    className="md:hidden mb-3 text-xs font-semibold"
+                    style={{ color: amb.accent, background: "none", border: "none", padding: 0 }}
+                    aria-expanded={mobileWazaExpanded}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setMobileWazaExpanded(expanded => !expanded);
+                    }}
+                  >
+                    {mobileWazaExpanded ? "▲ Réduire" : "▼ Voir plus"}
+                  </button>
+                )}
+                {proj.details && (
+                  <div className={`${mobileWazaExpanded ? "max-h-[760px] opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-[760px] md:group-hover:opacity-100`}>
                     <div className="rounded-2xl p-4 mb-4 space-y-4" style={{ background: "#f5f2e8" }}>
                       <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>{proj.details.hoverGameplay}</p>
                       <div>
