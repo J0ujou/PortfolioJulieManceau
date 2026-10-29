@@ -31,6 +31,11 @@ import wazaTamilNadu from "./imports/waza/tamil-nadu.jpg";
 import wazaDalTadka from "./imports/waza/dal-tadka.jpg";
 import wazaPoissonCurry from "./imports/waza/poisson-curry.jpg";
 import wazaGameBox from "./imports/waza/game-box.jpg";
+import hubPlatformLogo from "./imports/hub-roblox/la-plateforme.jpg";
+import hubPirateArea from "./imports/hub-roblox/pirate-area.jpg";
+import hubVolcanoIsland from "./imports/hub-roblox/volcano-island.jpg";
+import hubGamesOverview from "./imports/hub-roblox/games-hub.jpg";
+import hubCityArea from "./imports/hub-roblox/city-area.jpg";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -101,6 +106,8 @@ function HobbyIcon({ src }: { src: string }) {
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 const WAZA_DETAILS = {
+  kind: "waza" as const,
+  heroFit: "contain" as const,
   type: "Jeu de société — Première année",
   hoverGameplay: "Les joueurs doivent réaliser un maximum de recettes en manipulant des ingrédients en bois dans une casserole cubique, à la manière d'un Tetris en 3D, afin de gagner le plus de points possibles.",
   hoverRole: [
@@ -164,6 +171,45 @@ const WAZA_DETAILS = {
   ],
 };
 
+const HUB_ROBLOX_DETAILS = {
+  kind: "hub" as const,
+  heroFit: "cover" as const,
+  type: "Projet bénévole — Roblox Studio",
+  hoverGameplay: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes de plus de 8 ans fréquentant le centre mis en place par la ville de Gardanne, avec pour objectif de leur faire découvrir différents styles de jeux disponibles sur la plateforme.",
+  hoverRole: [
+    "Choix d'expériences variées et adaptées",
+    "Level Design et esthétique",
+  ],
+  hoverLearnings: [
+    "Découverte de Roblox Studio",
+    "Trouver des expériences adaptées à un âge cible",
+  ],
+  introduction: [
+    "Ce projet consiste en la création d'un Hub Roblox destiné aux jeunes fréquentant un centre mis en place par la ville de Gardanne, qui propose des ateliers et activités de loisir pour les enfants de plus de 8 ans.",
+    "L'objectif était de proposer aux jeunes arrivant sur la plateforme une sélection de jeux aux styles différents, sélectionnés par Tom Meiffren et moi-même, afin de leur faire découvrir une partie de l'étendue des expériences disponibles sur Roblox.",
+    "Cette sélection permet également d'éviter que les jeunes ne découvrent directement des serveurs qui ne sont pas adaptés à leur âge, ce qui constitue l'un des problèmes actuels de la plateforme.",
+  ],
+  hub: [
+    "En moins d'un mois, nous avons créé ce Hub en utilisant exclusivement des éléments gratuits proposés par Roblox Studio.",
+    "Nous avons porté une attention particulière à ce que le lieu reste agréable et immersif.",
+    "Chaque portail est accompagné d'un décor permettant d'illustrer le jeu avant que le joueur ne le rejoigne pour le tester.",
+  ],
+  roleIntro: "Chaque tâche a été réalisée conjointement avec mon coéquipier.",
+  roleItems: [
+    "Sélection des jeux proposés",
+    "Level Design et esthétique",
+  ],
+  learning: "Ce projet m'a permis de travailler sur une approche différente du Game Design, davantage centrée sur la découverte du jeu vidéo et l'expérience d'un jeune public que sur la création d'un jeu complet.",
+  team: ["Tom Meiffren"],
+  gallery: [
+    { src: hubGamesOverview, alt: "Vue générale du Hub Roblox et de ses portails" },
+    { src: hubPlatformLogo, alt: "Logo de La Plateforme de Gardanne" },
+    { src: hubPirateArea, alt: "Zone portuaire et portail de l'univers pirate" },
+    { src: hubVolcanoIsland, alt: "Île centrale, volcan et phare du Hub" },
+    { src: hubCityArea, alt: "Zone urbaine et portail vers Pizza Place" },
+  ],
+};
+
 const PROJECTS = [
   { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
     type: "Jeu de société · Game Design · Première année",
@@ -211,15 +257,16 @@ const PROJECTS = [
     tags: ["Platformer", "PC", "Game Jam", "48h"],
     img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Aseprite", "GitHub"] },
-  { id: 4, num: "N°05", title: "Ludobiblio",              category: "Annexe", year: "2022–23",
-    type: "Bénévolat · Médiathèque de Paris 13e",
-    tagline: "Rendre les jeux de plateau accessibles à tous.",
-    desc: "Animation d'ateliers jeux de plateau hebdomadaires à la médiathèque de Paris 13e — familles, enfants, seniors. Sélection, conseil et initiation à une centaine de titres.",
-    challenge: "Adapter la médiation selon les publics : expliquer Magic Kingdom à un enfant de 7 ans ou Wingspan à une retraitée sans jamais perdre leur attention.",
-    result: "120 ateliers animés sur 18 mois. Une collection de 90 jeux enrichie et cataloguée. Partenariat reconduit et étendu à deux médiathèques supplémentaires.",
-    tags: ["Bénévolat", "Médiation", "Famille", "Accessible"],
-    img: "https://images.unsplash.com/photo-1629760946220-5693ee4c46ac?w=700&h=400&fit=crop&auto=format",
-    tools: ["Facilitation", "Sélection de jeux", "Atelier"] },
+  { id: 4, num: "N°05", title: "Hub Roblox",               category: "Annexe", year: "2026",
+    type: "Projet bénévole · Roblox Studio · Médiation jeu vidéo",
+    tagline: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes de plus de 8 ans fréquentant le centre mis en place par la ville de Gardanne.",
+    desc: "Un espace immersif qui permet à un jeune public de découvrir une sélection d'expériences Roblox variées et adaptées.",
+    challenge: "Créer un hub lisible et attractif uniquement avec des éléments gratuits, tout en guidant les jeunes vers des serveurs adaptés à leur âge.",
+    result: "Un environnement complet construit en moins d'un mois avec des portails thématiques illustrant chaque expérience.",
+    tags: ["Roblox Studio", "Médiation", "8 ans et +", "Bénévolat"],
+    img: hubGamesOverview,
+    tools: ["Level Design", "Sélection de jeux", "Roblox Studio"],
+    details: HUB_ROBLOX_DETAILS },
 ];
 
 const CATEGORIES: Category[] = ["Tous", "Jeux vidéo", "Jeux de société", "Annexe"];
@@ -307,16 +354,79 @@ function UploadedDecos() {
   );
 }
 
+function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
+  images: Array<{ src: string; alt: string }>;
+  title: string;
+  eyebrow: string;
+  accent?: string;
+}) {
+  const [activeImage, setActiveImage] = useState(0);
+  const currentImage = images[activeImage];
+  const showPrevious = () => setActiveImage(index => (index - 1 + images.length) % images.length);
+  const showNext = () => setActiveImage(index => (index + 1) % images.length);
+
+  return (
+    <section className="pt-4">
+      <div className="font-script text-lg mb-1" style={{ color: accent }}>{eyebrow}</div>
+      <div className="flex items-end justify-between gap-4 mb-4">
+        <h2 className="font-display text-3xl" style={{ color: "#1c1a16" }}>{title}</h2>
+        <div className="text-xs font-semibold" style={{ color: "#8b7d6b" }}>{activeImage + 1} / {images.length}</div>
+      </div>
+
+      <figure className="rounded-3xl overflow-hidden p-3 md:p-4" style={{ background: "#f0ece2" }}>
+        <div className="relative">
+          <img
+            src={currentImage.src}
+            alt={currentImage.alt}
+            className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
+            aria-live="polite"
+          />
+          <button
+            type="button"
+            onClick={showPrevious}
+            aria-label="Afficher l'image précédente"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
+            style={{ background: "rgba(250,249,244,0.92)", color: accent, boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={showNext}
+            aria-label="Afficher l'image suivante"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
+            style={{ background: "rgba(250,249,244,0.92)", color: accent, boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
+          >
+            ›
+          </button>
+        </div>
+        <figcaption className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>{currentImage.alt}</figcaption>
+      </figure>
+
+      <div className="flex gap-2 overflow-x-auto py-3" aria-label={`Miniatures de ${title}`}>
+        {images.map((image, index) => (
+          <button
+            key={image.src}
+            type="button"
+            onClick={() => setActiveImage(index)}
+            aria-label={`Afficher : ${image.alt}`}
+            aria-pressed={activeImage === index}
+            className="flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
+            style={{ border: activeImage === index ? `3px solid ${accent}` : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62 }}
+          >
+            <img src={image.src} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function WazaProjectContent({ details, tags, tools }: {
   details: typeof WAZA_DETAILS;
   tags: string[];
   tools: string[];
 }) {
-  const [activeImage, setActiveImage] = useState(0);
-  const currentImage = details.gallery[activeImage];
-  const showPrevious = () => setActiveImage(index => (index - 1 + details.gallery.length) % details.gallery.length);
-  const showNext = () => setActiveImage(index => (index + 1) % details.gallery.length);
-
   return (
     <div className="space-y-6">
       <section>
@@ -401,59 +511,77 @@ function WazaProjectContent({ details, tags, tools }: {
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
 
-      <section className="pt-4">
-        <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>le prototype en images</div>
-        <div className="flex items-end justify-between gap-4 mb-4">
-          <h2 className="font-display text-3xl" style={{ color: "#1c1a16" }}>Galerie WAZA</h2>
-          <div className="text-xs font-semibold" style={{ color: "#8b7d6b" }}>{activeImage + 1} / {details.gallery.length}</div>
-        </div>
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie WAZA"
+        eyebrow="le prototype en images"
+      />
+    </div>
+  );
+}
 
-        <figure className="rounded-3xl overflow-hidden p-3 md:p-4" style={{ background: "#f0ece2" }}>
-          <div className="relative">
-            <img
-              src={currentImage.src}
-              alt={currentImage.alt}
-              className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
-              aria-live="polite"
-            />
-            <button
-              type="button"
-              onClick={showPrevious}
-              aria-label="Afficher l'image précédente"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
-              style={{ background: "rgba(250,249,244,0.92)", color: "#3d5525", boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onClick={showNext}
-              aria-label="Afficher l'image suivante"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl transition-transform hover:scale-105"
-              style={{ background: "rgba(250,249,244,0.92)", color: "#3d5525", boxShadow: "0 2px 10px rgba(0,0,0,0.15)" }}
-            >
-              ›
-            </button>
-          </div>
-          <figcaption className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>{currentImage.alt}</figcaption>
-        </figure>
-
-        <div className="flex gap-2 overflow-x-auto py-3" aria-label="Miniatures de la galerie WAZA">
-          {details.gallery.map((image, index) => (
-            <button
-              key={image.src}
-              type="button"
-              onClick={() => setActiveImage(index)}
-              aria-label={`Afficher : ${image.alt}`}
-              aria-pressed={activeImage === index}
-              className="flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
-              style={{ border: activeImage === index ? "3px solid #5a7a40" : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62 }}
-            >
-              <img src={image.src} alt="" className="w-full h-full object-cover" aria-hidden="true" />
-            </button>
+function HubRobloxProjectContent({ details, tags, tools }: {
+  details: typeof HUB_ROBLOX_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#7a6048" }}>le projet</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Un point d'entrée adapté aux jeunes</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
           ))}
         </div>
       </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e6eadf" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#5a714e" }}>construit en moins d'un mois</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Le Hub</h2>
+        <div className="space-y-3">
+          {details.hub.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="grid md:grid-cols-2 gap-5">
+        <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
+          <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+          <ul className="space-y-2">
+            {details.roleItems.map(item => (
+              <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
+                <span style={{ color: "#6f825f" }}>•</span>{item}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="rounded-3xl p-6" style={{ background: "#e3e8ec" }}>
+          <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.learning}</p>
+        </section>
+      </div>
+
+      <section className="rounded-3xl p-6" style={{ background: "#eee8dc" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#7a6048" }}>en collaboration avec</div>
+        <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Équipe</h2>
+        {details.team.map(name => <div key={name} className="text-sm font-semibold" style={{ color: "#4a4540" }}>{name}</div>)}
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie du Hub"
+        eyebrow="les espaces en images"
+        accent="#5a3820"
+      />
     </div>
   );
 }
@@ -481,13 +609,17 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
             <img
               src={proj.img}
               alt={proj.title}
-              className={`w-full rounded-2xl ${proj.details ? "h-80 object-contain" : "h-56 object-cover"}`}
+              className={`w-full rounded-2xl ${proj.details ? `h-80 ${proj.details.heroFit === "contain" ? "object-contain" : "object-cover"}` : "h-56 object-cover"}`}
               style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
             />
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style={{ background: "#3d5525" }}>{proj.year}</div>
           </div>
           {proj.details ? (
-            <WazaProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            proj.details.kind === "waza" ? (
+              <WazaProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <HubRobloxProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
             <div className="md:col-span-2 space-y-5">
@@ -687,7 +819,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
   filter: Category;
   setFilter: (c: Category) => void;
 }) {
-  const [mobileWazaExpanded, setMobileWazaExpanded] = useState(false);
+  const [expandedPreviewId, setExpandedPreviewId] = useState<number | null>(null);
   const filtered = filter === "Tous" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
   const amb = AMBIANCE[filter];
 
@@ -764,17 +896,17 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                     type="button"
                     className="md:hidden mb-3 text-xs font-semibold"
                     style={{ color: amb.accent, background: "none", border: "none", padding: 0 }}
-                    aria-expanded={mobileWazaExpanded}
+                    aria-expanded={expandedPreviewId === proj.id}
                     onClick={(event) => {
                       event.stopPropagation();
-                      setMobileWazaExpanded(expanded => !expanded);
+                      setExpandedPreviewId(currentId => currentId === proj.id ? null : proj.id);
                     }}
                   >
-                    {mobileWazaExpanded ? "▲ Réduire" : "▼ Voir plus"}
+                    {expandedPreviewId === proj.id ? "▲ Réduire" : "▼ Voir plus"}
                   </button>
                 )}
                 {proj.details && (
-                  <div className={`${mobileWazaExpanded ? "max-h-[760px] opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-[760px] md:group-hover:opacity-100`}>
+                  <div className={`${expandedPreviewId === proj.id ? "max-h-[760px] opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-[760px] md:group-hover:opacity-100`}>
                     <div className="rounded-2xl p-4 mb-4 space-y-4" style={{ background: "#f5f2e8" }}>
                       <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>{proj.details.hoverGameplay}</p>
                       <div>
@@ -964,7 +1096,7 @@ export default function App() {
           <ProjetsPage onSelectProject={id=>setProjectDetail(id)} filter={filter} setFilter={setFilter}/>
         )}
         {tab === "projets" && projectDetail !== null && (
-          <ProjectDetail proj={PROJECTS[projectDetail]} onBack={()=>setProjectDetail(null)}/>
+          <ProjectDetail proj={PROJECTS.find(project => project.id === projectDetail)!} onBack={()=>setProjectDetail(null)}/>
         )}
         {tab === "contact" && <ContactPage />}
       </main>
