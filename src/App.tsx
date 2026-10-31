@@ -36,6 +36,13 @@ import hubPirateArea from "./imports/hub-roblox/pirate-area.jpg";
 import hubVolcanoIsland from "./imports/hub-roblox/volcano-island.jpg";
 import hubGamesOverview from "./imports/hub-roblox/games-hub.jpg";
 import hubCityArea from "./imports/hub-roblox/city-area.jpg";
+import theatreGariguette from "./imports/theatre-ombres/gariguette-studio.webp";
+import theatreConcept from "./imports/theatre-ombres/concept-art.webp";
+import theatrePoster from "./imports/theatre-ombres/poster.webp";
+import theatreShadowStage from "./imports/theatre-ombres/shadow-stage.webp";
+import theatreMainStage from "./imports/theatre-ombres/main-stage.webp";
+import theatreTicketBooth from "./imports/theatre-ombres/ticket-booth.webp";
+import theatreBackstage from "./imports/theatre-ombres/backstage.webp";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -388,6 +395,72 @@ const IJANOO_DETAILS = {
   ],
 };
 
+const THEATRE_DETAILS = {
+  kind: "theatre" as const,
+  heroFit: "cover" as const,
+  type: "Expérience VR — MOBART",
+  hoverGameplay: "Expérience immersive en réalité virtuelle créée à l'occasion de MOBART. Le joueur devient metteur en scène en assemblant des figurines pour créer ses propres histoires, avec 12 fins différentes.",
+  hoverRole: [
+    "Lead Game Design",
+    "Narrative Design",
+    "Communication avec le pôle 3D",
+    "Support au développement",
+  ],
+  hoverLearnings: [
+    "Les bases de la réalité virtuelle et de son optimisation",
+    "L'importance de l'organisation et de la communication entre les pôles",
+    "Les spécificités de l'écriture interactive",
+  ],
+  introduction: [
+    "Théâtre des Ombres est une expérience accessible en réalité virtuelle.",
+    "Ce projet a été réalisé en un mois, avec une équipe composée de 7 Game Designers et 12 artistes 3D. Il s'agissait de notre premier projet impliquant une communication aussi importante entre les pôles Game Design et 3D. C'est également le premier gros projet réalisé sur le moteur de jeu Unity.",
+    "Il a par la suite été exposé au festival MOBART le 3 juin 2026, un festival centré sur toutes les formes d'art, où de nombreux étudiants de BRASSART Aix-en-Provence et des écoles partenaires participent et exposent.",
+  ],
+  pitch: "Gariguette Studio vous invite à découvrir Théâtre des Ombres, une expérience immersive où chaque mise en scène donne naissance à une histoire unique. Placez les figurines comme vous le souhaitez, expérimentez différentes situations et observez les conséquences de vos choix prendre vie sous vos yeux. Créez, testez, imaginez… et devenez le metteur en scène de votre propre récit.",
+  principle: [
+    "Le but de cette expérience est de construire ses propres pièces de théâtre, en totale immersion dans un univers où les figurines en bois prennent vie une fois le rideau ouvert.",
+    "Le joueur contemple, cherche des figurines en bois cassées, recolle les morceaux et les place sur leurs piédestaux. La magie prend forme et l'histoire prend vie : chaque combinaison offre une fin différente.",
+    "Il existe 12 fins au total, chacune animée et comptabilisée.",
+    "La réalité virtuelle apporte un aspect plus immersif à l'expérience. Les contrôles restent simplifiés afin de rendre l'expérience accessible à un large public.",
+  ],
+  roleIntro: "J'étais Lead du pôle Game Design, avec également un rôle de communication avec le pôle 3D, de Narrative Design et de support au développement.",
+  management: [
+    "La gestion du projet reposait sur plusieurs leads. En Game Design, nous étions un lead, moi-même, et un co-lead. Cela permettait notamment d'assurer une bonne gestion du projet du côté Game Design lorsque je communiquais avec les artistes 3D.",
+    "Cette organisation et cette communication entre les différents rôles étaient primordiales pour assurer la progression du projet, particulièrement avec une équipe aussi nombreuse.",
+  ],
+  threeDLeads: [
+    "Gestion de projet",
+    "Tech Art",
+    "Direction artistique",
+  ],
+  narration: [
+    "Avec deux autres Game Designers, nous avons également pris en charge la narration du projet.",
+    "Nous avons dû réfléchir aux différentes possibilités offertes par les figurines et construire une arborescence narrative permettant de structurer les différentes histoires et leurs 12 fins.",
+  ],
+  developmentSupport: "J'ai également assuré un rôle de support au développement tout au long de la production.",
+  learnings: [
+    "Ce projet m'a permis d'apprendre énormément sur de nombreux domaines.",
+    "J'ai pu découvrir les bases de la réalité virtuelle, notamment l'importance du risque de cinétose, ainsi que l'optimisation, qui représentait un défi majeur : nous devions offrir une expérience fluide avec au moins 60 FPS constants sur des Meta Quest 3, sans branchement filaire.",
+    "J'ai également appris le fonctionnement d'un scénario interactif. La construction de l'arborescence nous a obligés à réfléchir aux différentes possibilités narratives et à leurs conséquences tout en gardant une cohérence entre les différentes histoires.",
+    "Ce projet m'a aussi permis de comprendre l'importance de l'organisation et de la gestion pour assurer le bon fonctionnement et la cohésion d'une équipe. La communication et le lien avec les autres pôles ont été au cœur du projet, notamment dans le cadre de mon rôle de Lead Game Design et de mes échanges avec les artistes 3D.",
+    "Enfin, j'ai pu constater l'importance des retours utilisateurs pour améliorer la qualité de l'expérience.",
+  ],
+  future: [
+    "Ce projet restera pour moi celui dont je suis le plus fière pour l'instant dans l'ensemble de mon enseignement en Game Design.",
+    "À l'issue de ce projet, qui a enchanté l'ensemble du groupe, nous avons créé un petit studio étudiant en souvenir, sous le nom de Gariguette Studio.",
+    "Nous travaillons actuellement à faire exister réellement ce studio, avec, nous l'espérons, de nouveaux projets sous ce nom.",
+  ],
+  gallery: [
+    { src: theatreMainStage, alt: "La scène principale du Théâtre des Ombres" },
+    { src: theatrePoster, alt: "L'affiche officielle de Théâtre des Ombres" },
+    { src: theatreShadowStage, alt: "Une histoire jouée en silhouettes sur la scène" },
+    { src: theatreBackstage, alt: "L'espace de préparation et les accessoires du théâtre" },
+    { src: theatreTicketBooth, alt: "La billetterie de l'expérience" },
+    { src: theatreConcept, alt: "Concept art du théâtre d'ombres" },
+    { src: theatreGariguette, alt: "Logo de Gariguette Studio" },
+  ],
+};
+
 const PROJECTS = [
   { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
     type: "Jeu de société · Game Design · Première année",
@@ -429,15 +502,16 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1617850332221-2c039479d407?w=700&h=400&fit=crop&auto=format",
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
-  { id: 5, num: "N°06", title: "Fantômes de Pixels",       category: "Jeux vidéo", year: "2024",
-    type: "Platformer / Exploration · PC (Game Jam)",
-    tagline: "Et si la mort n'était qu'une autre façon de jouer ?",
-    desc: "Jeu de plateformes où l'on incarne le fantôme d'un ancien joueur ayant échoué à finir le niveau. Le plateau est parsemé des traces des runs précédents — erreurs et victoires partielles deviennent des indices.",
-    challenge: "Transformer l'échec en mécanique de jeu positive. Chaque mort doit apporter une information concrète au joueur suivant, sans rendre le jeu trop facile.",
-    result: "Réalisé en 48h lors de la Global Game Jam 2024. 1er prix « Mécanique originale » parmi 23 équipes. Disponible sur itch.io.",
-    tags: ["Platformer", "PC", "Game Jam", "48h"],
-    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=700&h=400&fit=crop&auto=format",
-    tools: ["Unity", "Aseprite", "GitHub"] },
+  { id: 5, num: "N°06", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2026",
+    type: "Expérience VR · Game Lead · Game Design · Narrative Design · MOBART",
+    tagline: "Expérience immersive en réalité virtuelle créée pour MOBART sur Unity en un mois par 7 Game Designers et 12 artistes 3D, avec 12 fins différentes.",
+    desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
+    challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
+    result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
+    tags: ["Réalité virtuelle", "Narratif", "MOBART", "12 fins"],
+    img: theatreMainStage,
+    tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
+    details: THEATRE_DETAILS },
   { id: 4, num: "N°05", title: "Hub Roblox",               category: "Annexe", year: "2026",
     type: "Projet bénévole · Roblox Studio · Médiation jeu vidéo",
     tagline: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes de plus de 8 ans fréquentant le centre mis en place par la ville de Gardanne.",
@@ -1044,6 +1118,107 @@ function IjanooProjectContent({ details, tags, tools }: {
   );
 }
 
+function TheatreProjectContent({ details, tags, tools }: {
+  details: typeof THEATRE_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#7b4d56" }}>expérience VR</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Devenez metteur en scène</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#eadde0" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#7b4d56" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#3d2f32" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe de l'expérience</h2>
+        <div className="space-y-3">
+          {details.principle.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#7b4d56" }}>lead et narration</div>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+
+        <div className="grid md:grid-cols-3 gap-5">
+          <div className="rounded-3xl p-5" style={{ background: "#f5edc7" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Gestion & communication</h3>
+            <div className="space-y-3 mb-4">
+              {details.management.map(paragraph => (
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#8a671d" }}>Leads du pôle 3D</div>
+            <ul className="space-y-1">
+              {details.threeDLeads.map(item => (
+                <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}><span>•</span>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl p-5" style={{ background: "#e8e1ed" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Narration</h3>
+            <div className="space-y-3">
+              {details.narration.map(paragraph => (
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl p-5" style={{ background: "#e5ead8" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Support au développement</h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.developmentSupport}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe5ed" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>VR, optimisation et équipe</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+        <div className="space-y-3">
+          {details.learnings.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee0d7" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#8a5f48" }}>Gariguette Studio</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une suite au projet</h2>
+        <div className="space-y-3">
+          {details.future.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie Théâtre des Ombres"
+        eyebrow="l'expérience en images"
+        accent="#7b4d56"
+      />
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
@@ -1081,8 +1256,10 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               <BoulotDodoProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             ) : proj.details.kind === "happy" ? (
               <HappyPlaceProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
-            ) : (
+            ) : proj.details.kind === "ijanoo" ? (
               <IjanooProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <TheatreProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
