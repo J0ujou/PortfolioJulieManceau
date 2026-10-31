@@ -330,6 +330,64 @@ const HAPPY_PLACE_DETAILS = {
   videoUrl: "https://youtu.be/tN4HXxpmdYc?si=VzwcpHYX7OYdRF3u",
 };
 
+const IJANOO_DETAILS = {
+  kind: "ijanoo" as const,
+  heroFit: "cover" as const,
+  type: "Projet de fin d'études — Projet en cours",
+  hoverGameplay: "Dans IJANOO, le joueur incarne un employé d'un centre de gestion électronique à la veille de l'an 2000. Victime d'une anomalie, il voit ses actions passées se rejouer sous forme d'échos qu'il doit exploiter comme des clones pour résoudre des énigmes et atteindre le Centre Général avant minuit.",
+  hoverRole: [
+    "Cheffe de projet et gestion de projet",
+    "Lead Direction Artistique",
+    "Support au développement",
+    "Communication avec des artistes",
+    "UI/UX",
+  ],
+  hoverLearnings: [
+    "Gérer un projet de longue durée",
+    "Anticiper les risques et les aléas de production",
+    "Faire évoluer une idée personnelle en projet commun porté par toute une équipe",
+    "L'importance du visuel d'un jeu",
+  ],
+  introduction: [
+    "IJANOO : Happy New Year est mon projet de fin d'études. Il est actuellement en cours de développement sur le moteur de jeu Unity.",
+    "Le projet a été sélectionné parmi 4 projets sur 17 pour être développé comme projet de fin d'études. Nous disposons d'une durée de production de 9 mois, avec une équipe composée de 4 Game Designers.",
+    "En tant que cheffe de projet, ce projet représente une nouvelle étape dans mon parcours : il s'agit d'un projet plus long, plus important en termes de production et particulièrement personnel puisqu'il est issu d'une idée originale que j'avais initialement imaginée.",
+    "Le projet étant encore en cours de production, les éléments présentés ici correspondent à son état actuel et à nos objectifs de production.",
+  ],
+  pitch: "IJANOO : Happy New Year est un puzzle-platformer 2D où le joueur incarne IJANOO, un employé anonyme d'un immense centre de gestion électronique. À la veille du passage à l'an 2000, un mystérieux événement provoque une anomalie : IJANOO voit ses actions passées se rejouer sous forme d'échos. Le joueur doit alors exploiter ces échos comme des « clones » pour résoudre des énigmes environnementales, franchir des plateformes et traverser les différents pôles du centre. Son objectif : atteindre le Centre Général et réparer l'anomalie avant minuit.",
+  principle: [
+    "Le but du jeu est de parvenir à la fin du parcours : le Centre Général. Pour y arriver, le joueur doit résoudre des énigmes environnementales et progresser de plateforme en plateforme.",
+    "L'histoire se déroule autour du thème du bug de l'an 2000, dans un monde microscopique que les humains ignorent : un centre de gestion électronique chargé de veiller au bon fonctionnement des appareils électroniques du monde.",
+    "Ce centre est séparé en différents pôles, chacun ayant un rôle précis ainsi que des décors et des couleurs propres. Dans le jeu, le joueur traverse trois pôles différents avant d'atteindre le Centre Général, le cerveau du centre où se trouve le boss.",
+    "L'anomalie qui se développe en IJANOO lui permet d'utiliser ses échos pour résoudre les énigmes. Chaque pôle lui permet également de développer une capacité supplémentaire.",
+    "Le jeu repose ainsi sur la manipulation de compétences au service d'énigmes environnementales, le tout dans un univers unique et décalé. La narration apporte de la légèreté à l'expérience et accompagne le joueur jusqu'au dénouement de l'histoire.",
+  ],
+  roleIntro: "Je suis cheffe de projet, lead Direction Artistique et UI/UX, et support au développement.",
+  projectManagement: "La gestion d'un projet de cette durée implique de nouvelles responsabilités, notamment la mise en place d'une méthode Agile avec un Gantt sur le long terme, la définition d'un scope précis et la gestion des risques et des aléas pouvant intervenir au cours de la production.",
+  artDirection: [
+    "Je m'occupe également de la direction artistique, ainsi que de la création des listes d'assets et de l'UI/UX, afin d'assurer une communication optimale avec les artistes et de maintenir une cohérence dans la production visuelle.",
+    "La direction artistique représente un point important du projet. Je travaille donc également dans une démarche de communication avec les artistes afin de faire évoluer et concrétiser l'esthétique du jeu.",
+  ],
+  developmentSupport: "Enfin, je suis en support au développement, aux côtés d'un Game Designer qui est le développeur principal, afin d'assurer une sécurité et une efficacité supplémentaires dans la production.",
+  productionIntro: "La durée de production de 9 mois représente un défi différent des workshops plus courts réalisés précédemment.",
+  productionNeeds: [
+    "Un planning à long terme",
+    "Un scope précis",
+    "Une gestion des risques",
+    "Un suivi des aléas de production",
+    "Une communication régulière avec les différents membres de l'équipe",
+    "Une démarche avec les artistes pour développer l'esthétique du jeu",
+  ],
+  productionConclusion: "Cette organisation doit nous permettre de faire évoluer le projet tout en gardant une vision claire de ce qui est réalisable dans le temps imparti.",
+  learnings: [
+    "Ce projet me permet de mettre en pratique le travail de cheffe de projet sur une production de longue durée, notamment à travers des mises en situation proches d'une démarche professionnelle avec des clients.",
+    "J'apprends également l'importance de la gestion des risques et des aléas du projet, qui peuvent faire évoluer les priorités et nécessiter d'adapter la production. Il est nécessaire d'adapter le projet selon les autres rendus et événements de l'année.",
+    "Enfin, ce projet m'amène à travailler sur une problématique particulièrement importante pour moi : adapter un projet personnel à une vision commune.",
+    "Partir d'une idée issue de mon imagination implique de savoir accepter les nouvelles idées et les différentes visions apportées par les autres membres de l'équipe. Ces échanges permettent de faire évoluer le concept et de faire émerger de nouvelles idées auxquelles je n'aurais pas forcément pensé seule.",
+    "Comme le projet est en cours, je ne manquerai pas de compléter les nombreuses autres choses que je vais apprendre.",
+  ],
+};
+
 const PROJECTS = [
   { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
     type: "Jeu de société · Game Design · Première année",
@@ -361,15 +419,16 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1635183783375-98e857771351?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
-  { id: 3, num: "N°04", title: "Verdana Protocol",        category: "Jeux vidéo", year: "2022",
-    type: "Stratégie / Gestion · PC",
-    tagline: "Dans l'effondrement, chaque décision a un prix humain.",
-    desc: "Prototype d'un jeu de gestion d'équipe dans un monde post-effondrement. Système de morale dynamique où ressources et valeurs des personnages interagissent de façon organique.",
-    challenge: "Concevoir un système de morale non-manichéen. Les « mauvaises » décisions devaient avoir une logique interne, pas une pénalité mécanique.",
-    result: "Prototype en 3 mois, équipe de 4. Projet de fin d'études aux Gobelins — mention « Excellent ».",
-    tags: ["Stratégie", "PC", "Équipe 4", "Prototype"],
+  { id: 3, num: "N°04", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "En cours",
+    type: "Projet de fin d'études · Puzzle-platformer 2D · Cheffe de projet · Direction artistique",
+    tagline: "Projet de fin d'études issu d'une idée personnelle, sélectionné parmi 4 projets sur 17 pour être développé sur 9 mois par une équipe de 4 Game Designers.",
+    desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
+    challenge: "Piloter une production de 9 mois, fédérer une vision commune et anticiper les risques autour d'un projet personnel devenu collectif.",
+    result: "Projet actuellement en cours de développement sur Unity.",
+    tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity"],
     img: "https://images.unsplash.com/photo-1617850332221-2c039479d407?w=700&h=400&fit=crop&auto=format",
-    tools: ["Unity", "Notion GDD", "Miro", "Figma"] },
+    tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
+    details: IJANOO_DETAILS },
   { id: 5, num: "N°06", title: "Fantômes de Pixels",       category: "Jeux vidéo", year: "2024",
     type: "Platformer / Exploration · PC (Game Jam)",
     tagline: "Et si la mort n'était qu'une autre façon de jouer ?",
@@ -891,6 +950,100 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
   );
 }
 
+function IjanooProjectContent({ details, tags, tools }: {
+  details: typeof IJANOO_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="rounded-2xl px-5 py-4 flex items-center gap-3" style={{ background: "#f5edc7" }}>
+        <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: "#d39b24", boxShadow: "0 0 0 5px rgba(211,155,36,0.16)" }} />
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#8a671d" }}>Projet en cours</div>
+          <div className="text-sm mt-0.5" style={{ color: "#4a4030" }}>Production de 9 mois sur Unity — les contenus présentés reflètent l'état actuel du projet.</div>
+        </div>
+      </div>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>projet de fin d'études</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une idée personnelle devenue collective</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe5ed" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#5d6f8a" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303946" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
+        <div className="space-y-3">
+          {details.principle.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>pilotage et vision</div>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+        <div className="grid md:grid-cols-3 gap-5">
+          <div className="rounded-3xl p-5" style={{ background: "#f5edc7" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Cheffe de projet</h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.projectManagement}</p>
+          </div>
+          <div className="rounded-3xl p-5" style={{ background: "#eee0e8" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Direction artistique & UI/UX</h3>
+            <div className="space-y-3">
+              {details.artDirection.map(paragraph => (
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl p-5" style={{ background: "#e5ead8" }}>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Support au développement</h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.developmentSupport}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e3e8ec" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>neuf mois de production</div>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Production et gestion de projet</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.productionIntro}</p>
+        <div className="grid sm:grid-cols-2 gap-2 mb-5">
+          {details.productionNeeds.map(item => (
+            <div key={item} className="flex gap-2 rounded-xl px-3 py-2 text-sm" style={{ background: "rgba(255,255,255,0.55)", color: "#4a4540" }}>
+              <span style={{ color: "#5d6f8a" }}>•</span>{item}
+            </div>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.productionConclusion}</p>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'apprends</h2>
+        <div className="space-y-3">
+          {details.learnings.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
@@ -926,8 +1079,10 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               <HubRobloxProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             ) : proj.details.kind === "boulot" ? (
               <BoulotDodoProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
-            ) : (
+            ) : proj.details.kind === "happy" ? (
               <HappyPlaceProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <IjanooProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
