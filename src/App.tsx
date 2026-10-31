@@ -271,6 +271,65 @@ const BOULOT_DODO_DETAILS = {
   ],
 };
 
+const HAPPY_PLACE_DETAILS = {
+  kind: "happy" as const,
+  heroFit: "cover" as const,
+  type: "Expérience courte — Global Game Jam 2026",
+  hoverGameplay: "Le joueur incarne un patient hospitalisé victime d'hallucinations liées à son manque d'oxygène. Il doit s'échapper d'une chambre qu'il perçoit comme un univers enfantin, en s'appuyant sur les sons et les objets qui lui permettent de retrouver progressivement la réalité, tout en surveillant son oxygène.",
+  hoverRole: [
+    "Level Design",
+    "Communication avec l'équipe 3D",
+    "Intégration des assets et textures",
+    "Animations",
+    "UI/UX",
+    "Support au développement",
+  ],
+  hoverLearnings: [
+    "L'importance de la cohésion d'équipe",
+    "La gestion du temps et des priorités",
+    "Développer le potentiel créatif d'un thème sans s'arrêter à son sens le plus courant",
+  ],
+  introduction: [
+    "HAPPY PLACE est une démo et un jeu court de puzzle et de survie à la première personne, réalisé sur Unity lors de la Global Game Jam 2026 autour du thème « Masque ».",
+    "La ville de Toulon y a proposé un grand événement tout au long de la Game Jam, avec notamment des prix réservés aux participants présents sur place. Notre équipe a obtenu le prix du meilleur Sound Design.",
+    "Le projet a été réalisé en 2 jours par une équipe composée de 3 Game Designers et 4 artistes 3D.",
+  ],
+  pitch: "Happy Place est un jeu de puzzle et de survie à la première personne. Vous incarnez un patient hospitalisé qui semble manquer d'oxygène, ce qui provoque chez lui des hallucinations. Il doit trouver un moyen de s'échapper de cet univers enfantin et irréel en s'accrochant aux sons et aux objets qui lui rappellent la réalité. Mais pour cela, il doit faire vite et trouver sur son chemin des bouteilles d'oxygène qui lui permettront de rester en vie, car son manque d'oxygène finira par causer sa mort.",
+  principle: [
+    "Le but de l'expérience est de permettre au patient de s'évader de la pièce dans laquelle il se trouve.",
+    "Atteint d'hallucinations et portant un masque à oxygène d'hôpital, il perçoit sa chambre comme une pièce accueillante destinée aux enfants. Mais son manque d'oxygène l'affaiblit progressivement.",
+    "Autour de lui, des sons étranges provenant de différents objets attirent son attention. En interagissant avec certains d'entre eux, il les ramène progressivement à leur apparence réelle, ce qui lui permet de retrouver peu à peu la réalité.",
+    "Le joueur doit alors interagir avec les différents éléments qui lui permettent de revenir à la réalité, tout en cherchant les bouteilles d'oxygène présentes dans la salle afin d'éviter de sombrer.",
+    "À la fin, il découvre la véritable nature de la pièce : une vieille chambre d'hôpital désaffectée. Il peut alors fuir cette salle qu'il pensait auparavant accueillante.",
+  ],
+  doublePerception: [
+    "Le jeu repose sur une dualité entre les deux visions de la chambre, aussi bien dans les sons que dans le style graphique et les assets.",
+    "Tout a été pensé et doublé afin de différencier ces deux perceptions et de créer un contraste entre l'univers enfantin perçu par le patient et la réalité de la chambre d'hôpital.",
+    "Le son occupe une place particulièrement importante dans l'expérience. Il est recommandé de jouer avec un casque ou des écouteurs afin de profiter du son spatialisé qui guide le joueur vers les objets permettant de retrouver la réalité.",
+  ],
+  roleIntro: [
+    "J'ai travaillé sur le projet en tant que Level Designer, avec un rôle de communication avec l'équipe 3D et de support au développement.",
+    "Nous avons tout d'abord réfléchi entre Game Designers à une manière originale d'aborder le thème du masque. Nous avons ensuite établi des mécaniques simples et réalisables dans le temps imparti.",
+  ],
+  roleItems: [
+    "Conception du Level Design de la chambre",
+    "Emplacement des bouteilles d'oxygène",
+    "Emplacement des objets avec lesquels le joueur peut interagir",
+    "Communication avec l'équipe des artistes 3D",
+    "Définition du style des deux salles et des références pour les assets et textures",
+    "Design des éléments d'UI",
+    "Intégration des assets, textures et animations",
+    "Intégration de l'UI et du menuing",
+    "Support léger au développement",
+  ],
+  learnings: [
+    "Ce projet m'a essentiellement appris l'importance du travail d'équipe et de la cohésion lors d'un projet réalisé dans un temps aussi court.",
+    "Il m'a également permis de comprendre qu'un thème, même très simple, peut offrir une possibilité de création très large lorsqu'il est suffisamment réfléchi. Nous avons commencé la production plus tard que les autres groupes car nous étions bloqués sur une seule définition de « masque » : cette réflexion supplémentaire n'était donc pas à négliger.",
+    "Enfin, les contraintes de la Game Jam m'ont permis de travailler davantage sur la gestion du temps et des priorités, en identifiant ce qui était nécessaire à l'expérience et ce qui pouvait être réalisé dans le temps restant. J'ai compris qu'il était parfois nécessaire de faire l'impasse sur des améliorations bénéfiques mais secondaires et chronophages pour le développement et le polish.",
+  ],
+  videoUrl: "https://youtu.be/tN4HXxpmdYc?si=VzwcpHYX7OYdRF3u",
+};
+
 const PROJECTS = [
   { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
     type: "Jeu de société · Game Design · Première année",
@@ -292,15 +351,16 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1576153192396-180ecef2a715?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
     details: BOULOT_DODO_DETAILS },
-  { id: 2, num: "N°03", title: "La Chambre d'À Côté",    category: "Jeux vidéo", year: "2023",
-    type: "Walking Simulator · PC / Mac",
-    tagline: "Chaque objet est une mémoire qui résiste.",
-    desc: "Expérience narrative de 45 minutes explorant le deuil à travers les objets laissés derrière. L'espace change selon la façon dont vous interagissez — ou non — avec lui.",
-    challenge: "Traiter le deuil avec pudeur sans mélodrame. Le joueur ne doit jamais se sentir forcé de ressentir, mais naturellement amené à le faire.",
-    result: "Sélectionné à l'Indie Cup Europe 2023. Présenté à la Gaîté Lyrique. Des centaines de témoignages de joueurs touchés.",
-    tags: ["Narratif", "PC", "Émotionnel", "Solo"],
+  { id: 2, num: "N°03", title: "HAPPY PLACE",             category: "Jeux vidéo", year: "2026",
+    type: "Expérience courte · Global Game Jam 2026 · Game Design / Level Design",
+    tagline: "Jeu de puzzle et de survie à la première personne réalisé en 2 jours sur Unity autour du thème « Masque », lauréat du prix du meilleur Sound Design à Toulon.",
+    desc: "Un patient hospitalisé doit retrouver la réalité en suivant les sons et les objets qui traversent ses hallucinations, tout en surveillant son oxygène.",
+    challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
+    result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
+    tags: ["Puzzle", "Survie", "Game Jam", "Sound Design"],
     img: "https://images.unsplash.com/photo-1635183783375-98e857771351?w=700&h=400&fit=crop&auto=format",
-    tools: ["Unity", "Twine", "Field Recording"] },
+    tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
+    details: HAPPY_PLACE_DETAILS },
   { id: 3, num: "N°04", title: "Verdana Protocol",        category: "Jeux vidéo", year: "2022",
     type: "Stratégie / Gestion · PC",
     tagline: "Dans l'effondrement, chaque décision a un prix humain.",
@@ -743,6 +803,94 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
   );
 }
 
+function HappyPlaceProjectContent({ details, tags, tools }: {
+  details: typeof HAPPY_PLACE_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#6c5b86" }}>le projet</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Deux jours entre rêve et réalité</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <a
+        href={details.videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group rounded-3xl p-5 md:p-6 flex items-center justify-between gap-5 transition-transform hover:-translate-y-0.5"
+        style={{ background: "#e8e1ed", color: "#322940" }}
+      >
+        <div>
+          <div className="font-script text-lg mb-1" style={{ color: "#6c5b86" }}>voir le projet en mouvement</div>
+          <div className="font-display text-2xl">Vidéo de présentation</div>
+        </div>
+        <span className="w-12 h-12 rounded-full flex items-center justify-center text-xl flex-shrink-0 transition-transform group-hover:scale-105" style={{ background: "#6c5b86", color: "#fff" }} aria-hidden="true">▶</span>
+      </a>
+
+      <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe8eb" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#526c78" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303b40" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe de l'expérience</h2>
+        <div className="space-y-3">
+          {details.principle.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee0e8" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#795b75" }}>hallucination et réalité</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une double perception</h2>
+        <div className="space-y-3">
+          {details.doublePerception.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e5ead8" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+        <div className="space-y-3 mb-5">
+          {details.roleIntro.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="grid md:grid-cols-2 gap-x-6 gap-y-2">
+          {details.roleItems.map(item => (
+            <div key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#4a4540" }}>
+              <span style={{ color: "#5a7a40" }}>•</span>{item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f5edc7" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+        <div className="space-y-3">
+          {details.learnings.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
@@ -776,8 +924,10 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               <WazaProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             ) : proj.details.kind === "hub" ? (
               <HubRobloxProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
-            ) : (
+            ) : proj.details.kind === "boulot" ? (
               <BoulotDodoProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <HappyPlaceProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
