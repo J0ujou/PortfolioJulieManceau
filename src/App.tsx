@@ -210,6 +210,65 @@ const HUB_ROBLOX_DETAILS = {
   ],
 };
 
+const BOULOT_DODO_DETAILS = {
+  kind: "boulot" as const,
+  heroFit: "cover" as const,
+  type: "Jeu mobile — Game Design & Illustration",
+  hoverGameplay: "Jeu mobile mêlant arcade et gestion dans une bureaucratie absurde inspirée du film Brazil. Le joueur traite des dossiers, coordonne ses équipes et cherche le bon équilibre entre productivité et surmenage.",
+  hoverRole: [
+    "Direction artistique et illustrations",
+    "UI/UX",
+    "Game Design",
+    "Support à la gestion",
+    "Rédaction du Game Design Document",
+  ],
+  hoverLearnings: [
+    "Mieux comprendre la dimension artistique d'un projet",
+    "Gérer le confort visuel et la surcharge cognitive",
+    "Itérer pour équilibrer arcade, stratégie et lisibilité",
+  ],
+  introduction: [
+    "Boulot Dodo Inc est un jeu mobile et accessible qui reprend le thème central du film Brazil : une bureaucratie folle et sans limite.",
+    "Réalisé sur Unity dans le cadre d'un workshop d'un mois, le projet réunissait 4 Game Designers, sans participation d'une autre filière artistique.",
+    "L'un des défis du projet était donc de réaliser les illustrations du jeu sans, ou avec le moins possible, d'utilisation d'intelligence artificielle. Le projet retranscrit ainsi à travers ses visuels une forte personnalité inspirée de l'univers du film.",
+  ],
+  pitch: "Harry est un employé d'assurance qui rêve de fuir sa vie banale. Depuis des années, il économise dans l'espoir de s'offrir un billet pour les Caraïbes. Mais, jour après jour, la même routine s'enchaîne : traitement de dossiers, coordination des équipes… La vérité est que « travailler plus pour gagner plus » n'est pas toujours si simple, et les employés que vous gérez sont loin d'être irréprochables. Entre surcharge mentale, erreurs coûteuses et décisions absurdes, vous devrez trouver le bon équilibre entre productivité et surmenage de vos employés afin de maximiser votre salaire. Sinon, vous pourrez dire adieu aux Caraïbes.",
+  principle: [
+    "Le joueur doit à la fois gérer ses employés et leur envoyer des papiers à traiter.",
+    "Le jeu d'arcade et de gestion propose une expérience de longue durée. À la fin de chaque journée de travail, le joueur peut acheter des améliorations pour ses employés, mais également en renvoyer pour en réembaucher d'autres.",
+    "Il peut développer différentes stratégies en déplaçant ses employés d'une équipe à l'autre, tout en veillant à leur type : ceux qui travaillent vite mais obtiennent de moins bons résultats, les perfectionnistes et les intermédiaires.",
+    "Le joueur peut également choisir la difficulté de sa journée afin d'encaisser plus ou moins d'argent.",
+    "Il progresse ainsi de semaine en semaine et doit faire augmenter sa fiche de paie.",
+  ],
+  artDirection: [
+    "Le jeu est accompagné d'un style graphique et d'un univers décalé, permettant d'illustrer une satire de la société actuelle et de la bureaucratie.",
+    "Le fait de travailler sur un univers inspiré d'un film possédant une forte personnalité nous a amenés à accorder une importance particulière à son identité visuelle.",
+  ],
+  roleIntro: "J'ai travaillé sur le projet avec plusieurs casquettes : Game Designer, illustratrice, UI Designer ainsi qu'un rôle de support à la gestion.",
+  illustration: [
+    "Étant donné que nous étions seulement 4 Game Designers, sans participation d'une autre filière, le projet se présentait comme un défi sur le plan esthétique.",
+    "En ayant conscience que le thème était basé sur un film ayant une forte personnalité, il nous paraissait inconcevable d'illustrer notre jeu mobile exclusivement avec l'intelligence artificielle.",
+    "Étant amateure de dessin à mes heures perdues, j'ai alors pris en charge la partie illustration du projet en parallèle de mon rôle de Game Designer.",
+    "Nous avons réfléchi tous les quatre à l'ensemble du jeu et à ses mécaniques. En parallèle, j'ai réalisé la majorité des illustrations, à l'exception des icônes des améliorations.",
+  ],
+  artResearch: [
+    "Recherches de direction artistique",
+    "Moodboard",
+    "Palettes de couleurs",
+  ],
+  artExecution: "Après accord du groupe, j'ai réalisé les assets du jeu un à un, avec les retouches et itérations nécessaires pour obtenir le rendu souhaité.",
+  uiux: "Création d'interfaces de jeu originales proposant une bonne expérience au joueur, comme l'utilisation d'une manivelle à la place d'un simple appui sur un bouton.",
+  gameDesign: "Réflexion sur la cohabitation entre les genres arcade et stratégie, ainsi que brainstorming sur les rôles des employés et les bonus achetables dans la boutique.",
+  management: "Aide à l'organisation du planning et à la mise à jour du Kanban.",
+  gdd: "Rédaction du Game Design Document (GDD).",
+  learnings: [
+    "Ce projet m'a permis de mieux comprendre la dimension artistique d'un projet et le fonctionnement du travail du côté artistique, en prenant moi-même en charge une grande partie de sa réalisation.",
+    "J'ai également appris l'importance du confort visuel et de la gestion de la surcharge cognitive dans une expérience de jeu : le joueur doit obtenir de nombreuses informations durant une partie. Tout afficher sans un bon agencement peut polluer sa vision et rendre le jeu incompréhensible.",
+    "Enfin, ce projet m'a montré l'importance de l'itération pour faire avancer la réflexion et améliorer le rendu. Nous avons dû réfléchir à plusieurs reprises pour trouver un compromis entre les côtés arcade et gestion, car le jeu finissait par devenir long et lassant à mesure que le côté gestion prenait de l'importance.",
+    "Les itérations ont aussi concerné les illustrations : il faut toujours effectuer des retouches et essayer le rendu directement en jeu pour obtenir un résultat optimal.",
+  ],
+};
+
 const PROJECTS = [
   { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
     type: "Jeu de société · Game Design · Première année",
@@ -221,15 +280,16 @@ const PROJECTS = [
     img: wazaKeyArt,
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
-  { id: 1, num: "N°02", title: "Tesselles",               category: "Jeux vidéo", year: "2023",
-    type: "Puzzle / Mobile · iOS & Android",
-    tagline: "La géométrie islamique comme langage de jeu.",
-    desc: "Jeu de réflexion mobile basé sur la géométrie islamique. Chaque niveau est une composition mathématique à reconstituer. Prototypé en 6 semaines lors d'une game jam.",
-    challenge: "Rendre accessible une esthétique culturellement riche sans la vider de son sens. Trouver la bonne courbe de difficulté pour un public très large.",
-    result: "4 000 téléchargements en 3 mois. Note de 4,7/5. Cité dans Touch Arcade comme « puzzle surprise de l'année ».",
-    tags: ["Mobile", "Puzzle", "Solo", "Coloré"],
+  { id: 1, num: "N°02", title: "Boulot Dodo Inc",          category: "Jeux vidéo", year: "Workshop",
+    type: "Jeu mobile · Game Design & Illustration",
+    tagline: "Un jeu mobile accessible mêlant arcade et gestion dans une bureaucratie folle et sans limite, inspirée du film Brazil.",
+    desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
+    challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
+    result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
+    tags: ["Mobile", "Arcade", "Gestion", "Illustration"],
     img: "https://images.unsplash.com/photo-1576153192396-180ecef2a715?w=700&h=400&fit=crop&auto=format",
-    tools: ["Unity", "Figma", "User Testing"] },
+    tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
+    details: BOULOT_DODO_DETAILS },
   { id: 2, num: "N°03", title: "La Chambre d'À Côté",    category: "Jeux vidéo", year: "2023",
     type: "Walking Simulator · PC / Mac",
     tagline: "Chaque objet est une mémoire qui résiste.",
@@ -586,6 +646,101 @@ function HubRobloxProjectContent({ details, tags, tools }: {
   );
 }
 
+function BoulotDodoProjectContent({ details, tags, tools }: {
+  details: typeof BOULOT_DODO_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#526c78" }}>le projet</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>La bureaucratie comme terrain de jeu</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe8eb" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#526c78" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303b40" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
+        <div className="space-y-3">
+          {details.principle.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee0d7" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#8a5f48" }}>un univers dessiné à la main</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Direction artistique</h2>
+        <div className="space-y-3">
+          {details.artDirection.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#526c78" }}>plusieurs casquettes</div>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+
+        <div className="space-y-5">
+          <div className="rounded-3xl p-6" style={{ background: "#f3e3e3" }}>
+            <h3 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Direction artistique & illustrations</h3>
+            <div className="space-y-3 mb-4">
+              {details.illustration.map(paragraph => (
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="grid sm:grid-cols-3 gap-2 mb-4">
+              {details.artResearch.map(item => (
+                <div key={item} className="rounded-xl px-3 py-2 text-xs font-semibold text-center" style={{ background: "rgba(255,255,255,0.62)", color: "#6f4d42" }}>{item}</div>
+              ))}
+            </div>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.artExecution}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {[
+              { title: "UI/UX", text: details.uiux, bg: "#e5ead8" },
+              { title: "Game Design", text: details.gameDesign, bg: "#f5edc7" },
+              { title: "Support à la gestion", text: details.management, bg: "#e3e8ec" },
+              { title: "Game Design Document", text: details.gdd, bg: "#eee8dc" },
+            ].map(item => (
+              <div key={item.title} className="rounded-3xl p-5" style={{ background: item.bg }}>
+                <h3 className="font-display text-xl mb-2" style={{ color: "#1c1a16" }}>{item.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e8e1ed" }}>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+        <div className="space-y-3">
+          {details.learnings.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
@@ -617,8 +772,10 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
           {proj.details ? (
             proj.details.kind === "waza" ? (
               <WazaProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
-            ) : (
+            ) : proj.details.kind === "hub" ? (
               <HubRobloxProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <BoulotDodoProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
