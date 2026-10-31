@@ -43,6 +43,10 @@ import theatreShadowStage from "./imports/theatre-ombres/shadow-stage.webp";
 import theatreMainStage from "./imports/theatre-ombres/main-stage.webp";
 import theatreTicketBooth from "./imports/theatre-ombres/ticket-booth.webp";
 import theatreBackstage from "./imports/theatre-ombres/backstage.webp";
+import happyToyInteraction from "./imports/happy-place/toy-interaction.webp";
+import happyOxygenBottle from "./imports/happy-place/oxygen-bottle.webp";
+import happyBedOxygen from "./imports/happy-place/bed-oxygen.webp";
+import happyTutorial from "./imports/happy-place/tutorial.webp";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -334,6 +338,12 @@ const HAPPY_PLACE_DETAILS = {
     "Il m'a également permis de comprendre qu'un thème, même très simple, peut offrir une possibilité de création très large lorsqu'il est suffisamment réfléchi. Nous avons commencé la production plus tard que les autres groupes car nous étions bloqués sur une seule définition de « masque » : cette réflexion supplémentaire n'était donc pas à négliger.",
     "Enfin, les contraintes de la Game Jam m'ont permis de travailler davantage sur la gestion du temps et des priorités, en identifiant ce qui était nécessaire à l'expérience et ce qui pouvait être réalisé dans le temps restant. J'ai compris qu'il était parfois nécessaire de faire l'impasse sur des améliorations bénéfiques mais secondaires et chronophages pour le développement et le polish.",
   ],
+  gallery: [
+    { src: happyToyInteraction, alt: "Interaction avec un objet dans la chambre hallucinée" },
+    { src: happyOxygenBottle, alt: "Bouteille d'oxygène à récupérer pour rester en vie" },
+    { src: happyBedOxygen, alt: "Recherche d'une bouteille d'oxygène près du lit" },
+    { src: happyTutorial, alt: "Écran de tutoriel dans la chambre enfantine" },
+  ],
   videoUrl: "https://youtu.be/tN4HXxpmdYc?si=VzwcpHYX7OYdRF3u",
 };
 
@@ -489,7 +499,7 @@ const PROJECTS = [
     challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
     result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
     tags: ["Puzzle", "Survie", "Game Jam", "Sound Design"],
-    img: "https://images.unsplash.com/photo-1635183783375-98e857771351?w=700&h=400&fit=crop&auto=format",
+    img: happyToyInteraction,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
   { id: 3, num: "N°04", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "En cours",
@@ -932,6 +942,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
+
     </div>
   );
 }
@@ -1020,6 +1031,13 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
+
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie HAPPY PLACE"
+        eyebrow="l'expérience en images"
+        accent="#6c5b86"
+      />
     </div>
   );
 }
