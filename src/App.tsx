@@ -214,18 +214,20 @@ const BOULOT_DODO_DETAILS = {
   kind: "boulot" as const,
   heroFit: "cover" as const,
   type: "Jeu mobile — Game Design & Illustration",
-  hoverGameplay: "Jeu mobile mêlant arcade et gestion dans une bureaucratie absurde inspirée du film Brazil. Le joueur traite des dossiers, coordonne ses équipes et cherche le bon équilibre entre productivité et surmenage.",
+  hoverGameplay: "Le joueur doit gérer ses employés et leur faire traiter des dossiers tout en maintenant un équilibre entre productivité et surmenage, afin d'augmenter son salaire et atteindre son objectif.",
   hoverRole: [
-    "Direction artistique et illustrations",
-    "UI/UX",
     "Game Design",
-    "Support à la gestion",
+    "Direction Artistique",
+    "Illustrations",
+    "UI/UX",
+    "Support à la gestion du projet",
     "Rédaction du Game Design Document",
   ],
   hoverLearnings: [
-    "Mieux comprendre la dimension artistique d'un projet",
-    "Gérer le confort visuel et la surcharge cognitive",
-    "Itérer pour équilibrer arcade, stratégie et lisibilité",
+    "Mieux comprendre le travail d'un artiste dans le jeu vidéo",
+    "L'importance du confort visuel et de la surcharge cognitive",
+    "L'itération des modifications pour améliorer une production",
+    "Faire cohabiter deux genres de jeu différents, gestion et arcade, de manière homogène",
   ],
   introduction: [
     "Boulot Dodo Inc est un jeu mobile et accessible qui reprend le thème central du film Brazil : une bureaucratie folle et sans limite.",
@@ -281,8 +283,8 @@ const PROJECTS = [
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
   { id: 1, num: "N°02", title: "Boulot Dodo Inc",          category: "Jeux vidéo", year: "Workshop",
-    type: "Jeu mobile · Game Design & Illustration",
-    tagline: "Un jeu mobile accessible mêlant arcade et gestion dans une bureaucratie folle et sans limite, inspirée du film Brazil.",
+    type: "Jeu mobile · Game Design · Illustration · UI/UX",
+    tagline: "Jeu mobile et accessible inspiré du film Brazil (1984) et de sa représentation d'une bureaucratie folle et sans limite. Réalisé sur Unity en un mois par 4 Game Designers, sans artiste.",
     desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
     challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
     result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
@@ -1046,7 +1048,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               </div>
               <div className="p-5">
                 <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>
-                  {proj.id === 0 ? "WAZA!" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
+                  {proj.id === 0 ? "WAZA!" : proj.id === 1 ? "Boulot Dodo inc" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
                 </h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
