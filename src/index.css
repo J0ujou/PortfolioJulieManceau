@@ -190,6 +190,42 @@ body {
   text-align: center;
 }
 
+/* ── Shared project content blocks ── */
+.project-role-block {
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: #e5ead8 !important;
+}
+
+.project-learning-block {
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: #f5edc7 !important;
+}
+
+.project-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.project-list-item {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #4a4540;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 639px) {
+  .project-list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Animated portrait frame ── */
 .portrait-motion-frame {
   position: relative;
