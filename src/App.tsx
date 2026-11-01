@@ -157,19 +157,6 @@ const PROJECT_HIGHLIGHTS = [
     "Sound Design",
     "Level Design",
     "Game Design",
-    "gestion de production",
-    "mécaniques de jeu",
-    "Art Graphique",
-    "Color ADD",
-    "son spatialisé",
-    "assets et textures",
-    "énigmes environnementales",
-    "système de réincarnation",
-    "scénario interactif",
-    "Meta Quest 3",
-    "méthode Agile",
-    "interface mobile",
-    "UI Designer",
     "Game Jam",
     "UI/UX",
     "Unity",
@@ -181,7 +168,7 @@ const PROJECT_HIGHLIGHTS = [
     "accessibilité",
     "réincarnation",
   ].map(term => ({ term, className: "hl-green" })),
-  ...["9 mois", "un mois", "2 jours", "9 jours", "12 fins", "6 février 2026", "3 juin 2026", "long terme"].map(term => ({ term, className: "hl-yellow" })),
+  ...["9 mois", "un mois", "2 jours", "9 jours", "12 fins"].map(term => ({ term, className: "hl-yellow" })),
   ...[
     "polyvalence",
     "créativité",
@@ -194,12 +181,6 @@ const PROJECT_HIGHLIGHTS = [
     "collective",
     "mystique",
     "mystérieux",
-    "forte personnalité",
-    "univers décalé",
-    "cohésion d'équipe",
-    "vision commune",
-    "idée personnelle",
-    "accessible à un large public",
   ].map(term => ({ term, className: "hl-pink" })),
 ].sort((a, b) => b.term.length - a.term.length);
 
@@ -216,11 +197,7 @@ function HighlightedProjectText({ text }: { text: string }) {
   const uniqueTerms = new Set(matchedTerms);
   const highlightedTerms = new Set<string>();
 
-  const highlightableTerms = new Set(
-    matchedTerms.filter(term => term.includes(" ") || uniqueTerms.size > 1),
-  );
-
-  if (highlightableTerms.size === 0) return <>{text}</>;
+  if (uniqueTerms.size < 2) return <>{text}</>;
 
   return (
     <>
@@ -228,7 +205,7 @@ function HighlightedProjectText({ text }: { text: string }) {
         if (index % 2 !== 1) return part;
 
         const normalizedTerm = part.toLocaleLowerCase("fr");
-        if (!highlightableTerms.has(normalizedTerm) || highlightedTerms.has(normalizedTerm)) return part;
+        if (highlightedTerms.has(normalizedTerm)) return part;
 
         highlightedTerms.add(normalizedTerm);
         return (
@@ -296,10 +273,8 @@ const WAZA_DETAILS = {
     "Nous avons travaillé avec une équipe d'élèves en Art Graphique, qui ont fourni une esthétique exceptionnelle et unique à notre prototype.",
     "Ils ont également permis d'avoir un autre regard sur le jeu et sur la compréhension des règles.",
   ],
-  team: [
-    { role: "Game Designers", names: ["Julie Manceau", "Rose Roy", "Hugo Rivals", "Noé Millias"] },
-    { role: "Artistes en Art Graphique", names: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"] },
-  ],
+  artTeam: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"],
+  gameDesignTeam: ["Julie Manceau", "Rose Roy", "Hugo Rivals", "Noé Millias"],
   gallery: [
     { src: wazaKeyArt, alt: "L'illustration principale de WAZA!" },
     { src: wazaOverview, alt: "Vue d'ensemble du prototype WAZA!" },
@@ -976,18 +951,18 @@ function WazaProjectContent({ details, tags, tools }: {
       </div>
 
       <div className="grid md:grid-cols-2 gap-5">
-        <section className="project-role-block rounded-3xl p-6">
+        <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
           <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
-          <ul className="project-list-grid">
+          <ul className="space-y-2">
             {details.roleItems.map(item => (
-              <li key={item} className="project-list-item">
+              <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
                 <span style={{ color: "#5a7a40" }}>•</span>{item}
               </li>
             ))}
           </ul>
         </section>
-        <section className="project-learning-block rounded-3xl p-6">
+        <section className="rounded-3xl p-6" style={{ background: "#f3e3e3" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
           <div className="space-y-3">
             {details.learnings.map(paragraph => (
@@ -1000,14 +975,26 @@ function WazaProjectContent({ details, tags, tools }: {
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
         <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>un projet collectif</div>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Collaboration avec l'Art Graphique</h2>
-        <div className="space-y-2">
+        <div className="space-y-2 mb-6">
           {details.collaboration.map(paragraph => (
             <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#8b7d6b" }}>Équipe Art Graphique</h3>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+              {details.artTeam.map(name => <div key={name} className="text-sm" style={{ color: "#4a4540" }}>{name}</div>)}
+            </div>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#8b7d6b" }}>Équipe Game Design</h3>
+            <div className="space-y-1.5">
+              {details.gameDesignTeam.map(name => <div key={name} className="text-sm" style={{ color: "#4a4540" }}>{name}</div>)}
+            </div>
+          </div>
+        </div>
       </section>
-
-      <ProjectTeam groups={details.team} accent="#5a7a40" />
 
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
@@ -1051,18 +1038,18 @@ function HubRobloxProjectContent({ details, tags, tools }: {
       </section>
 
       <div className="grid md:grid-cols-2 gap-5">
-        <section className="project-role-block rounded-3xl p-6">
+        <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
           <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
-          <ul className="project-list-grid">
+          <ul className="space-y-2">
             {details.roleItems.map(item => (
-              <li key={item} className="project-list-item">
+              <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
                 <span style={{ color: "#6f825f" }}>•</span>{item}
               </li>
             ))}
           </ul>
         </section>
-        <section className="project-learning-block rounded-3xl p-6">
+        <section className="rounded-3xl p-6" style={{ background: "#e3e8ec" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
           <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.learning} /></p>
         </section>
@@ -1152,7 +1139,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-role-block">
+      <section>
         <div className="font-script text-lg mb-1" style={{ color: "#526c78" }}>plusieurs casquettes</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
@@ -1189,7 +1176,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e8e1ed" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
@@ -1270,23 +1257,23 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-role-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e5ead8" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <div className="space-y-3 mb-5">
           {details.roleIntro.map(paragraph => (
             <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
-        <div className="project-list-grid">
+        <div className="grid md:grid-cols-2 gap-x-6 gap-y-2">
           {details.roleItems.map(item => (
-            <div key={item} className="project-list-item">
+            <div key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#4a4540" }}>
               <span style={{ color: "#5a7a40" }}>•</span>{item}
             </div>
           ))}
         </div>
       </section>
 
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f5edc7" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
@@ -1351,7 +1338,7 @@ function IjanooProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-role-block">
+      <section>
         <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>pilotage et vision</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
@@ -1389,7 +1376,7 @@ function IjanooProjectContent({ details, tags, tools }: {
         <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.productionConclusion} /></p>
       </section>
 
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'apprends</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
@@ -1446,7 +1433,7 @@ function TheatreProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-role-block">
+      <section>
         <div className="font-script text-lg mb-1" style={{ color: "#7b4d56" }}>lead et narration</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
@@ -1460,9 +1447,9 @@ function TheatreProjectContent({ details, tags, tools }: {
               ))}
             </div>
             <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#8a671d" }}>Leads du pôle 3D</div>
-            <ul className="project-list-grid">
+            <ul className="space-y-1">
               {details.threeDLeads.map(item => (
-                <li key={item} className="project-list-item"><span>•</span>{item}</li>
+                <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}><span>•</span>{item}</li>
               ))}
             </ul>
           </div>
@@ -1481,7 +1468,7 @@ function TheatreProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe5ed" }}>
         <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>VR, optimisation et équipe</div>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
@@ -1553,7 +1540,7 @@ function LifeCycleProjectContent({ details, tags, tools }: {
         <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.principleConclusion} /></p>
       </section>
 
-      <section className="project-role-block">
+      <section>
         <div className="font-script text-lg mb-1" style={{ color: "#4d7275" }}>développement et production</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
@@ -1579,7 +1566,7 @@ function LifeCycleProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f5edc7" }}>
         <div className="font-script text-lg mb-1" style={{ color: "#7a671f" }}>lumière, décors et immersion</div>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
@@ -2002,9 +1989,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                       </p>
                       <div>
                         <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}>Mon rôle</div>
-                        <ul className="project-list-grid">
+                        <ul className="space-y-1">
                           {proj.details.hoverRole.map(item => (
-                            <li key={item} className="project-list-item">
+                            <li key={item} className="flex gap-2 text-xs leading-relaxed" style={{ color: "#5a5550" }}>
                               <span style={{ color: "#5a7a40" }}>•</span>{item}
                             </li>
                           ))}
@@ -2012,9 +1999,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                       </div>
                       <div>
                         <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}>Ce que j'ai appris</div>
-                        <ul className="project-list-grid">
+                        <ul className="space-y-1">
                           {proj.details.hoverLearnings.map(item => (
-                            <li key={item} className="project-list-item">
+                            <li key={item} className="flex gap-2 text-xs leading-relaxed" style={{ color: "#5a5550" }}>
                               <span style={{ color: "#5a7a40" }}>•</span>{item}
                             </li>
                           ))}
