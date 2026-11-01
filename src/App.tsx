@@ -1597,7 +1597,11 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               src={proj.img}
               alt={proj.title}
               className={`w-full rounded-2xl ${proj.details ? "h-80 object-cover" : "h-56 object-cover"}`}
-              style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
+              style={{
+                filter: proj.details ? "none" : "sepia(8%)",
+                background: proj.details ? "#f0ece2" : undefined,
+                objectPosition: proj.id === 5 ? "50% 32%" : undefined,
+              }}
             />
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style={{ background: "#3d5525" }}>{proj.year}</div>
           </div>
@@ -1907,10 +1911,11 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               ][i % 5]}
               <div className="relative overflow-hidden mx-4 mt-5 rounded-2xl" style={{ height: 175 }}>
                 <img src={proj.img} alt={proj.title}
-                  className={`w-full h-full ${[1, 5].includes(proj.id) ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
+                  className={`w-full h-full ${proj.id === 1 ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
                   style={{
                     filter: "sepia(8%) contrast(1.02)",
-                    background: [1, 5].includes(proj.id) ? "#f0ece2" : undefined,
+                    background: proj.id === 1 ? "#f0ece2" : undefined,
+                    objectPosition: proj.id === 5 ? "50% 32%" : undefined,
                     ...(proj.id === 0 ? { height: 400, position: "static" as const } : {}),
                   }}/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
