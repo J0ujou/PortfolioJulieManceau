@@ -638,7 +638,6 @@ const LIFE_CYCLE_DETAILS = {
   introduction: [
     "LIFE CYCLE est un projet de fin d'année de première année en Game Design, réalisé sur Unreal Engine.",
     "Sélectionné parmi les 4 projets de fin d'année, il a été développé pendant un mois sous la forme d'une démo jouable, à partir d'une idée proposée par un camarade de classe.",
-    "Nous étions 5 à participer au projet.",
   ],
   pitch: "LIFE CYCLE est un jeu vidéo d'énigmes qui plonge le joueur dans un univers mystique et mystérieux. Le joueur incarne une entité de lumière capable de prendre différentes formes animales, chacune possédant ses propres capacités. Pour progresser et résoudre les énigmes, il devra comprendre quelle forme utiliser selon les obstacles rencontrés. Mais pour changer de forme, il devra trouver un moyen de mourir afin de se réincarner dans la forme souhaitée.",
   principleIntro: "Le but principal du joueur est de retrouver ses différentes formes animales et de réapprendre leurs capacités afin de progresser à travers les énigmes et, à terme, faire face aux rôdeurs et ramener ses semblables.",
