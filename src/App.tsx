@@ -60,6 +60,11 @@ import juliePortrait from "./imports/profile/julie-manceau.webp";
 import juliePortraitAlt from "./imports/profile/julie-manceau-alt.webp";
 import theatreFestivalTeam from "./imports/theatre-ombres/festival-equipe.webp";
 import theatreFestivalVr from "./imports/theatre-ombres/festival-vr.webp";
+import ijanooHolidayCharacter from "./imports/ijanoo/personnage-fete.webp";
+import ijanooGameplay from "./imports/ijanoo/gameplay.webp";
+import ijanooMenu from "./imports/ijanoo/menu-principal.webp";
+import ijanooCharacterSheet from "./imports/ijanoo/planche-ijanoo.webp";
+import ijanooComputerSheet from "./imports/ijanoo/planche-ordinateur.webp";
 import lifePoster from "./imports/life-cycle/poster.webp";
 import lifeFormsLogo from "./imports/life-cycle/forms-logo.webp";
 import lifeForestCharacter from "./imports/life-cycle/forest-character.webp";
@@ -135,6 +140,55 @@ function HobbyIcon({ src }: { src: string }) {
     <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center" style={{ background: "#f0ece2" }}>
       <img src={src} alt="" className="w-9 h-9 object-contain" aria-hidden="true" />
     </div>
+  );
+}
+
+const PROJECT_HIGHLIGHT_TERMS = [
+  "projet de fin d'études",
+  "intelligence artificielle",
+  "gestion de projet",
+  "Direction Artistique",
+  "Réalité virtuelle",
+  "Jeu de société",
+  "Unreal Engine",
+  "Roblox Studio",
+  "Game Designers",
+  "Sound Design",
+  "Level Design",
+  "Game Design",
+  "Game Jam",
+  "UI/UX",
+  "Unity",
+  "MOBART",
+  "prototype",
+  "illustration",
+  "immersion",
+  "production",
+  "accessibilité",
+  "réincarnation",
+  "12 fins",
+  "9 mois",
+  "un mois",
+  "2 jours",
+  "9 jours",
+].sort((a, b) => b.length - a.length);
+
+const PROJECT_HIGHLIGHT_PATTERN = new RegExp(
+  `(${PROJECT_HIGHLIGHT_TERMS.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  "gi",
+);
+
+function HighlightedProjectText({ text }: { text: string }) {
+  const highlightClasses = ["hl-yellow", "hl-pink", "hl-green"];
+
+  return (
+    <>
+      {text.split(PROJECT_HIGHLIGHT_PATTERN).map((part, index) => (
+        index % 2 === 1
+          ? <span key={`${part}-${index}`} className={highlightClasses[Math.floor(index / 2) % highlightClasses.length]}>{part}</span>
+          : part
+      ))}
+    </>
   );
 }
 
@@ -436,6 +490,13 @@ const IJANOO_DETAILS = {
     "Partir d'une idée issue de mon imagination implique de savoir accepter les nouvelles idées et les différentes visions apportées par les autres membres de l'équipe. Ces échanges permettent de faire évoluer le concept et de faire émerger de nouvelles idées auxquelles je n'aurais pas forcément pensé seule.",
     "Comme le projet est en cours, je ne manquerai pas de compléter les nombreuses autres choses que je vais apprendre.",
   ],
+  gallery: [
+    { src: ijanooMenu, alt: "Menu principal de IJANOO : Happy New Year" },
+    { src: ijanooGameplay, alt: "IJANOO dans l'environnement du centre de gestion électronique" },
+    { src: ijanooHolidayCharacter, alt: "IJANOO coiffé d'un chapeau de fête" },
+    { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO" },
+    { src: ijanooComputerSheet, alt: "Planche de conception de l'ordinateur du jeu" },
+  ],
 };
 
 const THEATRE_DETAILS = {
@@ -611,7 +672,7 @@ const PROJECTS = [
     challenge: "Piloter une production de 9 mois, fédérer une vision commune et anticiper les risques autour d'un projet personnel devenu collectif.",
     result: "Projet actuellement en cours de développement sur Unity.",
     tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity"],
-    img: "https://images.unsplash.com/photo-1617850332221-2c039479d407?w=700&h=400&fit=crop&auto=format",
+    img: ijanooMenu,
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
   { id: 5, num: "N°05", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2025 · MOBART 2026", sortDate: 2025,
@@ -1250,6 +1311,13 @@ function IjanooProjectContent({ details, tags, tools }: {
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
+
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie IJANOO"
+        eyebrow="univers et recherches visuelles"
+        accent="#5d6f8a"
+      />
     </div>
   );
 }
@@ -1710,7 +1778,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
 }) {
   const [expandedPreviewId, setExpandedPreviewId] = useState<number | null>(null);
   const filtered = (filter === "Tous" ? [...PROJECTS] : PROJECTS.filter(p => p.category === filter))
-    .sort((a, b) => b.sortDate - a.sortDate);
+    .sort((a, b) => a.sortDate - b.sortDate || Number(b.num.slice(2)) - Number(a.num.slice(2)));
   const amb = AMBIANCE[filter];
 
   return (
@@ -1783,7 +1851,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                   {proj.id === 0 ? "WAZA!" : proj.id === 1 ? "Boulot Dodo inc" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
                 </h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
-                <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "#5a5550" }}>{proj.tagline}</p>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: "#5a5550" }}>
+                  <HighlightedProjectText text={proj.tagline} />
+                </p>
                 {proj.details && (
                   <button
                     type="button"
@@ -1801,7 +1871,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                 {proj.details && (
                   <div className={`${expandedPreviewId === proj.id ? "max-h-[760px] opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-[760px] md:group-hover:opacity-100`}>
                     <div className="rounded-2xl p-4 mb-4 space-y-4" style={{ background: "#f5f2e8" }}>
-                      <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>{proj.details.hoverGameplay}</p>
+                      <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>
+                        <HighlightedProjectText text={proj.details.hoverGameplay} />
+                      </p>
                       <div>
                         <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}>Mon rôle</div>
                         <ul className="space-y-1">
@@ -1939,11 +2011,11 @@ export default function App() {
 
         {/* Desktop row: avatar left + nav right */}
         <div className="hidden md:flex items-center justify-between px-8 py-3">
-          <div className="flex items-center gap-3 px-4 py-2 rounded-full" style={{ background: "rgba(30,26,22,0.9)" }}>
+          <div className="flex items-center gap-3 px-4 py-2 rounded-full" style={{ background: "rgba(210,215,174,0.898)" }}>
             <img src={julieBird} alt="" className="w-8 h-8 object-contain" aria-hidden="true" />
             <div>
-              <div className="font-display text-sm leading-tight" style={{ color: "#f0e8d8" }}>Julie M.</div>
-              <div className="text-xs" style={{ color: "#a09888" }}>game designer</div>
+              <div className="font-display text-sm leading-tight" style={{ color: "#1c1a16" }}>Julie M.</div>
+              <div className="text-xs" style={{ color: "#7a7060" }}>game designer</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
