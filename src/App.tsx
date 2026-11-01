@@ -711,7 +711,7 @@ const PROJECTS = [
     challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
     result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
     tags: ["Réalité virtuelle", "Narratif", "Festival", "Scénario interactif", "Gestion de projet", "Communication", "Unity"],
-    img: theatreLogo,
+    img: theatrePoster,
     tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
     details: THEATRE_DETAILS },
   { id: 6, num: "N°06", title: "LIFE CYCLE",                category: "Jeux vidéo", year: "2025", sortDate: 2025,
@@ -1594,7 +1594,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
           )}
           <div className="relative mb-6">
             <img
-              src={proj.id === 5 ? theatrePoster : proj.img}
+              src={proj.img}
               alt={proj.title}
               className={`w-full rounded-2xl ${proj.details ? "h-80 object-cover" : "h-56 object-cover"}`}
               style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
