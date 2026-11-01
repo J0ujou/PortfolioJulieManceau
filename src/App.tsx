@@ -734,7 +734,7 @@ const HOBBIES = [
     icon: pencilHobby,
     label: "Le dessin",
     short: "Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs.",
-    full: "Cela a toujours fait partie de ma vie. Depuis petite, donner vie à ses pensées est le plus grand des pouvoirs. Il m'arrive de dessiner pour le loisir ou même lors de projets en tant qu'autodidacte. Cela m'apprend à explorer le côté création visuelle d'un projet et de comprendre leur manière de travailler.",
+    full: "Cela a toujours fait partie de ma vie. Depuis petite, donner vie à mes pensées est le plus grand des pouvoirs. Il m'arrive de dessiner pour le loisir ou même lors de projets en tant qu'autodidacte. Cela m'apprend à explorer le côté création visuelle d'un projet et de comprendre leur manière de travailler.",
     hl: ["création visuelle", "autodidacte"],
   },
   {
@@ -1764,7 +1764,7 @@ function ProfilePage() {
               <h2 className="font-display mb-4" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)", color: "#1c1a16" }}>Salut, moi c'est Julie</h2>
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: "#3a3830" }}>
                 <p>Je suis actuellement en <span className="hl-yellow">dernière année d'un cursus de 3 ans</span> dans une école de Game Design : <span className="hl-green">BRASSART Aix-en-Provence</span>.</p>
-                <p>De nature curieuse, j'ai toujours été intéressée par l'origine de toute chose, même jusqu'aux étymologies, et à comment elles ont été créées. C'est pour cela que le <span className="hl-pink">Game Design est devenu une mine d'or</span> : c'est ici que l'on découvre les déroulés de création de tellement de domaines.</p>
+                <p>De nature curieuse, j'ai toujours été intéressée par l'origine de toute chose, même jusqu'aux étymologies, et à comment elles ont été créées. C'est pour cela que le <span className="hl-pink">Game Design est devenu pour moi une source infinie&nbsp;&nbsp;de découvertes</span> dans le processus de création d'un jeu.</p>
                 <p>Ce cursus m'a permis de développer un attrait pour la <span className="hl-yellow">gestion de projet, la PAO</span> et toutes réflexions concernant la <span className="hl-green">Direction Artistique, l'UI/UX et le Level design</span>.</p>
                 <p>Tout m'intéresse, je suis une personne <span className="hl-pink">polyvalente</span> et toujours prête à apprendre de nouvelles choses et découvrir de nouveaux univers.</p>
                 <p className="font-medium" style={{ color: "#3d5525" }}>Je suis actuellement à la recherche d'un <span className="hl-yellow">stage de 2 à 6 mois</span> en Game Design à partir de <span className="hl-pink">juillet 2027</span>.</p>
