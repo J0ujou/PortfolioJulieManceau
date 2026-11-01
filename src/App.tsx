@@ -1835,10 +1835,10 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               </div>
               <div className="relative overflow-hidden mx-4 rounded-2xl" style={{ height: 175 }}>
                 <img src={proj.img} alt={proj.title}
-                  className={`w-full h-full ${[1, 2, 5].includes(proj.id) ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
+                  className={`w-full h-full ${[1, 5].includes(proj.id) ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
                   style={{
                     filter: "sepia(8%) contrast(1.02)",
-                    background: [1, 2, 5].includes(proj.id) ? "#f0ece2" : undefined,
+                    background: [1, 5].includes(proj.id) ? "#f0ece2" : undefined,
                     ...(proj.id === 0 ? { height: 400, position: "static" as const } : {}),
                   }}/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
