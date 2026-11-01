@@ -689,7 +689,7 @@ const LIFE_CYCLE_DETAILS = {
 const PROJECTS = [
   { id: 0, num: "N°07", title: "WAZA!",                   category: "Jeux de société", year: "2024", sortDate: 2024,
     type: "Workshop",
-    tagline: "Placez des ingrédients dans votre casserole pour cuisiner plus de plats que votre adversaire.",
+    tagline: "Affrontez votre adversaire dans un duel de cuisine sans répit pour être le meilleur cuisinier d'Inde.",
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
     challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
     result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
