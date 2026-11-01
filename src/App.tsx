@@ -872,14 +872,14 @@ function WazaProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une cuisine indienne à manipuler</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
 
       <blockquote className="rounded-3xl p-6 md:p-8 relative" style={{ background: "#e9d7b8" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#75512f" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#3d3026" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#3d3026" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <div className="grid md:grid-cols-[1.4fr_0.8fr] gap-5">
@@ -887,21 +887,21 @@ function WazaProjectContent({ details, tags, tools }: {
           <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
           <div className="space-y-3">
             {details.principle.map(paragraph => (
-              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
             ))}
           </div>
         </section>
         <section className="rounded-3xl p-6" style={{ background: "#e5ead8" }}>
           <div className="font-script text-lg mb-2" style={{ color: "#5a7a40" }}>pour tous les joueurs</div>
           <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}>Accessibilité</h2>
-          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.accessibility}</p>
+          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.accessibility} /></p>
         </section>
       </div>
 
       <div className="grid md:grid-cols-2 gap-5">
         <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
           <ul className="space-y-2">
             {details.roleItems.map(item => (
               <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
@@ -914,7 +914,7 @@ function WazaProjectContent({ details, tags, tools }: {
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
           <div className="space-y-3">
             {details.learnings.map(paragraph => (
-              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+              <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
             ))}
           </div>
         </section>
@@ -925,7 +925,7 @@ function WazaProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Collaboration avec l'Art Graphique</h2>
         <div className="space-y-2 mb-6">
           {details.collaboration.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -970,7 +970,7 @@ function HubRobloxProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Un point d'entrée adapté aux jeunes</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -980,7 +980,7 @@ function HubRobloxProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Le Hub</h2>
         <div className="space-y-3">
           {details.hub.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -988,7 +988,7 @@ function HubRobloxProjectContent({ details, tags, tools }: {
       <div className="grid md:grid-cols-2 gap-5">
         <section className="rounded-3xl p-6" style={{ background: "#f0ece2" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+          <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
           <ul className="space-y-2">
             {details.roleItems.map(item => (
               <li key={item} className="flex gap-2 text-sm" style={{ color: "#4a4540" }}>
@@ -999,7 +999,7 @@ function HubRobloxProjectContent({ details, tags, tools }: {
         </section>
         <section className="rounded-3xl p-6" style={{ background: "#e3e8ec" }}>
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
-          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.learning}</p>
+          <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.learning} /></p>
         </section>
       </div>
 
@@ -1036,21 +1036,21 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>La bureaucratie comme terrain de jeu</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
 
       <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe8eb" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#526c78" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303b40" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#303b40" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
         <div className="space-y-3">
           {details.principle.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1060,7 +1060,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Direction artistique</h2>
         <div className="space-y-3">
           {details.artDirection.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1068,14 +1068,14 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
       <section>
         <div className="font-script text-lg mb-1" style={{ color: "#526c78" }}>plusieurs casquettes</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
 
         <div className="space-y-5">
           <div className="rounded-3xl p-6" style={{ background: "#f3e3e3" }}>
             <h3 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Direction artistique & illustrations</h3>
             <div className="space-y-3 mb-4">
               {details.illustration.map(paragraph => (
-                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
               ))}
             </div>
             <div className="grid sm:grid-cols-3 gap-2 mb-4">
@@ -1083,7 +1083,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
                 <div key={item} className="rounded-xl px-3 py-2 text-xs font-semibold text-center" style={{ background: "rgba(255,255,255,0.62)", color: "#6f4d42" }}>{item}</div>
               ))}
             </div>
-            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.artExecution}</p>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.artExecution} /></p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
@@ -1095,7 +1095,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
             ].map(item => (
               <div key={item.title} className="rounded-3xl p-5" style={{ background: item.bg }}>
                 <h3 className="font-display text-xl mb-2" style={{ color: "#1c1a16" }}>{item.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{item.text}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={item.text} /></p>
               </div>
             ))}
           </div>
@@ -1106,7 +1106,7 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1138,7 +1138,7 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Deux jours entre rêve et réalité</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1159,14 +1159,14 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
 
       <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe8eb" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#526c78" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303b40" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#303b40" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe de l'expérience</h2>
         <div className="space-y-3">
           {details.principle.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1176,7 +1176,7 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une double perception</h2>
         <div className="space-y-3">
           {details.doublePerception.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1185,7 +1185,7 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Mon rôle</h2>
         <div className="space-y-3 mb-5">
           {details.roleIntro.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
         <div className="grid md:grid-cols-2 gap-x-6 gap-y-2">
@@ -1201,7 +1201,7 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1241,21 +1241,21 @@ function IjanooProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une idée personnelle devenue collective</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
 
       <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dfe5ed" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#5d6f8a" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#303946" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#303946" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
         <div className="space-y-3">
           {details.principle.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1263,23 +1263,23 @@ function IjanooProjectContent({ details, tags, tools }: {
       <section>
         <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>pilotage et vision</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
         <div className="grid md:grid-cols-3 gap-5">
           <div className="rounded-3xl p-5" style={{ background: "#f5edc7" }}>
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Cheffe de projet</h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.projectManagement}</p>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.projectManagement} /></p>
           </div>
           <div className="rounded-3xl p-5" style={{ background: "#eee0e8" }}>
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Direction artistique & UI/UX</h3>
             <div className="space-y-3">
               {details.artDirection.map(paragraph => (
-                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
               ))}
             </div>
           </div>
           <div className="rounded-3xl p-5" style={{ background: "#e5ead8" }}>
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Support au développement</h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.developmentSupport}</p>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.developmentSupport} /></p>
           </div>
         </div>
       </section>
@@ -1287,7 +1287,7 @@ function IjanooProjectContent({ details, tags, tools }: {
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e3e8ec" }}>
         <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}>neuf mois de production</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Production et gestion de projet</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.productionIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.productionIntro} /></p>
         <div className="grid sm:grid-cols-2 gap-2 mb-5">
           {details.productionNeeds.map(item => (
             <div key={item} className="flex gap-2 rounded-xl px-3 py-2 text-sm" style={{ background: "rgba(255,255,255,0.55)", color: "#4a4540" }}>
@@ -1295,14 +1295,14 @@ function IjanooProjectContent({ details, tags, tools }: {
             </div>
           ))}
         </div>
-        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.productionConclusion}</p>
+        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.productionConclusion} /></p>
       </section>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'apprends</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1334,21 +1334,21 @@ function TheatreProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Devenez metteur en scène</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
 
       <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#eadde0" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#7b4d56" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#3d2f32" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#3d2f32" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Principe de l'expérience</h2>
         <div className="space-y-3">
           {details.principle.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1356,14 +1356,14 @@ function TheatreProjectContent({ details, tags, tools }: {
       <section>
         <div className="font-script text-lg mb-1" style={{ color: "#7b4d56" }}>lead et narration</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
 
         <div className="grid md:grid-cols-3 gap-5">
           <div className="rounded-3xl p-5" style={{ background: "#f5edc7" }}>
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Gestion & communication</h3>
             <div className="space-y-3 mb-4">
               {details.management.map(paragraph => (
-                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
               ))}
             </div>
             <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#8a671d" }}>Leads du pôle 3D</div>
@@ -1377,13 +1377,13 @@ function TheatreProjectContent({ details, tags, tools }: {
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Narration</h3>
             <div className="space-y-3">
               {details.narration.map(paragraph => (
-                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+                <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
               ))}
             </div>
           </div>
           <div className="rounded-3xl p-5" style={{ background: "#e5ead8" }}>
             <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Support au développement</h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.developmentSupport}</p>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.developmentSupport} /></p>
           </div>
         </div>
       </section>
@@ -1393,7 +1393,7 @@ function TheatreProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1403,7 +1403,7 @@ function TheatreProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Une suite au projet</h2>
         <div className="space-y-3">
           {details.future.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1435,19 +1435,19 @@ function LifeCycleProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Mourir pour mieux se réincarner</h2>
         <div className="space-y-3">
           {details.introduction.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
 
       <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dce8e7" }}>
         <div className="font-script text-xl mb-3" style={{ color: "#4d7275" }}>Pitch</div>
-        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#2f4042" }}>« {details.pitch} »</p>
+        <p className="text-sm leading-relaxed italic" style={{ color: "#2f4042" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
       <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.principleIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.principleIntro} /></p>
         <div className="grid md:grid-cols-2 gap-2 mb-5">
           {details.principleItems.map(item => (
             <div key={item} className="flex gap-2 rounded-xl px-3 py-2 text-sm" style={{ background: "rgba(255,255,255,0.6)", color: "#4a4540" }}>
@@ -1455,13 +1455,13 @@ function LifeCycleProjectContent({ details, tags, tools }: {
             </div>
           ))}
         </div>
-        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.principleConclusion}</p>
+        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.principleConclusion} /></p>
       </section>
 
       <section>
         <div className="font-script text-lg mb-1" style={{ color: "#4d7275" }}>développement et production</div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
-        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
 
         <div className="rounded-3xl p-6 mb-5" style={{ background: "#e5ead8" }}>
           <h3 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Développement gameplay</h3>
@@ -1478,7 +1478,7 @@ function LifeCycleProjectContent({ details, tags, tools }: {
           {details.otherRoles.map((item, index) => (
             <div key={item.title} className="rounded-3xl p-5" style={{ background: index % 2 === 0 ? "#e3e8ec" : "#eee0e8" }}>
               <h3 className="font-display text-xl mb-2" style={{ color: "#1c1a16" }}>{item.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{item.text}</p>
+              <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={item.text} /></p>
             </div>
           ))}
         </div>
@@ -1489,7 +1489,7 @@ function LifeCycleProjectContent({ details, tags, tools }: {
         <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
         <div className="space-y-3">
           {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
           ))}
         </div>
       </section>
@@ -1559,7 +1559,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               {[{label:"Le projet",text:proj.desc},{label:"Défi de design",text:proj.challenge},{label:"Résultats",text:proj.result}].map(s=>(
                 <div key={s.label}>
                   <div className="font-script text-base mb-1" style={{ color: "#5a7a40", fontSize: "1.1rem" }}>{s.label}</div>
-                  <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{s.text}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={s.text} /></p>
                 </div>
               ))}
             </div>
