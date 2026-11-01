@@ -47,6 +47,16 @@ import happyToyInteraction from "./imports/happy-place/toy-interaction.webp";
 import happyOxygenBottle from "./imports/happy-place/oxygen-bottle.webp";
 import happyBedOxygen from "./imports/happy-place/bed-oxygen.webp";
 import happyTutorial from "./imports/happy-place/tutorial.webp";
+import lifePoster from "./imports/life-cycle/poster.webp";
+import lifeFormsLogo from "./imports/life-cycle/forms-logo.webp";
+import lifeForestCharacter from "./imports/life-cycle/forest-character.webp";
+import lifeFormsWheel from "./imports/life-cycle/forms-wheel.webp";
+import lifeRitual from "./imports/life-cycle/ritual.webp";
+import lifeRebirth from "./imports/life-cycle/rebirth.webp";
+import lifeLandscape from "./imports/life-cycle/luminous-landscape.webp";
+import lifeForestView from "./imports/life-cycle/forest-view.webp";
+import lifeRuins from "./imports/life-cycle/ruins.webp";
+import lifeSpiritPath from "./imports/life-cycle/spirit-path.webp";
 
 type Tab = "profil" | "projets" | "contact";
 type Category = "Tous" | "Jeux vidéo" | "Jeux de société" | "Annexe";
@@ -471,8 +481,74 @@ const THEATRE_DETAILS = {
   ],
 };
 
+const LIFE_CYCLE_DETAILS = {
+  kind: "life" as const,
+  heroFit: "contain" as const,
+  type: "Prototype de jeu vidéo — PFE GD1",
+  hoverGameplay: "Le joueur incarne une entité de lumière capable de prendre différentes formes animales, chacune possédant ses propres capacités. Pour résoudre les énigmes et progresser, il doit apprendre à maîtriser ces formes et trouver comment mourir pour se réincarner dans celle dont il a besoin.",
+  hoverRole: [
+    "Développement des compétences animales",
+    "Système de réincarnation",
+    "Interactions environnementales",
+    "Level Design",
+    "Direction artistique",
+    "Gestion du planning",
+    "Rédaction du GDD",
+  ],
+  hoverLearnings: [
+    "Créer des ambiances lumineuses",
+    "Transformer un greybox en environnement final cohérent",
+    "Comprendre l'importance du Sound Design dans l'immersion",
+  ],
+  introduction: [
+    "LIFE CYCLE est un projet de fin d'année de première année en Game Design, réalisé sur Unreal Engine.",
+    "Sélectionné parmi les 4 projets de fin d'année, il a été développé pendant un mois sous la forme d'une démo jouable, à partir d'une idée proposée par un camarade de classe.",
+    "Nous étions 5 à participer au projet.",
+  ],
+  pitch: "LIFE CYCLE est un jeu vidéo d'énigmes qui plonge le joueur dans un univers mystique et mystérieux. Le joueur incarne une entité de lumière capable de prendre différentes formes animales, chacune possédant ses propres capacités. Pour progresser et résoudre les énigmes, il devra comprendre quelle forme utiliser selon les obstacles rencontrés. Mais pour changer de forme, il devra trouver un moyen de mourir afin de se réincarner dans la forme souhaitée.",
+  principleIntro: "Le but principal du joueur est de retrouver ses différentes formes animales et de réapprendre leurs capacités afin de progresser à travers les énigmes et, à terme, faire face aux rôdeurs et ramener ses semblables.",
+  principleItems: [
+    "Explorer l'environnement",
+    "Résoudre des énigmes en utilisant la forme animale adaptée",
+    "Comprendre les capacités de chaque forme",
+    "Provoquer sa propre mort lorsque nécessaire afin de se réincarner dans une autre forme",
+    "Combiner les capacités et les formes pour progresser dans des énigmes de plus en plus complexes",
+  ],
+  principleConclusion: "Le jeu repose ainsi sur l'utilisation des attributs et pouvoirs propres à chaque animal, au service de la résolution d'énigmes environnementales.",
+  roleIntro: "J'ai été l'une des principales développeuses du projet, notamment sur les mécaniques de gameplay.",
+  developmentItems: [
+    "Développement des compétences propres à chaque animal",
+    "Système de choix de réincarnation",
+    "Événements et interactions avec l'environnement",
+  ],
+  otherRoles: [
+    { title: "Direction artistique", text: "Création des différents moodboards et contributions à la direction artistique du jeu." },
+    { title: "Level Design", text: "Participation à la réalisation du Level Design in game, notamment à travers l'intégration des assets et la création des ambiances lumineuses." },
+    { title: "Gestion de production", text: "Gestion du planning et création de la liste d'assets destinée aux artistes 3D." },
+    { title: "Game Design", text: "Rédaction du Game Design Document." },
+  ],
+  learnings: [
+    "Ce projet m'a permis de développer mes compétences sur plusieurs aspects de la production, notamment la création d'ambiances lumineuses et la transformation d'un Level Design en greybox en un environnement final cohérent avec les moodboards.",
+    "J'ai notamment compris que cette étape représente un travail important et long, qui aurait mérité davantage de temps et d'attention sur ce projet. Un travail plus poussé sur les décors aurait permis d'obtenir un rendu plus naturel et de mieux dissimuler l'aspect géométrique du Level Design initial.",
+    "Même si je n'ai pas directement participé à la réalisation du Sound Design, ce projet m'a également fait prendre conscience de son importance. C'est un élément qui peut sembler rapide à produire et parfois secondaire, mais qui demande finalement du temps et reste indispensable à l'immersion et à l'ambiance du jeu.",
+    "C'est notamment pour cette raison que nous avions choisi de réaliser nous-mêmes les musiques du jeu, avec un membre de l'équipe qui enregistrait des morceaux de handpan.",
+  ],
+  gallery: [
+    { src: lifePoster, alt: "Affiche de LIFE CYCLE" },
+    { src: lifeForestCharacter, alt: "L'entité de lumière dans la forêt mystique" },
+    { src: lifeFormsLogo, alt: "Symbole des différentes formes animales" },
+    { src: lifeFormsWheel, alt: "Roue de sélection des formes animales" },
+    { src: lifeRitual, alt: "Rituel autour du feu dans la forêt" },
+    { src: lifeRebirth, alt: "Réincarnation de l'entité de lumière" },
+    { src: lifeLandscape, alt: "Paysage lumineux de l'univers LIFE CYCLE" },
+    { src: lifeForestView, alt: "Vue panoramique de la forêt" },
+    { src: lifeRuins, alt: "Ruines explorables dans le niveau" },
+    { src: lifeSpiritPath, alt: "Chemin spirituel au cœur de la forêt" },
+  ],
+};
+
 const PROJECTS = [
-  { id: 0, num: "N°01", title: "WAZA",                    category: "Jeux de société", year: "2024",
+  { id: 0, num: "N°07", title: "WAZA",                    category: "Jeux de société", year: "2024", sortDate: 2024,
     type: "Jeu de société · Game Design · Première année",
     tagline: "Jeu de stratégie et de réflexion en 3D autour de la cuisine indienne, réalisé en 9 jours par 4 Game Designers et 10 artistes en Art Graphique.",
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
@@ -482,7 +558,7 @@ const PROJECTS = [
     img: wazaKeyArt,
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
-  { id: 1, num: "N°02", title: "Boulot Dodo Inc",          category: "Jeux vidéo", year: "Workshop",
+  { id: 1, num: "N°02", title: "Boulot Dodo Inc",          category: "Jeux vidéo", year: "2026", sortDate: 2026,
     type: "Jeu mobile · Game Design · Illustration · UI/UX",
     tagline: "Jeu mobile et accessible inspiré du film Brazil (1984) et de sa représentation d'une bureaucratie folle et sans limite. Réalisé sur Unity en un mois par 4 Game Designers, sans artiste.",
     desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
@@ -492,7 +568,7 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1576153192396-180ecef2a715?w=700&h=400&fit=crop&auto=format",
     tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
     details: BOULOT_DODO_DETAILS },
-  { id: 2, num: "N°03", title: "HAPPY PLACE",             category: "Jeux vidéo", year: "2026",
+  { id: 2, num: "N°03", title: "HAPPY PLACE",             category: "Jeux vidéo", year: "2026", sortDate: 2026,
     type: "Expérience courte · Global Game Jam 2026 · Game Design / Level Design",
     tagline: "Jeu de puzzle et de survie à la première personne réalisé en 2 jours sur Unity autour du thème « Masque », lauréat du prix du meilleur Sound Design à Toulon.",
     desc: "Un patient hospitalisé doit retrouver la réalité en suivant les sons et les objets qui traversent ses hallucinations, tout en surveillant son oxygène.",
@@ -502,7 +578,7 @@ const PROJECTS = [
     img: happyToyInteraction,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
-  { id: 3, num: "N°04", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "En cours",
+  { id: 3, num: "N°01", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "2026–2027 · En cours", sortDate: 2027,
     type: "Projet de fin d'études · Puzzle-platformer 2D · Cheffe de projet · Direction artistique",
     tagline: "Projet de fin d'études issu d'une idée personnelle, sélectionné parmi 4 projets sur 17 pour être développé sur 9 mois par une équipe de 4 Game Designers.",
     desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
@@ -512,7 +588,7 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1617850332221-2c039479d407?w=700&h=400&fit=crop&auto=format",
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
-  { id: 5, num: "N°06", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2026",
+  { id: 5, num: "N°05", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2025 · MOBART 2026", sortDate: 2025,
     type: "Expérience VR · Game Lead · Game Design · Narrative Design · MOBART",
     tagline: "Expérience immersive en réalité virtuelle créée pour MOBART sur Unity en un mois par 7 Game Designers et 12 artistes 3D, avec 12 fins différentes.",
     desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
@@ -522,7 +598,17 @@ const PROJECTS = [
     img: theatreMainStage,
     tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
     details: THEATRE_DETAILS },
-  { id: 4, num: "N°05", title: "Hub Roblox",               category: "Annexe", year: "2026",
+  { id: 6, num: "N°06", title: "LIFE CYCLE",                category: "Jeux vidéo", year: "2025", sortDate: 2025,
+    type: "Prototype de jeu vidéo · Unreal Engine · PFE GD1",
+    tagline: "Jeu d'énigmes environnementales réalisé en un mois sur Unreal Engine, à partir d'une idée sélectionnée parmi les 4 projets de fin d'année.",
+    desc: "Une entité de lumière apprend à maîtriser différentes formes animales et doit provoquer sa propre mort pour se réincarner dans celle dont elle a besoin.",
+    challenge: "Concevoir les compétences animales, le système de réincarnation et un environnement final cohérent à partir du greybox.",
+    result: "Une démo jouable réalisée en un mois par une équipe de 5 personnes.",
+    tags: ["Puzzle", "Unreal Engine", "Réincarnation", "PFE GD1"],
+    img: lifePoster,
+    tools: ["Unreal Engine", "Blueprint", "Level Design", "Direction artistique", "GDD"],
+    details: LIFE_CYCLE_DETAILS },
+  { id: 4, num: "N°04", title: "Hub Roblox",               category: "Annexe", year: "2026", sortDate: 2026,
     type: "Projet bénévole · Roblox Studio · Médiation jeu vidéo",
     tagline: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes de plus de 8 ans fréquentant le centre mis en place par la ville de Gardanne.",
     desc: "Un espace immersif qui permet à un jeune public de découvrir une sélection d'expériences Roblox variées et adaptées.",
@@ -1237,6 +1323,92 @@ function TheatreProjectContent({ details, tags, tools }: {
   );
 }
 
+function LifeCycleProjectContent({ details, tags, tools }: {
+  details: typeof LIFE_CYCLE_DETAILS;
+  tags: string[];
+  tools: string[];
+}) {
+  return (
+    <div className="space-y-6">
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#4d7275" }}>prototype Unreal Engine</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Mourir pour mieux se réincarner</h2>
+        <div className="space-y-3">
+          {details.introduction.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <blockquote className="rounded-3xl p-6 md:p-8" style={{ background: "#dce8e7" }}>
+        <div className="font-script text-xl mb-3" style={{ color: "#4d7275" }}>Pitch</div>
+        <p className="text-base md:text-lg leading-relaxed italic" style={{ color: "#2f4042" }}>« {details.pitch} »</p>
+      </blockquote>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f0ece2" }}>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Principe du jeu</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.principleIntro}</p>
+        <div className="grid md:grid-cols-2 gap-2 mb-5">
+          {details.principleItems.map(item => (
+            <div key={item} className="flex gap-2 rounded-xl px-3 py-2 text-sm" style={{ background: "rgba(255,255,255,0.6)", color: "#4a4540" }}>
+              <span style={{ color: "#4d7275" }}>•</span>{item}
+            </div>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{details.principleConclusion}</p>
+      </section>
+
+      <section>
+        <div className="font-script text-lg mb-1" style={{ color: "#4d7275" }}>développement et production</div>
+        <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}>Mon rôle</h2>
+        <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}>{details.roleIntro}</p>
+
+        <div className="rounded-3xl p-6 mb-5" style={{ background: "#e5ead8" }}>
+          <h3 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Développement gameplay</h3>
+          <div className="grid md:grid-cols-3 gap-2">
+            {details.developmentItems.map(item => (
+              <div key={item} className="flex gap-2 rounded-xl px-3 py-2 text-sm" style={{ background: "rgba(255,255,255,0.58)", color: "#4a4540" }}>
+                <span style={{ color: "#5a7a40" }}>•</span>{item}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
+          {details.otherRoles.map((item, index) => (
+            <div key={item.title} className="rounded-3xl p-5" style={{ background: index % 2 === 0 ? "#e3e8ec" : "#eee0e8" }}>
+              <h3 className="font-display text-xl mb-2" style={{ color: "#1c1a16" }}>{item.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl p-6 md:p-8" style={{ background: "#f5edc7" }}>
+        <div className="font-script text-lg mb-1" style={{ color: "#7a671f" }}>lumière, décors et immersion</div>
+        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}>Ce que j'ai appris</h2>
+        <div className="space-y-3">
+          {details.learnings.map(paragraph => (
+            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
+        {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
+      </div>
+
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie LIFE CYCLE"
+        eyebrow="formes et environnements"
+        accent="#4d7275"
+      />
+    </div>
+  );
+}
+
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
@@ -1276,8 +1448,10 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
               <HappyPlaceProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             ) : proj.details.kind === "ijanoo" ? (
               <IjanooProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
-            ) : (
+            ) : proj.details.kind === "theatre" ? (
               <TheatreProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
+            ) : (
+              <LifeCycleProjectContent details={proj.details} tags={proj.tags} tools={proj.tools} />
             )
           ) : (
           <div className="grid md:grid-cols-3 gap-6">
@@ -1479,7 +1653,8 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
   setFilter: (c: Category) => void;
 }) {
   const [expandedPreviewId, setExpandedPreviewId] = useState<number | null>(null);
-  const filtered = filter === "Tous" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+  const filtered = (filter === "Tous" ? [...PROJECTS] : PROJECTS.filter(p => p.category === filter))
+    .sort((a, b) => b.sortDate - a.sortDate);
   const amb = AMBIANCE[filter];
 
   return (
