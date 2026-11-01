@@ -357,6 +357,9 @@ const BOULOT_DODO_DETAILS = {
     "Enfin, ce projet m'a montré l'importance de l'itération pour faire avancer la réflexion et améliorer le rendu. Nous avons dû réfléchir à plusieurs reprises pour trouver un compromis entre les côtés arcade et gestion, car le jeu finissait par devenir long et lassant à mesure que le côté gestion prenait de l'importance.",
     "Les itérations ont aussi concerné les illustrations : il faut toujours effectuer des retouches et essayer le rendu directement en jeu pour obtenir un résultat optimal.",
   ],
+  team: [
+    { role: "Game Designers", names: ["Rose Roy", "Matteo Kazandjan", "Alexis Roger"] },
+  ],
   gallery: [
     { src: boulotLogo, alt: "Logo de Boulot Dodo Inc" },
     { src: boulotFly, alt: "Illustration de la mouche de Boulot Dodo Inc" },
@@ -424,6 +427,10 @@ const HAPPY_PLACE_DETAILS = {
     "Il m'a également permis de comprendre qu'un thème, même très simple, peut offrir une possibilité de création très large lorsqu'il est suffisamment réfléchi. Nous avons commencé la production plus tard que les autres groupes car nous étions bloqués sur une seule définition de « masque » : cette réflexion supplémentaire n'était donc pas à négliger.",
     "Enfin, les contraintes de la Game Jam m'ont permis de travailler davantage sur la gestion du temps et des priorités, en identifiant ce qui était nécessaire à l'expérience et ce qui pouvait être réalisé dans le temps restant. J'ai compris qu'il était parfois nécessaire de faire l'impasse sur des améliorations bénéfiques mais secondaires et chronophages pour le développement et le polish.",
   ],
+  team: [
+    { role: "Game Designers", names: ["Tom Meiffren", "Rose Roy"] },
+    { role: "Artistes 3D", names: ["Esteban Del Fueyo", "Coline Olivier", "Erine Lamboley", "Jérémie-Romain Ronzeau"] },
+  ],
   gallery: [
     { src: happyLogo, alt: "Logo de présentation de HAPPY PLACE" },
     { src: happyToyInteraction, alt: "Interaction avec un objet dans la chambre hallucinée" },
@@ -490,6 +497,10 @@ const IJANOO_DETAILS = {
     "Partir d'une idée issue de mon imagination implique de savoir accepter les nouvelles idées et les différentes visions apportées par les autres membres de l'équipe. Ces échanges permettent de faire évoluer le concept et de faire émerger de nouvelles idées auxquelles je n'aurais pas forcément pensé seule.",
     "Comme le projet est en cours, je ne manquerai pas de compléter les nombreuses autres choses que je vais apprendre.",
   ],
+  team: [
+    { role: "Game Designers", names: ["Rose Roy", "Quentin Bres", "Maël Compin"] },
+    { role: "Artistes", names: ["Romane Paillat", "Léo Becker", "Célia Van Ingelgen"] },
+  ],
   gallery: [
     { src: ijanooMenu, alt: "Menu principal de IJANOO : Happy New Year" },
     { src: ijanooGameplay, alt: "IJANOO dans l'environnement du centre de gestion électronique" },
@@ -553,6 +564,11 @@ const THEATRE_DETAILS = {
     "Ce projet restera pour moi celui dont je suis le plus fière pour l'instant dans l'ensemble de mon enseignement en Game Design.",
     "À l'issue de ce projet, qui a enchanté l'ensemble du groupe, nous avons créé un petit studio étudiant en souvenir, sous le nom de Gariguette Studio.",
     "Nous travaillons actuellement à faire exister réellement ce studio, avec, nous l'espérons, de nouveaux projets sous ce nom.",
+  ],
+  team: [
+    { role: "Game Designers", names: ["Tom Meiffren", "Alexis Roger", "Julien Lambolez", "Rose Roy", "Noé Milias", "Chloé Vastine"] },
+    { role: "Artistes 3D", names: ["Laurine Campredon", "Alizée Braillon", "Alexandre Merino Romero", "Johana Grossi", "Lorena Cossio", "Layne Romand", "Noémie Marchetti", "Lisa Gasquy", "Maureen Peyron", "Thomas Berretta", "Safina Kit"] },
+    { role: "Doublage", names: ["Esteban Del Fueyo"] },
   ],
   gallery: [
     { src: theatreLogo, alt: "Logo de présentation de Théâtre des Ombres" },
@@ -619,6 +635,10 @@ const LIFE_CYCLE_DETAILS = {
     "J'ai notamment compris que cette étape représente un travail important et long, qui aurait mérité davantage de temps et d'attention sur ce projet. Un travail plus poussé sur les décors aurait permis d'obtenir un rendu plus naturel et de mieux dissimuler l'aspect géométrique du Level Design initial.",
     "Même si je n'ai pas directement participé à la réalisation du Sound Design, ce projet m'a également fait prendre conscience de son importance. C'est un élément qui peut sembler rapide à produire et parfois secondaire, mais qui demande finalement du temps et reste indispensable à l'immersion et à l'ambiance du jeu.",
     "C'est notamment pour cette raison que nous avions choisi de réaliser nous-mêmes les musiques du jeu, avec un membre de l'équipe qui enregistrait des morceaux de handpan.",
+  ],
+  team: [
+    { role: "Game Designers", names: ["Rose Roy", "Alexis Roger", "Noé Milias", "Chloé Vastine"] },
+    { role: "Artistes 3D", names: ["Layne Romand", "Noémie Marchetti", "Lorena Cossio"] },
   ],
   gallery: [
     { src: lifePoster, alt: "Affiche de LIFE CYCLE" },
@@ -1024,6 +1044,32 @@ function HubRobloxProjectContent({ details, tags, tools }: {
   );
 }
 
+function ProjectTeam({ groups, accent }: {
+  groups: Array<{ role: string; names: string[] }>;
+  accent: string;
+}) {
+  return (
+    <section className="rounded-3xl p-6 md:p-8" style={{ background: "#eee8dc" }}>
+      <div className="font-script text-lg mb-1" style={{ color: accent }}>les personnes derrière le projet</div>
+      <h2 className="font-display text-3xl mb-5" style={{ color: "#1c1a16" }}>Équipe du projet</h2>
+      <div className={`grid gap-6 ${groups.length > 1 ? "md:grid-cols-2" : ""}`}>
+        {groups.map(group => (
+          <div key={group.role}>
+            <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: accent }}>{group.role}</h3>
+            <div className="flex flex-wrap gap-2">
+              {group.names.map(name => (
+                <span key={name} className="rounded-full px-3 py-1.5 text-sm" style={{ background: "rgba(255,255,255,0.65)", color: "#4a4540" }}>
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function BoulotDodoProjectContent({ details, tags, tools }: {
   details: typeof BOULOT_DODO_DETAILS;
   tags: string[];
@@ -1110,6 +1156,8 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
           ))}
         </div>
       </section>
+
+      <ProjectTeam groups={details.team} accent="#526c78" />
 
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
@@ -1205,6 +1253,8 @@ function HappyPlaceProjectContent({ details, tags, tools }: {
           ))}
         </div>
       </section>
+
+      <ProjectTeam groups={details.team} accent="#6c5b86" />
 
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
@@ -1307,6 +1357,8 @@ function IjanooProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
+      <ProjectTeam groups={details.team} accent="#5d6f8a" />
+
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
@@ -1408,6 +1460,8 @@ function TheatreProjectContent({ details, tags, tools }: {
         </div>
       </section>
 
+      <ProjectTeam groups={details.team} accent="#7b4d56" />
+
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
@@ -1493,6 +1547,8 @@ function LifeCycleProjectContent({ details, tags, tools }: {
           ))}
         </div>
       </section>
+
+      <ProjectTeam groups={details.team} accent="#4d7275" />
 
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
