@@ -1594,7 +1594,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
           )}
           <div className="relative mb-6">
             <img
-              src={proj.img}
+              src={proj.id === 5 ? theatrePoster : proj.img}
               alt={proj.title}
               className={`w-full rounded-2xl ${proj.details ? "h-80 object-cover" : "h-56 object-cover"}`}
               style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
