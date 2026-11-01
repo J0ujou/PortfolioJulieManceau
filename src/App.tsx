@@ -143,49 +143,58 @@ function HobbyIcon({ src }: { src: string }) {
   );
 }
 
-const PROJECT_HIGHLIGHT_TERMS = [
-  "projet de fin d'études",
-  "intelligence artificielle",
-  "gestion de projet",
-  "Direction Artistique",
-  "Réalité virtuelle",
-  "Jeu de société",
-  "Unreal Engine",
-  "Roblox Studio",
-  "Game Designers",
-  "Sound Design",
-  "Level Design",
-  "Game Design",
-  "Game Jam",
-  "UI/UX",
-  "Unity",
-  "MOBART",
-  "prototype",
-  "illustration",
-  "immersion",
-  "production",
-  "accessibilité",
-  "réincarnation",
-  "12 fins",
-  "9 mois",
-  "un mois",
-  "2 jours",
-  "9 jours",
-].sort((a, b) => b.length - a.length);
+const PROJECT_HIGHLIGHTS = [
+  ...[
+    "projet de fin d'études",
+    "intelligence artificielle",
+    "gestion de projet",
+    "Direction Artistique",
+    "Réalité virtuelle",
+    "Jeu de société",
+    "Unreal Engine",
+    "Roblox Studio",
+    "Game Designers",
+    "Sound Design",
+    "Level Design",
+    "Game Design",
+    "Game Jam",
+    "UI/UX",
+    "Unity",
+    "MOBART",
+    "prototype",
+    "illustration",
+    "immersion",
+    "production",
+    "accessibilité",
+    "réincarnation",
+  ].map(term => ({ term, className: "hl-green" })),
+  ...["9 mois", "un mois", "2 jours", "9 jours", "12 fins"].map(term => ({ term, className: "hl-yellow" })),
+  ...[
+    "polyvalence",
+    "créativité",
+    "cohésion",
+    "accessible",
+    "immersive",
+    "originale",
+    "unique",
+    "personnel",
+    "collective",
+    "mystique",
+    "mystérieux",
+  ].map(term => ({ term, className: "hl-pink" })),
+].sort((a, b) => b.term.length - a.term.length);
 
 const PROJECT_HIGHLIGHT_PATTERN = new RegExp(
-  `(${PROJECT_HIGHLIGHT_TERMS.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  `(${PROJECT_HIGHLIGHTS.map(({ term }) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
   "gi",
 );
 
 function HighlightedProjectText({ text }: { text: string }) {
-  const highlightClasses = ["hl-yellow", "hl-pink", "hl-green"];
-
   return (
     <>
       {text.split(PROJECT_HIGHLIGHT_PATTERN).map((part, index) => (
         index % 2 === 1
-          ? <span key={`${part}-${index}`} className={highlightClasses[Math.floor(index / 2) % highlightClasses.length]}>{part}</span>
+          ? <span key={`${part}-${index}`} className={PROJECT_HIGHLIGHTS.find(({ term }) => term.toLocaleLowerCase("fr") === part.toLocaleLowerCase("fr"))?.className}>{part}</span>
           : part
       ))}
     </>
@@ -212,13 +221,13 @@ const WAZA_DETAILS = {
     "Rédiger des règles claires pour tous",
   ],
   introduction: [
-    "WAZA est un jeu de société réalisé en première année, représentant l'Inde et un de ses plus grands piliers : la cuisine.",
+    "WAZA! est un jeu de société réalisé en première année, représentant l'Inde et un de ses plus grands piliers : la cuisine.",
     "Le prototype a été réalisé en 9 jours par une équipe de 4 Game Designers et 10 élèves en Art Graphique. Il a d'abord été présenté à des jurys, puis à des professionnels le 6 février 2026 : Camille Cherchour et Adrien Fenouillet de IELLO.",
     "Les retours constructifs et positifs nous ont donné envie de reprendre prochainement le projet afin de l'équilibrer et de l'améliorer pour pouvoir le proposer à des éditeurs de jeux.",
   ],
   pitch: "Plongez au cœur d'une rue marchande animée en Inde et incarnez un cuisinier itinérant dans un duel culinaire palpitant ! Dans WAZA!, un jeu de stratégie et de réflexion en 3D, vous devez assembler des ingrédients dans votre casserole pour concocter des recettes typiques et gagner des roupies. Optimisez vos placements et déjouez votre adversaire grâce aux cartes actions pour devenir le prestigieux Waza, le chef le plus renommé de la région. Entre gestion spatiale, coups stratégiques et saveurs exotiques, chaque partie promet un voyage unique au cœur de la cuisine indienne !",
   principle: [
-    "Le but de WAZA est de gagner le plus de points possibles en réalisant un maximum de recettes. Chaque recette rapporte plus ou moins de points selon sa difficulté.",
+    "Le but de WAZA! est de gagner le plus de points possibles en réalisant un maximum de recettes. Chaque recette rapporte plus ou moins de points selon sa difficulté.",
     "Pour les réaliser, les joueurs doivent placer des ingrédients dans une casserole cubique. À la manière d'un Tetris en 3D, aménager sa casserole pour placer les ingrédients, aux formes plus biscornues les unes que les autres, est primordial.",
     "Le joueur peut également utiliser des avantages et poser des malus à ses adversaires à l'aide de cartes action/réaction.",
     "Nous avons centré notre jeu sur la manipulation d'objets, comme des pièces complexes en bois représentant les ingrédients et de petites boîtes représentant les casseroles.",
@@ -246,15 +255,15 @@ const WAZA_DETAILS = {
   artTeam: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"],
   gameDesignTeam: ["Rose Roy", "Hugo Rivals", "Noé Millias"],
   gallery: [
-    { src: wazaKeyArt, alt: "L'illustration principale de WAZA" },
-    { src: wazaOverview, alt: "Vue d'ensemble du prototype WAZA" },
-    { src: wazaSession, alt: "Une partie de WAZA en cours" },
-    { src: wazaGameBox, alt: "La boîte du prototype WAZA" },
+    { src: wazaKeyArt, alt: "L'illustration principale de WAZA!" },
+    { src: wazaOverview, alt: "Vue d'ensemble du prototype WAZA!" },
+    { src: wazaSession, alt: "Une partie de WAZA! en cours" },
+    { src: wazaGameBox, alt: "La boîte du prototype WAZA!" },
     { src: wazaShahiPaneer, alt: "La carte recette Shahi Paneer" },
     { src: wazaDalTadka, alt: "La carte recette Dal Tadka" },
     { src: wazaPoissonCurry, alt: "La carte recette Poisson Curry" },
     { src: wazaKarma, alt: "La carte action Karma" },
-    { src: wazaCardBack, alt: "Le dos d'une carte WAZA" },
+    { src: wazaCardBack, alt: "Le dos d'une carte WAZA!" },
     { src: wazaTamilNadu, alt: "La carte région Tamil Nadu" },
   ],
 };
@@ -460,12 +469,12 @@ const IJANOO_DETAILS = {
     "L'importance du visuel d'un jeu",
   ],
   introduction: [
-    "IJANOO : Happy New Year est mon projet de fin d'études. Il est actuellement en cours de développement sur le moteur de jeu Unity.",
+    "IJANOO: Happy New Year! est mon projet de fin d'études. Il est actuellement en cours de développement sur le moteur de jeu Unity.",
     "Le projet a été sélectionné parmi 4 projets sur 17 pour être développé comme projet de fin d'études. Nous disposons d'une durée de production de 9 mois, avec une équipe composée de 4 Game Designers.",
     "En tant que cheffe de projet, ce projet représente une nouvelle étape dans mon parcours : il s'agit d'un projet plus long, plus important en termes de production et particulièrement personnel puisqu'il est issu d'une idée originale que j'avais initialement imaginée.",
     "Le projet étant encore en cours de production, les éléments présentés ici correspondent à son état actuel et à nos objectifs de production.",
   ],
-  pitch: "IJANOO : Happy New Year est un puzzle-platformer 2D où le joueur incarne IJANOO, un employé anonyme d'un immense centre de gestion électronique. À la veille du passage à l'an 2000, un mystérieux événement provoque une anomalie : IJANOO voit ses actions passées se rejouer sous forme d'échos. Le joueur doit alors exploiter ces échos comme des « clones » pour résoudre des énigmes environnementales, franchir des plateformes et traverser les différents pôles du centre. Son objectif : atteindre le Centre Général et réparer l'anomalie avant minuit.",
+  pitch: "IJANOO: Happy New Year! est un puzzle-platformer 2D où le joueur incarne IJANOO, un employé anonyme d'un immense centre de gestion électronique. À la veille du passage à l'an 2000, un mystérieux événement provoque une anomalie : IJANOO voit ses actions passées se rejouer sous forme d'échos. Le joueur doit alors exploiter ces échos comme des « clones » pour résoudre des énigmes environnementales, franchir des plateformes et traverser les différents pôles du centre. Son objectif : atteindre le Centre Général et réparer l'anomalie avant minuit.",
   principle: [
     "Le but du jeu est de parvenir à la fin du parcours : le Centre Général. Pour y arriver, le joueur doit résoudre des énigmes environnementales et progresser de plateforme en plateforme.",
     "L'histoire se déroule autour du thème du bug de l'an 2000, dans un monde microscopique que les humains ignorent : un centre de gestion électronique chargé de veiller au bon fonctionnement des appareils électroniques du monde.",
@@ -502,7 +511,7 @@ const IJANOO_DETAILS = {
     { role: "Artistes", names: ["Romane Paillat", "Léo Becker", "Célia Van Ingelgen"] },
   ],
   gallery: [
-    { src: ijanooMenu, alt: "Menu principal de IJANOO : Happy New Year" },
+    { src: ijanooMenu, alt: "Menu principal de IJANOO: Happy New Year!" },
     { src: ijanooGameplay, alt: "IJANOO dans l'environnement du centre de gestion électronique" },
     { src: ijanooHolidayCharacter, alt: "IJANOO coiffé d'un chapeau de fête" },
     { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO" },
@@ -655,7 +664,7 @@ const LIFE_CYCLE_DETAILS = {
 };
 
 const PROJECTS = [
-  { id: 0, num: "N°07", title: "WAZA",                    category: "Jeux de société", year: "2024", sortDate: 2024,
+  { id: 0, num: "N°07", title: "WAZA!",                   category: "Jeux de société", year: "2024", sortDate: 2024,
     type: "Jeu de société · Game Design · Première année",
     tagline: "Jeu de stratégie et de réflexion en 3D autour de la cuisine indienne, réalisé en 9 jours par 4 Game Designers et 10 artistes en Art Graphique.",
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
@@ -685,7 +694,7 @@ const PROJECTS = [
     img: happyLogo,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
-  { id: 3, num: "N°01", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "2026–2027 · En cours", sortDate: 2027,
+  { id: 3, num: "N°01", title: "IJANOO: Happy New Year!", category: "Jeux vidéo", year: "2026–2027 · En cours", sortDate: 2027,
     type: "Projet de fin d'études · Puzzle-platformer 2D · Cheffe de projet · Direction artistique",
     tagline: "Projet de fin d'études issu d'une idée personnelle, sélectionné parmi 4 projets sur 17 pour être développé sur 9 mois par une équipe de 4 Game Designers.",
     desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
@@ -971,7 +980,7 @@ function WazaProjectContent({ details, tags, tools }: {
 
       <ProjectCarousel
         images={details.gallery}
-        title="Galerie WAZA"
+        title="Galerie WAZA!"
         eyebrow="le prototype en images"
       />
     </div>
@@ -1568,7 +1577,7 @@ function LifeCycleProjectContent({ details, tags, tools }: {
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
   return (
-    <div className={`${proj.details ? "max-w-4xl" : "max-w-3xl"} mx-auto`}>
+    <div className={`${proj.details ? "max-w-4xl project-detail-content" : "max-w-3xl"} mx-auto`}>
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(0)}>
           <div className="card-pin"/>
@@ -1578,7 +1587,6 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
             onMouseLeave={e=>(e.currentTarget.style.color="#6a7a5a")}>
             ← retour aux projets
           </button>
-          <div className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "#a0a898" }}>{proj.num}</div>
           <div className="font-script text-lg mb-1" style={{ color: "#5a7a40" }}>{proj.details ? proj.details.type : proj.type}</div>
           <h1 className="font-display text-5xl md:text-6xl mb-2" style={{ color: "#1c1a16" }}>{proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}</h1>
           {!proj.details && (
@@ -1588,7 +1596,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
             <img
               src={proj.img}
               alt={proj.title}
-              className={`w-full rounded-2xl ${proj.details ? `h-80 ${proj.details.heroFit === "contain" ? "object-contain" : "object-cover"}` : "h-56 object-cover"}`}
+              className={`w-full rounded-2xl ${proj.details ? "h-80 object-cover" : "h-56 object-cover"}`}
               style={{ filter: proj.details ? "none" : "sepia(8%)", background: proj.details ? "#f0ece2" : undefined }}
             />
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style={{ background: "#3d5525" }}>{proj.year}</div>
@@ -1645,6 +1653,7 @@ function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () 
 // ── Hobbies Card (expandable) ─────────────────────────────────────────────────
 function HobbiesCard() {
   const [expanded, setExpanded] = useState<Record<string,boolean>>({});
+  const [hoveredHobby, setHoveredHobby] = useState<string | null>(null);
   const toggle = (label: string) => setExpanded(prev => ({ ...prev, [label]: !prev[label] }));
   return (
     <div className="pt-4">
@@ -1657,13 +1666,19 @@ function HobbiesCard() {
           Hobbies &amp; <span style={{ color: "#3d5525" }}>inspirations</span>
         </h2>
         <p className="text-sm mb-6" style={{ color: "#7a7570" }}>
-          Au-delà de la passion pour la création de projets ludiques, <span className="hl-yellow">d'autres passions nourrissent ma créativité</span> et ma façon d'aborder le Game Design.
+          Au-delà de la passion pour la création de projets ludiques, <span className="hl-pink">d'autres passions nourrissent ma créativité</span> et ma façon d'aborder le Game Design.
         </p>
         <div className="space-y-5">
           {HOBBIES.map(h => {
-            const open = !!expanded[h.label];
+            const open = !!expanded[h.label] || hoveredHobby === h.label;
             return (
-              <div key={h.label} className="rounded-2xl p-4" style={{ background: "#f5f2e8" }}>
+              <div
+                key={h.label}
+                className="rounded-2xl p-4 transition-transform duration-300 md:hover:-translate-y-0.5"
+                style={{ background: "#f5f2e8" }}
+                onMouseEnter={() => setHoveredHobby(h.label)}
+                onMouseLeave={() => setHoveredHobby(null)}
+              >
                 <div className="flex items-center gap-3 mb-2">
                   <HobbyIcon src={h.icon}/>
                   <div className="font-semibold text-sm" style={{ color: "#1c1a16" }}>{h.label}</div>
@@ -1673,7 +1688,7 @@ function HobbiesCard() {
                 </p>
                 <button
                   onClick={() => toggle(h.label)}
-                  className="mt-2 text-xs font-semibold"
+                  className="mt-2 text-xs font-semibold md:hidden"
                   style={{ color: "#5a7a40", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
                   {open ? "▲ Réduire" : "▼ Lire la suite"}
                 </button>
@@ -1715,7 +1730,7 @@ function ProfilePage() {
             />
           </div>
           <p className="text-base" style={{ color: "#5a5550" }}>
-            Julie Manceau · <span className="hl-yellow">jeux vidéo</span> & <span className="hl-pink">jeux de société</span>
+            Julie Manceau · <span className="hl-blue">jeux vidéo</span> & <span className="hl-coral">jeux de société</span>
           </p>
         </div>
       </div>
@@ -1731,28 +1746,30 @@ function ProfilePage() {
               <div className="relative">
                 <div className="tape-purple absolute" style={{ width: 72, top: -8, left: "50%", transform: "translateX(-50%) rotate(-2deg)" }}/>
                 <div className="rounded-2xl p-5 flex flex-col items-center" style={{ background: "#e8e3d0" }}>
-                  <button
-                    type="button"
-                    aria-label="Afficher l'autre portrait de Julie Manceau"
-                    aria-pressed={portraitToggled}
-                    title="Survolez ou touchez le portrait"
-                    onMouseEnter={() => setPortraitHovered(true)}
-                    onMouseLeave={() => setPortraitHovered(false)}
-                    onClick={() => setPortraitToggled(current => !current)}
-                    className="relative w-full aspect-[4/5] overflow-hidden rounded-xl mb-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-                    style={{ background: "transparent", border: "none", padding: 0 }}
-                  >
-                    <img
-                      src={juliePortrait}
-                      alt="Portrait de Julie Manceau"
-                      className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-0" : "opacity-100"}`}
-                    />
-                    <img
-                      src={juliePortraitAlt}
-                      alt="Portrait amusant de Julie Manceau cadrant son visage avec ses mains"
-                      className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-100" : "opacity-0"}`}
-                    />
-                  </button>
+                  <div className="portrait-motion-frame w-full">
+                    <button
+                      type="button"
+                      aria-label="Afficher l'autre portrait de Julie Manceau"
+                      aria-pressed={portraitToggled}
+                      title="Survolez ou touchez le portrait"
+                      onMouseEnter={() => setPortraitHovered(true)}
+                      onMouseLeave={() => setPortraitHovered(false)}
+                      onClick={() => setPortraitToggled(current => !current)}
+                      className="relative w-full aspect-[4/5] overflow-hidden rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                      style={{ background: "transparent", border: "none", padding: 0 }}
+                    >
+                      <img
+                        src={juliePortrait}
+                        alt="Portrait de Julie Manceau"
+                        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-0" : "opacity-100"}`}
+                      />
+                      <img
+                        src={juliePortraitAlt}
+                        alt="Portrait amusant de Julie Manceau cadrant son visage avec ses mains"
+                        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-100" : "opacity-0"}`}
+                      />
+                    </button>
+                  </div>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
                   <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
                   <div className="text-xs mt-1 text-center" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
@@ -1765,9 +1782,9 @@ function ProfilePage() {
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: "#3a3830" }}>
                 <p>Je suis actuellement en <span className="hl-yellow">dernière année d'un cursus de 3 ans</span> dans une école de Game Design : <span className="hl-green">BRASSART Aix-en-Provence</span>.</p>
                 <p>De nature curieuse, j'ai toujours été intéressée par l'origine de toute chose, même jusqu'aux étymologies, et à comment elles ont été créées. C'est pour cela que le <span className="hl-pink">Game Design est devenu pour moi une source infinie&nbsp;&nbsp;de découvertes</span> dans le processus de création d'un jeu.</p>
-                <p>Ce cursus m'a permis de développer un attrait pour la <span className="hl-yellow">gestion de projet, la PAO</span> et toutes réflexions concernant la <span className="hl-green">Direction Artistique, l'UI/UX et le Level design</span>.</p>
+                <p>Ce cursus m'a permis de développer un attrait pour la <span className="hl-green">gestion de projet, la PAO</span> et toutes réflexions concernant la <span className="hl-green">Direction Artistique, l'UI/UX et le Level design</span>.</p>
                 <p>Tout m'intéresse, je suis une personne <span className="hl-pink">polyvalente</span> et toujours prête à apprendre de nouvelles choses et découvrir de nouveaux univers.</p>
-                <p className="font-medium" style={{ color: "#3d5525" }}>Je suis actuellement à la recherche d'un <span className="hl-yellow">stage de 2 à 6 mois</span> en Game Design à partir de <span className="hl-pink">juillet 2027</span>.</p>
+                <p className="font-medium" style={{ color: "#3d5525" }}>Je suis actuellement à la recherche d'un <span className="hl-yellow">stage de 2 à 6 mois</span> en Game Design à partir de <span className="hl-yellow">juillet 2027</span>.</p>
               </div>
             </div>
           </div>
@@ -1834,7 +1851,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
 }) {
   const [expandedPreviewId, setExpandedPreviewId] = useState<number | null>(null);
   const filtered = (filter === "Tous" ? [...PROJECTS] : PROJECTS.filter(p => p.category === filter))
-    .sort((a, b) => a.sortDate - b.sortDate || Number(b.num.slice(2)) - Number(a.num.slice(2)));
+    .sort((a, b) => b.sortDate - a.sortDate || Number(a.num.slice(2)) - Number(b.num.slice(2)));
   const amb = AMBIANCE[filter];
 
   return (
@@ -1860,14 +1877,16 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
       </div>
 
       {/* Ambiance label */}
-      {filter !== "Tous" && (
-        <div className="flex items-center gap-2 px-1">
-          <div className="w-3 h-3 rounded-full" style={{ background: amb.accent }}/>
-          <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
-            {filtered.length} projet{filtered.length > 1 ? "s" : ""} en <span style={{ color: "#fff" }}>{filter}</span>
-          </p>
-        </div>
-      )}
+      <div className="flex items-center gap-2 px-1">
+        <div className="w-3 h-3 rounded-full" style={{ background: amb.accent }}/>
+        <p className="text-xs font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>
+          {filter === "Tous" ? (
+            <>{filtered.length} projets <span style={{ color: "#fff" }}>au total</span></>
+          ) : (
+            <>{filtered.length} projet{filtered.length > 1 ? "s" : ""} en <span style={{ color: "#fff" }}>{filter}</span></>
+          )}
+        </p>
+      </div>
 
       {/* Project grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1886,10 +1905,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                 <div key="t" className="tape-yellow absolute" style={{ width: 46, top: -8, right: 38, transform: "rotate(3deg)" }}/>,
                 <div key="t" className="tape-purple absolute" style={{ width: 48, top: -8, left: 42, transform: "rotate(-4deg)" }}/>,
               ][i % 5]}
-              <div className="p-5 pb-3">
-                <div className="text-xs font-semibold" style={{ color: "#a0a898" }}>{proj.num}</div>
-              </div>
-              <div className="relative overflow-hidden mx-4 rounded-2xl" style={{ height: 175 }}>
+              <div className="relative overflow-hidden mx-4 mt-5 rounded-2xl" style={{ height: 175 }}>
                 <img src={proj.img} alt={proj.title}
                   className={`w-full h-full ${[1, 5].includes(proj.id) ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
                   style={{
@@ -1904,7 +1920,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               </div>
               <div className="p-5">
                 <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>
-                  {proj.id === 0 ? "WAZA!" : proj.id === 1 ? "Boulot Dodo inc" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
+                  {proj.id === 1 ? "Boulot Dodo inc" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
                 </h3>
                 <p className="text-xs italic mb-3" style={{ color: "#7a7570" }}>{proj.type} · {proj.year}</p>
                 <p className="text-sm leading-relaxed mb-4" style={{ color: "#5a5550" }}>

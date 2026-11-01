@@ -178,6 +178,63 @@ body {
 .hl-yellow { background: linear-gradient(transparent 62%, rgba(245,200,50,0.55) 62%); }
 .hl-pink   { background: linear-gradient(transparent 62%, rgba(240,150,170,0.5) 62%); }
 .hl-green  { background: linear-gradient(transparent 62%, rgba(120,180,80,0.4) 62%); }
+.hl-blue   { background: linear-gradient(transparent 62%, rgba(105,175,220,0.45) 62%); }
+.hl-coral  { background: linear-gradient(transparent 62%, rgba(235,125,95,0.45) 62%); }
+
+/* ── Project reading layout ── */
+.project-detail-content p {
+  text-align: justify;
+}
+
+.project-detail-content blockquote p {
+  text-align: center;
+}
+
+/* ── Animated portrait frame ── */
+.portrait-motion-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 4px;
+  margin-bottom: 0.75rem;
+  border-radius: 16px;
+}
+
+.portrait-motion-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -35%;
+  background: conic-gradient(
+    from 0deg,
+    #d9a0b2,
+    #f1cf59,
+    #7fa369,
+    #8eb7d2,
+    #b89bc9,
+    #d9a0b2
+  );
+  animation: portrait-frame-spin 8s linear infinite;
+}
+
+.portrait-motion-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: 12px;
+  background: #e8e3d0;
+}
+
+@keyframes portrait-frame-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-motion-frame::before {
+    animation: none;
+  }
+}
 
 /* ── Font helpers ── */
 .font-display { font-family: 'Abril Fatface', serif; }
