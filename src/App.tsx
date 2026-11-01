@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import cvPdf from "./imports/CV_Manceau_Julie_Game_Design.pdf?url";
 import julieBird from "./imports/julie-bird.png";
 import characterOne from "./imports/decorations/character-1.png";
@@ -190,13 +190,34 @@ const PROJECT_HIGHLIGHT_PATTERN = new RegExp(
 );
 
 function HighlightedProjectText({ text }: { text: string }) {
+  const parts = text.split(PROJECT_HIGHLIGHT_PATTERN);
+  const matchedTerms = parts
+    .filter((_, index) => index % 2 === 1)
+    .map(part => part.toLocaleLowerCase("fr"));
+  const uniqueTerms = new Set(matchedTerms);
+  const highlightedTerms = new Set<string>();
+
+  if (uniqueTerms.size < 2) return <>{text}</>;
+
   return (
     <>
-      {text.split(PROJECT_HIGHLIGHT_PATTERN).map((part, index) => (
-        index % 2 === 1
-          ? <span key={`${part}-${index}`} className={PROJECT_HIGHLIGHTS.find(({ term }) => term.toLocaleLowerCase("fr") === part.toLocaleLowerCase("fr"))?.className}>{part}</span>
-          : part
-      ))}
+      {parts.map((part, index) => {
+        if (index % 2 !== 1) return part;
+
+        const normalizedTerm = part.toLocaleLowerCase("fr");
+        if (highlightedTerms.has(normalizedTerm)) return part;
+
+        highlightedTerms.add(normalizedTerm);
+        return (
+          <span
+            key={`${part}-${index}`}
+            className={PROJECT_HIGHLIGHTS.find(({ term }) => term.toLocaleLowerCase("fr") === normalizedTerm)?.className}
+            data-highlight-term={normalizedTerm}
+          >
+            {part}
+          </span>
+        );
+      })}
     </>
   );
 }
@@ -253,7 +274,7 @@ const WAZA_DETAILS = {
     "Ils ont également permis d'avoir un autre regard sur le jeu et sur la compréhension des règles.",
   ],
   artTeam: ["Chloé Huet", "Chloé Luciani", "Kilian Tarin", "Jade Quesada", "Estelle Bertrand", "Marjolaine Briand", "Maéva Navier", "Mathieu Moreaux", "Amélie Rousset", "Sarah Feraga"],
-  gameDesignTeam: ["Rose Roy", "Hugo Rivals", "Noé Millias"],
+  gameDesignTeam: ["Julie Manceau", "Rose Roy", "Hugo Rivals", "Noé Millias"],
   gallery: [
     { src: wazaKeyArt, alt: "L'illustration principale de WAZA!" },
     { src: wazaOverview, alt: "Vue d'ensemble du prototype WAZA!" },
@@ -297,12 +318,14 @@ const HUB_ROBLOX_DETAILS = {
     "Level Design et esthétique",
   ],
   learning: "Ce projet m'a permis de travailler sur une approche différente du Game Design, davantage centrée sur la découverte du jeu vidéo et l'expérience d'un jeune public que sur la création d'un jeu complet.",
-  team: ["Tom Meiffren"],
+  team: [
+    { role: "Game Designers", names: ["Julie Manceau", "Tom Meiffren"] },
+  ],
   gallery: [
     { src: hubGamesOverview, alt: "Vue générale du Hub Roblox et de ses portails" },
     { src: hubPlatformLogo, alt: "Logo de La Plateforme de Gardanne" },
-    { src: hubPirateArea, alt: "Zone portuaire et portail de l'univers pirate" },
-    { src: hubVolcanoIsland, alt: "Île centrale, volcan et phare du Hub" },
+    { src: hubPirateArea, alt: "Zone Pirate et portail vers Build a Boat" },
+    { src: hubVolcanoIsland, alt: "Zone catastrophe naturelle et portail vers Natural Disaster" },
     { src: hubCityArea, alt: "Zone urbaine et portail vers Pizza Place" },
   ],
 };
@@ -367,15 +390,15 @@ const BOULOT_DODO_DETAILS = {
     "Les itérations ont aussi concerné les illustrations : il faut toujours effectuer des retouches et essayer le rendu directement en jeu pour obtenir un résultat optimal.",
   ],
   team: [
-    { role: "Game Designers", names: ["Rose Roy", "Matteo Kazandjan", "Alexis Roger"] },
+    { role: "Game Designers", names: ["Julie Manceau", "Rose Roy", "Matteo Kazandjan", "Alexis Roger"] },
   ],
   gallery: [
     { src: boulotLogo, alt: "Logo de Boulot Dodo Inc" },
     { src: boulotFly, alt: "Illustration de la mouche de Boulot Dodo Inc" },
-    { src: boulotCharacter, alt: "Personnage illustré de Boulot Dodo Inc" },
+    { src: boulotCharacter, alt: "Employé" },
     { src: boulotDifficulty, alt: "Sélecteur de difficulté à manivelle" },
-    { src: boulotEmployee, alt: "Employé submergé par les dossiers" },
-    { src: boulotJulieCard, alt: "Carte de profil illustrée de Julie Manceau" },
+    { src: boulotEmployee, alt: "Écran de sélection de la difficulté" },
+    { src: boulotJulieCard, alt: "Icône du jeu" },
     { src: boulotFiringScreen, alt: "Écran de licenciement d'un employé" },
   ],
 };
@@ -437,7 +460,7 @@ const HAPPY_PLACE_DETAILS = {
     "Enfin, les contraintes de la Game Jam m'ont permis de travailler davantage sur la gestion du temps et des priorités, en identifiant ce qui était nécessaire à l'expérience et ce qui pouvait être réalisé dans le temps restant. J'ai compris qu'il était parfois nécessaire de faire l'impasse sur des améliorations bénéfiques mais secondaires et chronophages pour le développement et le polish.",
   ],
   team: [
-    { role: "Game Designers", names: ["Tom Meiffren", "Rose Roy"] },
+    { role: "Game Designers", names: ["Julie Manceau", "Tom Meiffren", "Rose Roy"] },
     { role: "Artistes 3D", names: ["Esteban Del Fueyo", "Coline Olivier", "Erine Lamboley", "Jérémie-Romain Ronzeau"] },
   ],
   gallery: [
@@ -507,15 +530,15 @@ const IJANOO_DETAILS = {
     "Comme le projet est en cours, je ne manquerai pas de compléter les nombreuses autres choses que je vais apprendre.",
   ],
   team: [
-    { role: "Game Designers", names: ["Rose Roy", "Quentin Bres", "Maël Compin"] },
-    { role: "Artistes", names: ["Romane Paillat", "Léo Becker", "Célia Van Ingelgen"] },
+    { role: "Game Designers", names: ["Julie Manceau", "Rose Roy", "Quentin Bres", "Maël Compin"] },
+    { role: "Artistes", names: ["Romane Paillat", "Léo Becker", "Célia Van Ingelgen", "Dorian Vilhet"] },
   ],
   gallery: [
-    { src: ijanooMenu, alt: "Menu principal de IJANOO: Happy New Year!" },
-    { src: ijanooGameplay, alt: "IJANOO dans l'environnement du centre de gestion électronique" },
-    { src: ijanooHolidayCharacter, alt: "IJANOO coiffé d'un chapeau de fête" },
-    { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO" },
-    { src: ijanooComputerSheet, alt: "Planche de conception de l'ordinateur du jeu" },
+    { src: ijanooMenu, alt: "Mockup du menu principal" },
+    { src: ijanooGameplay, alt: "Concept-Art de IJANOO dans le pôle Date et Heure — Crédits : Romane Paillat" },
+    { src: ijanooHolidayCharacter, alt: "Concept de l'icône du jeu" },
+    { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO — Crédits : Léo Becker" },
+    { src: ijanooComputerSheet, alt: "Planche de conception de BA2 (compagnon de IJANOO) — Crédits : Célia Van Ingelgen" },
   ],
 };
 
@@ -575,18 +598,18 @@ const THEATRE_DETAILS = {
     "Nous travaillons actuellement à faire exister réellement ce studio, avec, nous l'espérons, de nouveaux projets sous ce nom.",
   ],
   team: [
-    { role: "Game Designers", names: ["Tom Meiffren", "Alexis Roger", "Julien Lambolez", "Rose Roy", "Noé Milias", "Chloé Vastine"] },
+    { role: "Game Designers", names: ["Julie Manceau", "Tom Meiffren", "Alexis Roger", "Julien Lambolez", "Rose Roy", "Noé Milias", "Chloé Vastine"] },
     { role: "Artistes 3D", names: ["Laurine Campredon", "Alizée Braillon", "Alexandre Merino Romero", "Johana Grossi", "Lorena Cossio", "Layne Romand", "Noémie Marchetti", "Lisa Gasquy", "Maureen Peyron", "Thomas Berretta", "Safina Kit"] },
     { role: "Doublage", names: ["Esteban Del Fueyo"] },
   ],
   gallery: [
     { src: theatreLogo, alt: "Logo de présentation de Théâtre des Ombres" },
-    { src: theatreMainStage, alt: "La scène principale du Théâtre des Ombres" },
+    { src: theatreMainStage, alt: "Backstages du théâtre avec les piédestaux" },
     { src: theatrePoster, alt: "L'affiche officielle de Théâtre des Ombres" },
     { src: theatreShadowStage, alt: "Une histoire jouée en silhouettes sur la scène" },
-    { src: theatreBackstage, alt: "L'espace de préparation et les accessoires du théâtre" },
+    { src: theatreBackstage, alt: "Une autre vue des Backstages" },
     { src: theatreTicketBooth, alt: "La billetterie de l'expérience" },
-    { src: theatreConcept, alt: "Concept art du théâtre d'ombres" },
+    { src: theatreConcept, alt: "Icône du jeu" },
     { src: theatreGariguette, alt: "Logo de Gariguette Studio" },
     { src: theatreFestivalTeam, alt: "L'équipe de Théâtre des Ombres au festival MOBART" },
     { src: theatreFestivalVr, alt: "Présentation de l'expérience VR au festival MOBART" },
@@ -646,27 +669,27 @@ const LIFE_CYCLE_DETAILS = {
     "C'est notamment pour cette raison que nous avions choisi de réaliser nous-mêmes les musiques du jeu, avec un membre de l'équipe qui enregistrait des morceaux de handpan.",
   ],
   team: [
-    { role: "Game Designers", names: ["Rose Roy", "Alexis Roger", "Noé Milias", "Chloé Vastine"] },
+    { role: "Game Designers", names: ["Julie Manceau", "Rose Roy", "Alexis Roger", "Noé Milias", "Chloé Vastine"] },
     { role: "Artistes 3D", names: ["Layne Romand", "Noémie Marchetti", "Lorena Cossio"] },
   ],
   gallery: [
     { src: lifePoster, alt: "Affiche de LIFE CYCLE" },
-    { src: lifeForestCharacter, alt: "L'entité de lumière dans la forêt mystique" },
-    { src: lifeFormsLogo, alt: "Symbole des différentes formes animales" },
-    { src: lifeFormsWheel, alt: "Roue de sélection des formes animales" },
-    { src: lifeRitual, alt: "Rituel autour du feu dans la forêt" },
+    { src: lifeForestCharacter, alt: "Humain dans la forêt" },
+    { src: lifeFormsLogo, alt: "Logo de LIFE CYCLE" },
+    { src: lifeFormsWheel, alt: "Roue de réincarnation" },
+    { src: lifeRitual, alt: "Interaction entre deux chasseurs" },
     { src: lifeRebirth, alt: "Réincarnation de l'entité de lumière" },
-    { src: lifeLandscape, alt: "Paysage lumineux de l'univers LIFE CYCLE" },
+    { src: lifeLandscape, alt: "Zone du marécage" },
     { src: lifeForestView, alt: "Vue panoramique de la forêt" },
-    { src: lifeRuins, alt: "Ruines explorables dans le niveau" },
-    { src: lifeSpiritPath, alt: "Chemin spirituel au cœur de la forêt" },
+    { src: lifeRuins, alt: "Vue d'ensemble des ruines" },
+    { src: lifeSpiritPath, alt: "Interaction entre le joueur et une branche d'arbre" },
   ],
 };
 
 const PROJECTS = [
   { id: 0, num: "N°07", title: "WAZA!",                   category: "Jeux de société", year: "2024", sortDate: 2024,
     type: "Workshop",
-    tagline: "Jeu de stratégie et de réflexion en 3D autour de la cuisine indienne, réalisé en 9 jours par 4 Game Designers et 10 artistes en Art Graphique.",
+    tagline: "Placez des ingrédients dans votre casserole pour cuisiner plus de plats que votre adversaire.",
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
     challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
     result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
@@ -676,7 +699,7 @@ const PROJECTS = [
     details: WAZA_DETAILS },
   { id: 1, num: "N°02", title: "Boulot Dodo Inc",          category: "Jeux vidéo", year: "2026", sortDate: 2026,
     type: "Workshop",
-    tagline: "Jeu mobile et accessible inspiré du film Brazil (1984) et de sa représentation d'une bureaucratie folle et sans limite. Réalisé sur Unity en un mois par 4 Game Designers, sans artiste.",
+    tagline: "Gérez votre équipe et survivez à l'enfer bureaucratique pour espérer des vacances bien méritées.",
     desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
     challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
     result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
@@ -686,7 +709,7 @@ const PROJECTS = [
     details: BOULOT_DODO_DETAILS },
   { id: 2, num: "N°03", title: "HAPPY PLACE",             category: "Jeux vidéo", year: "2026", sortDate: 2026,
     type: "Global Game Jam",
-    tagline: "Jeu de puzzle et de survie à la première personne réalisé en 2 jours sur Unity autour du thème « Masque », lauréat du prix du meilleur Sound Design à Toulon.",
+    tagline: "Respirez de l'oxygène à travers un masque et découvrez la triste réalité qui se cache derrière ce beau décor.",
     desc: "Un patient hospitalisé doit retrouver la réalité en suivant les sons et les objets qui traversent ses hallucinations, tout en surveillant son oxygène.",
     challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
     result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
@@ -696,7 +719,7 @@ const PROJECTS = [
     details: HAPPY_PLACE_DETAILS },
   { id: 3, num: "N°01", title: "IJANOO: Happy New Year!", category: "Jeux vidéo", year: "2026–2027 · En cours", sortDate: 2027,
     type: "Projet de fin d'études",
-    tagline: "Projet de fin d'études issu d'une idée personnelle, sélectionné parmi 4 projets sur 17 pour être développé sur 9 mois par une équipe de 4 Game Designers.",
+    tagline: "Résolvez des énigmes dans un univers original inspiré du bug de l'An 2000.",
     desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
     challenge: "Piloter une production de 9 mois, fédérer une vision commune et anticiper les risques autour d'un projet personnel devenu collectif.",
     result: "Projet actuellement en cours de développement sur Unity.",
@@ -706,7 +729,7 @@ const PROJECTS = [
     details: IJANOO_DETAILS },
   { id: 5, num: "N°05", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2025-2026\u00a0\u00a0", sortDate: 2025,
     type: "Workshop",
-    tagline: "Expérience immersive en réalité virtuelle créée pour MOBART sur Unity en un mois par 7 Game Designers et 12 artistes 3D, avec 12 fins différentes.",
+    tagline: "Construisez votre propre histoire dans un théâtre d'ombres abandonné.",
     desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
     challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
     result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
@@ -716,7 +739,7 @@ const PROJECTS = [
     details: THEATRE_DETAILS },
   { id: 6, num: "N°06", title: "LIFE CYCLE",                category: "Jeux vidéo", year: "2025", sortDate: 2025,
     type: "Projet de fin d'année",
-    tagline: "Jeu d'énigmes environnementales réalisé en un mois sur Unreal Engine, à partir d'une idée sélectionnée parmi les 4 projets de fin d'année.",
+    tagline: "Résolvez des énigmes dans une mystérieuse forêt en vous réincarnant en différents êtres vivants.",
     desc: "Une entité de lumière apprend à maîtriser différentes formes animales et doit provoquer sa propre mort pour se réincarner dans celle dont elle a besoin.",
     challenge: "Concevoir les compétences animales, le système de réincarnation et un environnement final cohérent à partir du greybox.",
     result: "Une démo jouable réalisée en un mois par une équipe de 5 personnes.",
@@ -726,7 +749,7 @@ const PROJECTS = [
     details: LIFE_CYCLE_DETAILS },
   { id: 4, num: "N°04", title: "Hub Roblox",               category: "Annexe", year: "2026", sortDate: 2026,
     type: "Projet bénévole",
-    tagline: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes à partir de 8 ans fréquentant le centre mis en place par la ville de Gardanne.",
+    tagline: "Découvrez une sélection de jeux qui ont façonné ce que Roblox est devenu aujourd'hui.",
     desc: "Un espace immersif qui permet à un jeune public de découvrir une sélection d'expériences Roblox variées et adaptées.",
     challenge: "Créer un hub lisible et attractif uniquement avec des éléments gratuits, tout en guidant les jeunes vers des serveurs adaptés à leur âge.",
     result: "Un environnement complet construit en moins d'un mois avec des portails thématiques illustrant chaque expérience.",
@@ -1032,11 +1055,7 @@ function HubRobloxProjectContent({ details, tags, tools }: {
         </section>
       </div>
 
-      <section className="rounded-3xl p-6" style={{ background: "#eee8dc" }}>
-        <div className="font-script text-lg mb-1" style={{ color: "#7a6048" }}>en collaboration avec</div>
-        <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}>Équipe</h2>
-        {details.team.map(name => <div key={name} className="text-sm font-semibold" style={{ color: "#4a4540" }}>{name}</div>)}
-      </section>
+      <ProjectTeam groups={details.team} accent="#7a6048" />
 
       <div className="flex flex-wrap gap-2 pt-1">
         {tags.map(tag => <span key={tag} className="skill-tag">{tag}</span>)}
@@ -1576,8 +1595,25 @@ function LifeCycleProjectContent({ details, tags, tools }: {
 
 // ── Project Detail ─────────────────────────────────────────────────────────────
 function ProjectDetail({ proj, onBack }: { proj: typeof PROJECTS[0]; onBack: () => void }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const seenTerms = new Set<string>();
+
+    contentRef.current?.querySelectorAll<HTMLElement>("[data-highlight-term]").forEach(element => {
+      const term = element.dataset.highlightTerm;
+      if (!term) return;
+
+      if (seenTerms.has(term)) {
+        element.classList.remove("hl-yellow", "hl-pink", "hl-green");
+      } else {
+        seenTerms.add(term);
+      }
+    });
+  }, [proj.id]);
+
   return (
-    <div className={`${proj.details ? "max-w-4xl project-detail-content" : "max-w-3xl"} mx-auto`}>
+    <div ref={contentRef} className={`${proj.details ? "max-w-4xl project-detail-content" : "max-w-3xl"} mx-auto`}>
       <div className="pt-4">
         <div className="card p-8 relative" style={rot(0)}>
           <div className="card-pin"/>
