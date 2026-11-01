@@ -57,6 +57,9 @@ import boulotJulieCard from "./imports/boulot-dodo/carte-julie.png";
 import boulotFiringScreen from "./imports/boulot-dodo/ecran-licenciement.webp";
 import theatreLogo from "./imports/theatre-ombres/logo.webp";
 import juliePortrait from "./imports/profile/julie-manceau.webp";
+import juliePortraitAlt from "./imports/profile/julie-manceau-alt.webp";
+import theatreFestivalTeam from "./imports/theatre-ombres/festival-equipe.webp";
+import theatreFestivalVr from "./imports/theatre-ombres/festival-vr.webp";
 import lifePoster from "./imports/life-cycle/poster.webp";
 import lifeFormsLogo from "./imports/life-cycle/forms-logo.webp";
 import lifeForestCharacter from "./imports/life-cycle/forest-character.webp";
@@ -499,6 +502,8 @@ const THEATRE_DETAILS = {
     { src: theatreTicketBooth, alt: "La billetterie de l'expérience" },
     { src: theatreConcept, alt: "Concept art du théâtre d'ombres" },
     { src: theatreGariguette, alt: "Logo de Gariguette Studio" },
+    { src: theatreFestivalTeam, alt: "L'équipe de Théâtre des Ombres au festival MOBART" },
+    { src: theatreFestivalVr, alt: "Présentation de l'expérience VR au festival MOBART" },
   ],
 };
 
@@ -1559,6 +1564,10 @@ function HobbiesCard() {
 
 // ── Profile Page ──────────────────────────────────────────────────────────────
 function ProfilePage() {
+  const [portraitHovered, setPortraitHovered] = useState(false);
+  const [portraitToggled, setPortraitToggled] = useState(false);
+  const showAlternatePortrait = portraitHovered || portraitToggled;
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
 
@@ -1598,11 +1607,28 @@ function ProfilePage() {
               <div className="relative">
                 <div className="tape-purple absolute" style={{ width: 72, top: -8, left: "50%", transform: "translateX(-50%) rotate(-2deg)" }}/>
                 <div className="rounded-2xl p-5 flex flex-col items-center" style={{ background: "#e8e3d0" }}>
-                  <img
-                    src={juliePortrait}
-                    alt="Portrait de Julie Manceau"
-                    className="w-full aspect-[4/5] object-cover object-center rounded-xl mb-3"
-                  />
+                  <button
+                    type="button"
+                    aria-label="Afficher l'autre portrait de Julie Manceau"
+                    aria-pressed={portraitToggled}
+                    title="Survolez ou touchez le portrait"
+                    onMouseEnter={() => setPortraitHovered(true)}
+                    onMouseLeave={() => setPortraitHovered(false)}
+                    onClick={() => setPortraitToggled(current => !current)}
+                    className="relative w-full aspect-[4/5] overflow-hidden rounded-xl mb-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                    style={{ background: "transparent", border: "none", padding: 0 }}
+                  >
+                    <img
+                      src={juliePortrait}
+                      alt="Portrait de Julie Manceau"
+                      className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-0" : "opacity-100"}`}
+                    />
+                    <img
+                      src={juliePortraitAlt}
+                      alt="Portrait amusant de Julie Manceau cadrant son visage avec ses mains"
+                      className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${showAlternatePortrait ? "opacity-100" : "opacity-0"}`}
+                    />
+                  </button>
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
                   <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
                   <div className="text-xs mt-1 text-center" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
