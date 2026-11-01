@@ -47,6 +47,16 @@ import happyToyInteraction from "./imports/happy-place/toy-interaction.webp";
 import happyOxygenBottle from "./imports/happy-place/oxygen-bottle.webp";
 import happyBedOxygen from "./imports/happy-place/bed-oxygen.webp";
 import happyTutorial from "./imports/happy-place/tutorial.webp";
+import happyLogo from "./imports/happy-place/logo.webp";
+import boulotLogo from "./imports/boulot-dodo/logo.png";
+import boulotFly from "./imports/boulot-dodo/mouche.png";
+import boulotCharacter from "./imports/boulot-dodo/personnage.png";
+import boulotDifficulty from "./imports/boulot-dodo/selecteur-difficulte.webp";
+import boulotEmployee from "./imports/boulot-dodo/employe-dossiers.webp";
+import boulotJulieCard from "./imports/boulot-dodo/carte-julie.png";
+import boulotFiringScreen from "./imports/boulot-dodo/ecran-licenciement.webp";
+import theatreLogo from "./imports/theatre-ombres/logo.webp";
+import juliePortrait from "./imports/profile/julie-manceau.webp";
 import lifePoster from "./imports/life-cycle/poster.webp";
 import lifeFormsLogo from "./imports/life-cycle/forms-logo.webp";
 import lifeForestCharacter from "./imports/life-cycle/forest-character.webp";
@@ -233,7 +243,7 @@ const HUB_ROBLOX_DETAILS = {
 
 const BOULOT_DODO_DETAILS = {
   kind: "boulot" as const,
-  heroFit: "cover" as const,
+  heroFit: "contain" as const,
   type: "Jeu mobile — Game Design & Illustration",
   hoverGameplay: "Le joueur doit gérer ses employés et leur faire traiter des dossiers tout en maintenant un équilibre entre productivité et surmenage, afin d'augmenter son salaire et atteindre son objectif.",
   hoverRole: [
@@ -290,11 +300,20 @@ const BOULOT_DODO_DETAILS = {
     "Enfin, ce projet m'a montré l'importance de l'itération pour faire avancer la réflexion et améliorer le rendu. Nous avons dû réfléchir à plusieurs reprises pour trouver un compromis entre les côtés arcade et gestion, car le jeu finissait par devenir long et lassant à mesure que le côté gestion prenait de l'importance.",
     "Les itérations ont aussi concerné les illustrations : il faut toujours effectuer des retouches et essayer le rendu directement en jeu pour obtenir un résultat optimal.",
   ],
+  gallery: [
+    { src: boulotLogo, alt: "Logo de Boulot Dodo Inc" },
+    { src: boulotFly, alt: "Illustration de la mouche de Boulot Dodo Inc" },
+    { src: boulotCharacter, alt: "Personnage illustré de Boulot Dodo Inc" },
+    { src: boulotDifficulty, alt: "Sélecteur de difficulté à manivelle" },
+    { src: boulotEmployee, alt: "Employé submergé par les dossiers" },
+    { src: boulotJulieCard, alt: "Carte de profil illustrée de Julie Manceau" },
+    { src: boulotFiringScreen, alt: "Écran de licenciement d'un employé" },
+  ],
 };
 
 const HAPPY_PLACE_DETAILS = {
   kind: "happy" as const,
-  heroFit: "cover" as const,
+  heroFit: "contain" as const,
   type: "Expérience courte — Global Game Jam 2026",
   hoverGameplay: "Le joueur incarne un patient hospitalisé victime d'hallucinations liées à son manque d'oxygène. Il doit s'échapper d'une chambre qu'il perçoit comme un univers enfantin, en s'appuyant sur les sons et les objets qui lui permettent de retrouver progressivement la réalité, tout en surveillant son oxygène.",
   hoverRole: [
@@ -349,6 +368,7 @@ const HAPPY_PLACE_DETAILS = {
     "Enfin, les contraintes de la Game Jam m'ont permis de travailler davantage sur la gestion du temps et des priorités, en identifiant ce qui était nécessaire à l'expérience et ce qui pouvait être réalisé dans le temps restant. J'ai compris qu'il était parfois nécessaire de faire l'impasse sur des améliorations bénéfiques mais secondaires et chronophages pour le développement et le polish.",
   ],
   gallery: [
+    { src: happyLogo, alt: "Logo de présentation de HAPPY PLACE" },
     { src: happyToyInteraction, alt: "Interaction avec un objet dans la chambre hallucinée" },
     { src: happyOxygenBottle, alt: "Bouteille d'oxygène à récupérer pour rester en vie" },
     { src: happyBedOxygen, alt: "Recherche d'une bouteille d'oxygène près du lit" },
@@ -417,7 +437,7 @@ const IJANOO_DETAILS = {
 
 const THEATRE_DETAILS = {
   kind: "theatre" as const,
-  heroFit: "cover" as const,
+  heroFit: "contain" as const,
   type: "Expérience VR — MOBART",
   hoverGameplay: "Expérience immersive en réalité virtuelle créée à l'occasion de MOBART. Le joueur devient metteur en scène en assemblant des figurines pour créer ses propres histoires, avec 12 fins différentes.",
   hoverRole: [
@@ -471,6 +491,7 @@ const THEATRE_DETAILS = {
     "Nous travaillons actuellement à faire exister réellement ce studio, avec, nous l'espérons, de nouveaux projets sous ce nom.",
   ],
   gallery: [
+    { src: theatreLogo, alt: "Logo de présentation de Théâtre des Ombres" },
     { src: theatreMainStage, alt: "La scène principale du Théâtre des Ombres" },
     { src: theatrePoster, alt: "L'affiche officielle de Théâtre des Ombres" },
     { src: theatreShadowStage, alt: "Une histoire jouée en silhouettes sur la scène" },
@@ -565,7 +586,7 @@ const PROJECTS = [
     challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
     result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
     tags: ["Mobile", "Arcade", "Gestion", "Illustration"],
-    img: "https://images.unsplash.com/photo-1576153192396-180ecef2a715?w=700&h=400&fit=crop&auto=format",
+    img: boulotLogo,
     tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
     details: BOULOT_DODO_DETAILS },
   { id: 2, num: "N°03", title: "HAPPY PLACE",             category: "Jeux vidéo", year: "2026", sortDate: 2026,
@@ -575,7 +596,7 @@ const PROJECTS = [
     challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
     result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
     tags: ["Puzzle", "Survie", "Game Jam", "Sound Design"],
-    img: happyToyInteraction,
+    img: happyLogo,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
   { id: 3, num: "N°01", title: "IJANOO : Happy New Year", category: "Jeux vidéo", year: "2026–2027 · En cours", sortDate: 2027,
@@ -595,7 +616,7 @@ const PROJECTS = [
     challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
     result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
     tags: ["Réalité virtuelle", "Narratif", "MOBART", "12 fins"],
-    img: theatreMainStage,
+    img: theatreLogo,
     tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
     details: THEATRE_DETAILS },
   { id: 6, num: "N°06", title: "LIFE CYCLE",                category: "Jeux vidéo", year: "2025", sortDate: 2025,
@@ -1029,6 +1050,12 @@ function BoulotDodoProjectContent({ details, tags, tools }: {
         {tools.map(tool => <span key={tool} className="skill-tag">{tool}</span>)}
       </div>
 
+      <ProjectCarousel
+        images={details.gallery}
+        title="Galerie Boulot Dodo Inc"
+        eyebrow="illustrations et interfaces"
+        accent="#526c78"
+      />
     </div>
   );
 }
@@ -1571,8 +1598,11 @@ function ProfilePage() {
               <div className="relative">
                 <div className="tape-purple absolute" style={{ width: 72, top: -8, left: "50%", transform: "translateX(-50%) rotate(-2deg)" }}/>
                 <div className="rounded-2xl p-5 flex flex-col items-center" style={{ background: "#e8e3d0" }}>
-                  <div className="font-display text-4xl mb-2" style={{ color: "#3d3530" }}>JM</div>
-                  <div className="font-script text-sm mb-3" style={{ color: "#7a7060" }}>ton portrait</div>
+                  <img
+                    src={juliePortrait}
+                    alt="Portrait de Julie Manceau"
+                    className="w-full aspect-[4/5] object-cover object-center rounded-xl mb-3"
+                  />
                   <div className="w-full h-px mb-3" style={{ background: "#d4cfc4" }}/>
                   <div className="font-script font-bold text-center" style={{ color: "#3d3530", fontFamily: "'Dancing Script', cursive", fontSize: "20px" }}>Julie Manceau</div>
                   <div className="text-xs mt-1 text-center" style={{ color: "#7a7060" }}>Game Designer · BRASSART Aix-en-Provence</div>
@@ -1711,9 +1741,10 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
               </div>
               <div className="relative overflow-hidden mx-4 rounded-2xl" style={{ height: 175 }}>
                 <img src={proj.img} alt={proj.title}
-                  className="w-full h-full object-cover transition-transform duration-400 group-hover:scale-105"
+                  className={`w-full h-full ${[1, 2, 5].includes(proj.id) ? "object-contain p-3" : "object-cover"} transition-transform duration-400 group-hover:scale-105`}
                   style={{
                     filter: "sepia(8%) contrast(1.02)",
+                    background: [1, 2, 5].includes(proj.id) ? "#f0ece2" : undefined,
                     ...(proj.id === 0 ? { height: 400, position: "static" as const } : {}),
                   }}/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
