@@ -205,7 +205,7 @@ function HighlightedProjectText({ text }: { text: string }) {
 const WAZA_DETAILS = {
   kind: "waza" as const,
   heroFit: "contain" as const,
-  type: "Jeu de société — Première année",
+  type: "Workshop — Jeu de société",
   hoverGameplay: "Les joueurs doivent réaliser un maximum de recettes en manipulant des ingrédients en bois dans une casserole cubique, à la manière d'un Tetris en 3D, afin de gagner le plus de points possibles.",
   hoverRole: [
     "Gestion de projet",
@@ -271,7 +271,7 @@ const WAZA_DETAILS = {
 const HUB_ROBLOX_DETAILS = {
   kind: "hub" as const,
   heroFit: "cover" as const,
-  type: "Projet bénévole — Roblox Studio",
+  type: "Projet bénévole — Hub",
   hoverGameplay: "Création d'un Hub Roblox en moins d'un mois, destiné aux jeunes à partir de 8 ans fréquentant un centre social mis en place par la ville de Gardanne, avec pour objectif de leur faire découvrir différents styles de jeux disponibles sur la plateforme.",
   hoverRole: [
     "Choix d'expériences variées et adaptées",
@@ -310,7 +310,7 @@ const HUB_ROBLOX_DETAILS = {
 const BOULOT_DODO_DETAILS = {
   kind: "boulot" as const,
   heroFit: "contain" as const,
-  type: "Jeu mobile — Game Design & Illustration",
+  type: "Workshop — Jeu mobile",
   hoverGameplay: "Le joueur doit gérer ses employés et leur faire traiter des dossiers tout en maintenant un équilibre entre productivité et surmenage, afin d'augmenter son salaire et atteindre son objectif.",
   hoverRole: [
     "Game Design",
@@ -383,7 +383,7 @@ const BOULOT_DODO_DETAILS = {
 const HAPPY_PLACE_DETAILS = {
   kind: "happy" as const,
   heroFit: "contain" as const,
-  type: "Expérience courte — Global Game Jam 2026",
+  type: "Global Game Jam — Expérience courte",
   hoverGameplay: "Le joueur incarne un patient hospitalisé victime d'hallucinations liées à son manque d'oxygène. Il doit s'échapper d'une chambre qu'il perçoit comme un univers enfantin, en s'appuyant sur les sons et les objets qui lui permettent de retrouver progressivement la réalité, tout en surveillant son oxygène.",
   hoverRole: [
     "Level Design",
@@ -522,7 +522,7 @@ const IJANOO_DETAILS = {
 const THEATRE_DETAILS = {
   kind: "theatre" as const,
   heroFit: "contain" as const,
-  type: "Expérience VR — MOBART",
+  type: "Workshop — Expérience VR",
   hoverGameplay: "Expérience immersive en réalité virtuelle créée à l'occasion de MOBART. Le joueur devient metteur en scène en assemblant des figurines pour créer ses propres histoires, avec 12 fins différentes.",
   hoverRole: [
     "Lead Game Design",
@@ -596,7 +596,7 @@ const THEATRE_DETAILS = {
 const LIFE_CYCLE_DETAILS = {
   kind: "life" as const,
   heroFit: "contain" as const,
-  type: "Prototype de jeu vidéo — PFE GD1",
+  type: "PFA —Prototype",
   hoverGameplay: "Le joueur incarne une entité de lumière capable de prendre différentes formes animales, chacune possédant ses propres capacités. Pour résoudre les énigmes et progresser, il doit apprendre à maîtriser ces formes et trouver comment mourir pour se réincarner dans celle dont il a besoin.",
   hoverRole: [
     "Développement des compétences animales",
@@ -704,7 +704,7 @@ const PROJECTS = [
     img: ijanooMenu,
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
-  { id: 5, num: "N°05", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2025-2026 · MOBART Festival", sortDate: 2025,
+  { id: 5, num: "N°05", title: "Théâtre des Ombres",        category: "Jeux vidéo", year: "2025-2026\u00a0\u00a0", sortDate: 2025,
     type: "Workshop",
     tagline: "Expérience immersive en réalité virtuelle créée pour MOBART sur Unity en un mois par 7 Game Designers et 12 artistes 3D, avec 12 fins différentes.",
     desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
