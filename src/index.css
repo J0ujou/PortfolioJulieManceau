@@ -194,44 +194,61 @@ body {
 .portrait-motion-frame {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  padding: 4px;
+  overflow: visible;
+  padding: 6px;
   margin-bottom: 0.75rem;
   border-radius: 16px;
 }
 
-.portrait-motion-frame::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  inset: -35%;
-  background: conic-gradient(
-    from 0deg,
-    #d9a0b2,
-    #f1cf59,
-    #7fa369,
-    #8eb7d2,
-    #b89bc9,
-    #d9a0b2
-  );
-  animation: portrait-frame-spin 8s linear infinite;
+.portrait-motion-frame > button {
+  z-index: 1;
 }
 
+.portrait-motion-frame::before,
 .portrait-motion-frame::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 4px;
-  border-radius: 12px;
-  background: #e8e3d0;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
 }
 
-@keyframes portrait-frame-spin {
-  to { transform: rotate(1turn); }
+.portrait-motion-frame::before {
+  inset: 1px -2px -1px 2px;
+  border: 2px solid rgba(55, 67, 45, 0.82);
+  border-radius: 18px 14px 20px 13px;
+  box-shadow:
+    2px -1px 0 rgba(55, 67, 45, 0.28),
+    -2px 2px 0 rgba(55, 67, 45, 0.18);
+  animation: portrait-sketch-line-a 2.4s steps(3, end) infinite;
+}
+
+.portrait-motion-frame::after {
+  inset: -2px 2px 2px -2px;
+  border: 1.5px solid rgba(74, 69, 64, 0.68);
+  border-radius: 14px 20px 13px 19px;
+  box-shadow:
+    -1px 2px 0 rgba(74, 69, 64, 0.22),
+    2px 1px 0 rgba(74, 69, 64, 0.14);
+  animation: portrait-sketch-line-b 3s steps(4, end) infinite;
+}
+
+@keyframes portrait-sketch-line-a {
+  0%, 100% { transform: translate(0, 0) rotate(-0.8deg); }
+  33% { transform: translate(1px, -1px) rotate(0.4deg); }
+  66% { transform: translate(-1px, 1px) rotate(-0.2deg); }
+}
+
+@keyframes portrait-sketch-line-b {
+  0%, 100% { transform: translate(0, 0) rotate(0.7deg); }
+  25% { transform: translate(-1px, 0) rotate(-0.4deg); }
+  50% { transform: translate(1px, 1px) rotate(0.2deg); }
+  75% { transform: translate(0, -1px) rotate(-0.6deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portrait-motion-frame::before {
+  .portrait-motion-frame::before,
+  .portrait-motion-frame::after {
     animation: none;
   }
 }

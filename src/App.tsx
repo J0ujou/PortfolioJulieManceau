@@ -670,7 +670,7 @@ const PROJECTS = [
     desc: "Un duel culinaire en 3D où les joueurs manipulent des ingrédients en bois pour réaliser un maximum de recettes.",
     challenge: "Créer une casserole cubique lisible, équilibrer les pièces et écrire des règles accessibles dans un temps de production très court.",
     result: "Un prototype présenté à des jurys puis à Camille Cherchour et Adrien Fenouillet de IELLO.",
-    tags: ["Stratégie", "2 joueurs", "Prototype", "ColorADD"],
+    tags: ["Stratégie", "2 joueurs", "Prototype", "ColorADD", "Inde", "Cuisine", "Assemblage"],
     img: wazaKeyArt,
     tools: ["Prototype manuel", "Gestion de projet", "Équilibrage", "Rédaction de règles"],
     details: WAZA_DETAILS },
@@ -680,7 +680,7 @@ const PROJECTS = [
     desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
     challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
     result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
-    tags: ["Mobile", "Arcade", "Gestion", "Illustration"],
+    tags: ["Mobile", "Arcade", "Gestion", "Illustration", "UI/UX", "Game Design", "Unity"],
     img: boulotLogo,
     tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
     details: BOULOT_DODO_DETAILS },
@@ -690,7 +690,7 @@ const PROJECTS = [
     desc: "Un patient hospitalisé doit retrouver la réalité en suivant les sons et les objets qui traversent ses hallucinations, tout en surveillant son oxygène.",
     challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
     result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
-    tags: ["Puzzle", "Survie", "Game Jam", "Sound Design"],
+    tags: ["Puzzle", "Survie", "Game Jam", "Prix du Sound Design", "Game Design", "Level Design", "Unity"],
     img: happyLogo,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
@@ -700,7 +700,7 @@ const PROJECTS = [
     desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
     challenge: "Piloter une production de 9 mois, fédérer une vision commune et anticiper les risques autour d'un projet personnel devenu collectif.",
     result: "Projet actuellement en cours de développement sur Unity.",
-    tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity"],
+    tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity", "Lead", "Direction Artistique", "UI/UX", "Game Design"],
     img: ijanooMenu,
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
@@ -710,7 +710,7 @@ const PROJECTS = [
     desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
     challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
     result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
-    tags: ["Réalité virtuelle", "Narratif", "MOBART", "12 fins"],
+    tags: ["Réalité virtuelle", "Narratif", "Festival", "Scénario interactif", "Gestion de projet", "Communication", "Unity"],
     img: theatreLogo,
     tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
     details: THEATRE_DETAILS },
@@ -720,7 +720,7 @@ const PROJECTS = [
     desc: "Une entité de lumière apprend à maîtriser différentes formes animales et doit provoquer sa propre mort pour se réincarner dans celle dont elle a besoin.",
     challenge: "Concevoir les compétences animales, le système de réincarnation et un environnement final cohérent à partir du greybox.",
     result: "Une démo jouable réalisée en un mois par une équipe de 5 personnes.",
-    tags: ["Puzzle", "Unreal Engine", "Réincarnation", "PFE GD1"],
+    tags: ["Puzzle", "Unreal Engine", "Réincarnation", "Prototype", "Développement", "Gestion de production"],
     img: lifePoster,
     tools: ["Unreal Engine", "Blueprint", "Level Design", "Direction artistique", "GDD"],
     details: LIFE_CYCLE_DETAILS },
@@ -730,7 +730,7 @@ const PROJECTS = [
     desc: "Un espace immersif qui permet à un jeune public de découvrir une sélection d'expériences Roblox variées et adaptées.",
     challenge: "Créer un hub lisible et attractif uniquement avec des éléments gratuits, tout en guidant les jeunes vers des serveurs adaptés à leur âge.",
     result: "Un environnement complet construit en moins d'un mois avec des portails thématiques illustrant chaque expérience.",
-    tags: ["Roblox Studio", "Médiation", "8 ans et +", "Bénévolat"],
+    tags: ["Roblox Studio", "Médiation", "Bénévolat"],
     img: hubGamesOverview,
     tools: ["Level Design", "Sélection de jeux", "Roblox Studio"],
     details: HUB_ROBLOX_DETAILS },
@@ -2070,6 +2070,10 @@ export default function App() {
   const ambiance = tab === "projets" ? AMBIANCE[filter] : AMBIANCE["Tous"];
 
   function goTab(t: Tab) { setTab(t); if (t !== "projets") setProjectDetail(null); }
+  function openProject(id: number) {
+    setProjectDetail(id);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
 
   return (
     <div style={{ backgroundColor: ambiance.bg, transition: "background-color 0.5s ease", minHeight: "100vh" }}>
@@ -2130,7 +2134,7 @@ export default function App() {
       <main className="relative z-10 px-4 md:px-8 py-6 pb-16">
         {tab === "profil"  && <ProfilePage />}
         {tab === "projets" && projectDetail === null && (
-          <ProjetsPage onSelectProject={id=>setProjectDetail(id)} filter={filter} setFilter={setFilter}/>
+          <ProjetsPage onSelectProject={openProject} filter={filter} setFilter={setFilter}/>
         )}
         {tab === "projets" && projectDetail !== null && (
           <ProjectDetail proj={PROJECTS.find(project => project.id === projectDetail)!} onBack={()=>setProjectDetail(null)}/>
