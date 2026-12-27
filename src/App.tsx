@@ -51,12 +51,20 @@ import happyBedOxygen from "./imports/happy-place/bed-oxygen.webp";
 import happyTutorial from "./imports/happy-place/tutorial.webp";
 import happyLogo from "./imports/happy-place/logo.webp";
 import boulotLogo from "./imports/boulot-dodo/logo.png";
-import boulotFly from "./imports/boulot-dodo/mouche.png";
+import boulotGameIcon from "./imports/boulot-dodo/icone-jeu.webp";
+import boulotFly from "./imports/boulot-dodo/mouche-illustration.webp";
+import boulotSquashedFly from "./imports/boulot-dodo/mouche-ecrasee.webp";
 import boulotCharacter from "./imports/boulot-dodo/personnage.png";
+import boulotWorkingEmployee from "./imports/boulot-dodo/employe-travail.webp";
+import boulotOverloadedEmployee from "./imports/boulot-dodo/employe-surcharge.webp";
 import boulotDifficulty from "./imports/boulot-dodo/selecteur-difficulte.webp";
-import boulotEmployee from "./imports/boulot-dodo/employe-dossiers.webp";
+import boulotRecruitmentWheel from "./imports/boulot-dodo/roue-recrutement.webp";
 import boulotJulieCard from "./imports/boulot-dodo/carte-julie.png";
 import boulotFiringScreen from "./imports/boulot-dodo/ecran-licenciement.webp";
+import boulotFiringPoster from "./imports/boulot-dodo/licenciement-apercu.webp";
+import boulotFiringVideo from "./imports/boulot-dodo/licenciement-employe.mp4?url";
+import boulotTornPaper from "./imports/boulot-dodo/feuille-dechiree.webp";
+import boulotPaper from "./imports/boulot-dodo/feuille.webp";
 import theatreLogo from "./imports/theatre-ombres/logo.webp";
 import juliePortrait from "./imports/profile/julie-manceau.webp";
 import juliePortraitAlt from "./imports/profile/julie-manceau-alt.webp";
@@ -481,12 +489,24 @@ const BOULOT_DODO_DETAILS = {
   ],
   gallery: [
     { src: boulotLogo, alt: "Logo de Boulot Dodo Inc" },
+    { src: boulotGameIcon, alt: "Icône du jeu" },
     { src: boulotFly, alt: "Illustration de la mouche de Boulot Dodo Inc" },
+    { src: boulotSquashedFly, alt: "Mouche écrasée" },
     { src: boulotCharacter, alt: "Employé" },
+    { src: boulotWorkingEmployee, alt: "Employé qui travaille" },
+    { src: boulotOverloadedEmployee, alt: "Employé en surcharge" },
     { src: boulotDifficulty, alt: "Sélecteur de difficulté à manivelle" },
-    { src: boulotEmployee, alt: "Écran de sélection de la difficulté" },
-    { src: boulotJulieCard, alt: "Icône du jeu" },
-    { src: boulotFiringScreen, alt: "Écran de licenciement d'un employé" },
+    { src: boulotRecruitmentWheel, alt: "Illustration de la roue de recrutement" },
+    { src: boulotJulieCard, alt: "Carte de Julie Manceau" },
+    { src: boulotFiringScreen, alt: "Écran de Game Over" },
+    {
+      src: boulotFiringPoster,
+      video: boulotFiringVideo,
+      alt: "Licenciement d'un employé",
+      description: "Un employé apparaît au centre de l'écran, puis remonte et disparaît.",
+    },
+    { src: boulotTornPaper, alt: "Feuille déchirée" },
+    { src: boulotPaper, alt: "Feuille" },
   ],
 };
 
@@ -612,7 +632,7 @@ const IJANOO_DETAILS = {
     { src: ijanooGameIcon, alt: "Icône du jeu", credit: "Julie Manceau", background: "#414651" },
     { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO", credit: "Cassandre Abt" },
     { src: ijanooIdleSprite, alt: "Sprite idle de IJANOO", credit: "Cassandre Abt", background: "#414651" },
-    { src: ijanooBA2, alt: "Planche de conception de BA2 (compagnon de IJANOO)", credit: "Rémy Suchet" },
+    { src: ijanooBA2, alt: "Concept de BA2 (compagnon de IJANOO)", credit: "Rémy Suchet" },
     { src: ijanooBackgroundAssets, alt: "Assets de fond du Pôle Date et Heure", credit: "Romane Paillat", background: "#faf9f4" },
     { src: ijanooGameplay, alt: "Concept art de IJANOO dans le pôle Date et Heure", credit: "Romane Paillat" },
   ],
@@ -964,15 +984,16 @@ function UploadedDecos() {
 }
 
 function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
-  images: Array<{ src: string; alt: string; background?: string; credit?: string }>;
+  images: Array<{ src: string; alt: string; background?: string; credit?: string; video?: string; description?: string }>;
   title: string;
   eyebrow: string;
   accent?: string;
 }) {
   const t = useTranslate();
   const [activeImage, setActiveImage] = useState(0);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
   const currentImage = images[activeImage];
+  const markFailed = () => setFailedMedia(previous => ({ ...previous, [currentImage.src]: true }));
   const showPrevious = () => setActiveImage(index => (index - 1 + images.length) % images.length);
   const showNext = () => setActiveImage(index => (index + 1) % images.length);
 
@@ -986,10 +1007,27 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
 
       <figure className="rounded-3xl overflow-hidden p-3 md:p-4" style={{ background: "#f0ece2" }}>
         <div className="relative">
-          {failedImages[currentImage.src] ? (
-            <div className="grid h-72 place-items-center rounded-2xl bg-[#e5ead8] px-16 text-center text-sm font-medium md:h-[430px]">
-              {t("Image indisponible")}
+          {failedMedia[currentImage.src] ? (
+            <div className="flex h-72 flex-col items-center justify-center rounded-2xl bg-[#e5ead8] px-16 text-center text-sm font-medium md:h-[430px]">
+              {t(currentImage.video ? "Vidéo indisponible" : "Image indisponible")}
+              {currentImage.video && (
+                <a className="inline-flex min-h-11 items-center underline" href={currentImage.video} target="_blank" rel="noopener noreferrer">
+                  {t("Ouvrir la vidéo")}
+                </a>
+              )}
             </div>
+          ) : currentImage.video ? (
+            <video
+              key={currentImage.src}
+              src={currentImage.video}
+              poster={currentImage.src}
+              aria-label={currentImage.alt}
+              controls
+              playsInline
+              preload="metadata"
+              className="mx-auto h-72 max-w-full rounded-2xl bg-[#1c1a16] object-contain md:h-[430px]"
+              onError={markFailed}
+            />
           ) : (
             <img
               key={currentImage.src}
@@ -997,7 +1035,7 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
               alt={currentImage.alt}
               className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
               style={{ backgroundColor: currentImage.background }}
-              onError={() => setFailedImages(previous => ({ ...previous, [currentImage.src]: true }))}
+              onError={markFailed}
             />
           )}
           <button
@@ -1022,6 +1060,7 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
         <figcaption aria-live="polite" className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>
           {currentImage.alt}
           {currentImage.credit && <span className="block">{t("Crédits :")} {currentImage.credit}</span>}
+          {currentImage.description && <span className="block pt-1">{t(currentImage.description)}</span>}
         </figcaption>
       </figure>
 
@@ -1031,12 +1070,13 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
             key={image.src}
             type="button"
             onClick={() => setActiveImage(index)}
-            aria-label={`${t("Afficher")} — ${image.alt}`}
+            aria-label={`${t(image.video ? "Afficher la vidéo" : "Afficher")} — ${image.alt}`}
             aria-pressed={activeImage === index}
-            className="flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
+            className="relative flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
             style={{ border: activeImage === index ? `3px solid ${accent}` : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62, backgroundColor: image.background }}
           >
             <img src={image.src} alt="" className={`w-full h-full ${image.background ? "object-contain" : "object-cover"}`} aria-hidden="true" />
+            {image.video && <span aria-hidden="true" className="absolute inset-0 m-auto grid size-7 place-items-center rounded-full bg-[#1c1a16] text-sm text-white">▶</span>}
           </button>
         ))}
       </div>
@@ -1064,8 +1104,8 @@ function WazaProjectContent({ details }: {
         <p className="text-sm leading-relaxed italic" style={{ color: "#3d3026" }}>« <HighlightedProjectText text={details.pitch} /> »</p>
       </blockquote>
 
-      <div className="grid md:grid-cols-[1.4fr_0.8fr] gap-5">
-        <section className="project-principle-block rounded-3xl p-6">
+      <div className="grid grid-cols-1 gap-6">
+        <section className="project-principle-block rounded-3xl p-6 md:p-8">
           <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}><T>Principe du jeu</T></h2>
           <div className="space-y-3">
             {details.principle.map(paragraph => (
@@ -1073,15 +1113,15 @@ function WazaProjectContent({ details }: {
             ))}
           </div>
         </section>
-        <section className="rounded-3xl p-6" style={{ background: "#e5ead8" }}>
+        <section className="rounded-3xl p-6 md:p-8" style={{ background: "#e5ead8" }}>
           <div className="font-script text-lg mb-2" style={{ color: "#5a7a40" }}><T>pour tous les joueurs</T></div>
           <h2 className="font-display text-2xl mb-4" style={{ color: "#1c1a16" }}><T>Accessibilité</T></h2>
           <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.accessibility} /></p>
         </section>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <section className="project-role-block rounded-3xl p-6">
+      <div className="grid grid-cols-1 gap-6">
+        <section className="project-role-block rounded-3xl p-6 md:p-8">
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}><T>Mon rôle</T></h2>
           <p className="text-sm leading-relaxed mb-4" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
           <ul className="project-list-grid">
@@ -1092,7 +1132,7 @@ function WazaProjectContent({ details }: {
             ))}
           </ul>
         </section>
-        <section className="project-learning-block rounded-3xl p-6">
+        <section className="project-learning-block rounded-3xl p-6 md:p-8">
           <h2 className="font-display text-2xl mb-3" style={{ color: "#1c1a16" }}><T>Ce que j'ai appris</T></h2>
           <div className="space-y-3">
             {details.learnings.map(paragraph => (
