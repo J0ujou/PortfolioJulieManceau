@@ -258,6 +258,8 @@ export const englishProjects = {
     captions: [
       "Boulot Dodo Inc logo",
       "Game icon",
+      "In-game screenshot",
+      "Previous game screen layout",
       "Illustration of the fly in Boulot Dodo Inc",
       "Squashed fly",
       "Employee",

@@ -52,6 +52,8 @@ import happyTutorial from "./imports/happy-place/tutorial.webp";
 import happyLogo from "./imports/happy-place/logo.webp";
 import boulotLogo from "./imports/boulot-dodo/logo.png";
 import boulotGameIcon from "./imports/boulot-dodo/icone-jeu.webp";
+import boulotInGameScreen from "./imports/boulot-dodo/screen-in-game.webp";
+import boulotPreviousLayout from "./imports/boulot-dodo/ancienne-organisation.webp";
 import boulotFly from "./imports/boulot-dodo/mouche-illustration.webp";
 import boulotSquashedFly from "./imports/boulot-dodo/mouche-ecrasee.webp";
 import boulotCharacter from "./imports/boulot-dodo/personnage.png";
@@ -490,6 +492,8 @@ const BOULOT_DODO_DETAILS = {
   gallery: [
     { src: boulotLogo, alt: "Logo de Boulot Dodo Inc" },
     { src: boulotGameIcon, alt: "Icône du jeu" },
+    { src: boulotInGameScreen, alt: "Screen In-Game" },
+    { src: boulotPreviousLayout, alt: "Ancienne organisation de l'écran de jeu" },
     { src: boulotFly, alt: "Illustration de la mouche de Boulot Dodo Inc" },
     { src: boulotSquashedFly, alt: "Mouche écrasée" },
     { src: boulotCharacter, alt: "Employé" },
