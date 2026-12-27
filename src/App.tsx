@@ -2010,9 +2010,9 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                 <h3 className="font-display text-2xl mb-1" style={{ color: "#1c1a16" }}>
                   {proj.id === 1 ? "Boulot Dodo inc" : proj.id === 4 ? "Hub Roblox . La Plateforme" : proj.title}
                 </h3>
-                <p className="text-sm italic mb-3" style={{ color: "#655f5a" }}><HighlightedProjectText text={`${t(proj.type)} · ${t(proj.year)}`} /></p>
+                <p className="text-sm italic mb-3" style={{ color: "#655f5a" }}>{t(proj.type)} · {t(proj.year)}</p>
                 <p className="text-sm leading-relaxed mb-4" style={{ color: "#5a5550" }}>
-                  <HighlightedProjectText text={language === "en" ? englishProjects[proj.details.kind].tagline : proj.tagline} />
+                  {language === "en" ? englishProjects[proj.details.kind].tagline : proj.tagline}
                 </p>
                 {proj.details && (
                   <button
@@ -2030,18 +2030,18 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                   </button>
                 )}
                 {proj.details && (
-                  <div id={`preview-${proj.id}`} data-highlight-scope className={`grid ${expandedPreviewId === proj.id ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"} motion-safe:transition-[grid-template-rows,visibility] duration-300 md:grid-rows-[0fr] md:invisible md:group-hover:grid-rows-[1fr] md:group-hover:visible md:group-focus-within:grid-rows-[1fr] md:group-focus-within:visible`}>
+                  <div id={`preview-${proj.id}`} className={`grid ${expandedPreviewId === proj.id ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"} motion-safe:transition-[grid-template-rows,visibility] duration-300 md:grid-rows-[0fr] md:invisible md:group-hover:grid-rows-[1fr] md:group-hover:visible md:group-focus-within:grid-rows-[1fr] md:group-focus-within:visible`}>
                     <div className="min-h-0 overflow-hidden">
                     <div className="rounded-2xl p-4 mb-4 space-y-4" style={{ background: "#f5f2e8" }}>
                       <p className="text-sm leading-relaxed" style={{ color: "#4a4540" }}>
-                        <HighlightedProjectText text={preview.hoverGameplay} />
+                        {preview.hoverGameplay}
                       </p>
                       <div>
                         <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}><T>Mon rôle</T></div>
                         <ul className="space-y-1">
                           {preview.hoverRole.map(item => (
                             <li key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#5a5550" }}>
-                              <span aria-hidden="true" style={{ color: "#5a7a40" }}>•</span><span><HighlightedProjectText text={item} /></span>
+                              <span aria-hidden="true" style={{ color: "#5a7a40" }}>•</span><span>{item}</span>
                             </li>
                           ))}
                         </ul>
@@ -2052,7 +2052,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                         <ul className="space-y-1">
                           {preview.hoverLearnings.map(item => (
                             <li key={item} className="flex gap-2 text-sm leading-relaxed" style={{ color: "#5a5550" }}>
-                              <span aria-hidden="true" style={{ color: "#5a7a40" }}>•</span><span><HighlightedProjectText text={item} /></span>
+                              <span aria-hidden="true" style={{ color: "#5a7a40" }}>•</span><span>{item}</span>
                             </li>
                           ))}
                         </ul>
@@ -2207,16 +2207,12 @@ export default function App() {
     if (!content) return;
 
     const deduplicate = () => {
-      const termsByScope = new Map<Element, Set<string>>();
+      const seen = new Set<string>();
       content.querySelectorAll<HTMLElement>("[data-highlight-term]").forEach(element => {
         const term = element.dataset.highlightTerm;
         if (!term) return;
-        // A collapsed preview must not claim the first occurrence for the rest of the page.
-        const scope = element.closest("[data-highlight-scope]") ?? content;
-        const seen = termsByScope.get(scope) ?? new Set<string>();
         element.classList.toggle("duplicate-highlight", seen.has(term));
         seen.add(term);
-        termsByScope.set(scope, seen);
       });
     };
 
