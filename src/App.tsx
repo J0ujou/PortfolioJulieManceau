@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { englishHobbies, englishLabels, englishProjects } from "./portfolio-en";
-import cvPdf from "./imports/CV_Manceau_Julie_Game_Design.pdf?url";
+import cvEnglish from "./imports/profile/julie-manceau-cv-en.pdf?url";
+import cvFrench from "./imports/profile/julie-manceau-cv-fr.pdf?url";
 import julieBird from "./imports/julie-bird.png";
 import characterOne from "./imports/decorations/character-1.png";
 import characterTwo from "./imports/decorations/character-2.png";
@@ -64,14 +65,20 @@ import theatreFestivalVr from "./imports/theatre-ombres/festival-vr.webp";
 import ijanooHolidayCharacter from "./imports/ijanoo/personnage-fete.webp";
 import ijanooGameplay from "./imports/ijanoo/gameplay.webp";
 import ijanooMenu from "./imports/ijanoo/menu-principal.webp";
+import ijanooTitle from "./imports/ijanoo/game-title.webp";
 import ijanooCharacterSheet from "./imports/ijanoo/planche-ijanoo.webp";
 import ijanooComputerSheet from "./imports/ijanoo/planche-ordinateur.webp";
 import lifePoster from "./imports/life-cycle/poster.webp";
 import lifeFormsLogo from "./imports/life-cycle/forms-logo.webp";
 import lifeForestCharacter from "./imports/life-cycle/forest-character.webp";
 import lifeFormsWheel from "./imports/life-cycle/forms-wheel.webp";
-import lifeRitual from "./imports/life-cycle/ritual.webp";
-import lifeRebirth from "./imports/life-cycle/rebirth.webp";
+import lifeCredits from "./imports/life-cycle/credits.webp";
+import lifeReincarnation from "./imports/life-cycle/reincarnation.webp";
+import lifeHumanExploration from "./imports/life-cycle/human-exploration.webp";
+import lifeStalkers from "./imports/life-cycle/stalkers.webp";
+import lifeSacredStone from "./imports/life-cycle/sacred-stone.webp";
+import lifeSwampSquirrel from "./imports/life-cycle/swamp-squirrel.webp";
+import lifeFleeingBear from "./imports/life-cycle/fleeing-bear.webp";
 import lifeLandscape from "./imports/life-cycle/luminous-landscape.webp";
 import lifeForestView from "./imports/life-cycle/forest-view.webp";
 import lifeRuins from "./imports/life-cycle/ruins.webp";
@@ -541,22 +548,16 @@ const IJANOO_DETAILS = {
   type: "Projet de fin d'études — Projet en cours",
   hoverGameplay: "Dans IJANOO, le joueur incarne un employé d'un centre de gestion électronique à la veille de l'an 2000. Victime d'une anomalie, il voit ses actions passées se rejouer sous forme d'échos qu'il doit exploiter comme des clones pour résoudre des énigmes et atteindre le Centre Général avant minuit.",
   hoverRole: [
-    "Cheffe de projet et gestion de projet",
+    "Co-Lead et gestion de projet",
     "Lead Direction Artistique",
-    "Support au développement",
+    "Support Level Design",
     "Communication avec des artistes",
     "UI/UX",
-  ],
-  hoverLearnings: [
-    "Gérer un projet de longue durée",
-    "Anticiper les risques et les aléas de production",
-    "Faire évoluer une idée personnelle en projet commun porté par toute une équipe",
-    "L'importance du visuel d'un jeu",
   ],
   introduction: [
     "IJANOO: Happy New Year! est mon projet de fin d'études. Il est actuellement en cours de développement sur le moteur de jeu Unity.",
     "Le projet a été sélectionné parmi 4 projets sur 17 pour être développé comme projet de fin d'études. Nous disposons d'une durée de production de 9 mois, avec une équipe composée de 4 Game Designers.",
-    "En tant que cheffe de projet, ce projet représente une nouvelle étape dans mon parcours : il s'agit d'un projet plus long, plus important en termes de production et particulièrement personnel puisqu'il est issu d'une idée originale que j'avais initialement imaginée.",
+    "Mon rôle de Co-Lead représente une nouvelle étape dans mon parcours : c'est un projet plus long, plus important en termes de production et particulièrement personnel, puisqu'il est né d'une idée que j'avais imaginée.",
     "Le projet étant encore en cours de production, les éléments présentés ici correspondent à son état actuel et à nos objectifs de production.",
   ],
   pitch: "IJANOO: Happy New Year! est un puzzle-platformer 2D où le joueur incarne IJANOO, un employé anonyme d'un immense centre de gestion électronique. À la veille du passage à l'an 2000, un mystérieux événement provoque une anomalie : IJANOO voit ses actions passées se rejouer sous forme d'échos. Le joueur doit alors exploiter ces échos comme des « clones » pour résoudre des énigmes environnementales, franchir des plateformes et traverser les différents pôles du centre. Son objectif : atteindre le Centre Général et réparer l'anomalie avant minuit.",
@@ -567,13 +568,13 @@ const IJANOO_DETAILS = {
     "L'anomalie qui se développe en IJANOO lui permet d'utiliser ses échos pour résoudre les énigmes. Chaque pôle lui permet également de développer une capacité supplémentaire.",
     "Le jeu repose ainsi sur la manipulation de compétences au service d'énigmes environnementales, le tout dans un univers unique et décalé. La narration apporte de la légèreté à l'expérience et accompagne le joueur jusqu'au dénouement de l'histoire.",
   ],
-  roleIntro: "Je suis cheffe de projet, lead Direction Artistique et UI/UX, et support au développement.",
+  roleIntro: "Je suis Co-Lead du projet, je pilote la direction artistique et l'UI/UX et j'apporte un soutien au Level Design.",
   projectManagement: "La gestion d'un projet de cette durée implique de nouvelles responsabilités, notamment la mise en place d'une méthode Agile avec un Gantt sur le long terme, la définition d'un scope précis et la gestion des risques et des aléas pouvant intervenir au cours de la production.",
   artDirection: [
     "Je m'occupe également de la direction artistique, ainsi que de la création des listes d'assets et de l'UI/UX, afin d'assurer une communication optimale avec les artistes et de maintenir une cohérence dans la production visuelle.",
     "La direction artistique représente un point important du projet. Je travaille donc également dans une démarche de communication avec les artistes afin de faire évoluer et concrétiser l'esthétique du jeu.",
   ],
-  developmentSupport: "Enfin, je suis en support au développement, aux côtés d'un Game Designer qui est le développeur principal, afin d'assurer une sécurité et une efficacité supplémentaires dans la production.",
+  levelDesignSupport: "Je suis aux côtés du Lead Level Designer pour concrétiser ses idées en papier directement sur le moteur de jeu : création des greyblocks, playtests et ajustements pour un level design optimal avant de faire la version finale et esthétique des niveaux.",
   productionIntro: "La durée de production de 9 mois représente un défi différent des workshops plus courts réalisés précédemment.",
   productionNeeds: [
     "Un planning à long terme",
@@ -584,19 +585,12 @@ const IJANOO_DETAILS = {
     "Une démarche avec les artistes pour développer l'esthétique du jeu",
   ],
   productionConclusion: "Cette organisation doit nous permettre de faire évoluer le projet tout en gardant une vision claire de ce qui est réalisable dans le temps imparti.",
-  learnings: [
-    "Ce projet me permet de mettre en pratique le travail de cheffe de projet sur une production de longue durée, notamment à travers des mises en situation proches d'une démarche professionnelle avec des clients.",
-    "J'apprends également l'importance de la gestion des risques et des aléas du projet, qui peuvent faire évoluer les priorités et nécessiter d'adapter la production. Il est nécessaire d'adapter le projet selon les autres rendus et événements de l'année.",
-    "Enfin, ce projet m'amène à travailler sur une problématique particulièrement importante pour moi : adapter un projet personnel à une vision commune.",
-    "Partir d'une idée issue de mon imagination implique de savoir accepter les nouvelles idées et les différentes visions apportées par les autres membres de l'équipe. Ces échanges permettent de faire évoluer le concept et de faire émerger de nouvelles idées auxquelles je n'aurais pas forcément pensé seule.",
-    "Comme le projet est en cours, je ne manquerai pas de compléter les nombreuses autres choses que je vais apprendre.",
-  ],
   team: [
     { role: "Game Designers", names: ["Julie Manceau", "Rose Roy", "Quentin Bres", "Maël Compin"] },
-    { role: "Artistes", names: ["Romane Paillat", "Léo Becker", "Célia Van Ingelgen", "Dorian Vilhet"] },
   ],
   gallery: [
     { src: ijanooMenu, alt: "Mockup du menu principal" },
+    { src: ijanooTitle, alt: "Titre du jeu", background: "#1c1a16" },
     { src: ijanooGameplay, alt: "Concept-Art de IJANOO dans le pôle Date et Heure — Crédits : Romane Paillat" },
     { src: ijanooHolidayCharacter, alt: "Concept de l'icône du jeu" },
     { src: ijanooCharacterSheet, alt: "Planche de conception du personnage IJANOO — Crédits : Léo Becker" },
@@ -735,11 +729,16 @@ const LIFE_CYCLE_DETAILS = {
   ],
   gallery: [
     { src: lifePoster, alt: "Affiche de LIFE CYCLE" },
+    { src: lifeCredits, alt: "Crédits" },
+    { src: lifeReincarnation, alt: "Réincarnation de l'entité de lumière" },
+    { src: lifeHumanExploration, alt: "Le joueur en humain découvrant la forêt" },
+    { src: lifeStalkers, alt: "Interaction entre 2 rôdeurs" },
+    { src: lifeSacredStone, alt: "Le joueur en loup face au rocher sacré" },
+    { src: lifeSwampSquirrel, alt: "Le joueur en écureuil dans les marécages" },
+    { src: lifeFleeingBear, alt: "Le joueur en ours fuyant les rôdeurs" },
     { src: lifeForestCharacter, alt: "Humain dans la forêt" },
     { src: lifeFormsLogo, alt: "Logo de LIFE CYCLE" },
     { src: lifeFormsWheel, alt: "Roue de réincarnation" },
-    { src: lifeRitual, alt: "Interaction entre deux chasseurs" },
-    { src: lifeRebirth, alt: "Réincarnation de l'entité de lumière" },
     { src: lifeLandscape, alt: "Zone du marécage" },
     { src: lifeForestView, alt: "Vue panoramique de la forêt" },
     { src: lifeRuins, alt: "Vue d'ensemble des ruines" },
@@ -764,7 +763,7 @@ const PROJECTS = [
     desc: "Le joueur gère des employés, traite des dossiers et cherche l'équilibre entre productivité, erreurs coûteuses et surcharge mentale.",
     challenge: "Créer une identité visuelle forte à quatre Game Designers, avec le moins possible d'intelligence artificielle, tout en conservant une interface mobile lisible.",
     result: "Un workshop Unity d'un mois réunissant Game Design, illustration, UI/UX et gestion de production.",
-    tags: ["Mobile", "Arcade", "Gestion", "Illustration", "UI/UX", "Game Design", "Unity"],
+    tags: ["Mobile", "Arcade", "Gestion", "Unity"],
     img: boulotLogo,
     tools: ["Unity", "Illustration", "UI/UX", "Kanban", "GDD"],
     details: BOULOT_DODO_DETAILS },
@@ -774,7 +773,7 @@ const PROJECTS = [
     desc: "Un patient hospitalisé doit retrouver la réalité en suivant les sons et les objets qui traversent ses hallucinations, tout en surveillant son oxygène.",
     challenge: "Créer deux perceptions complètes d'une même chambre, un guidage sonore spatial et une boucle de survie en seulement deux jours.",
     result: "Prix du meilleur Sound Design lors de la Global Game Jam 2026 organisée à Toulon.",
-    tags: ["Puzzle", "Survie", "Game Jam", "Prix du Sound Design", "Game Design", "Level Design", "Unity"],
+    tags: ["Puzzle", "Survie", "Game Jam", "Prix du Sound Design", "Unity"],
     img: happyLogo,
     tools: ["Unity", "Level Design", "UI/UX", "Intégration"],
     details: HAPPY_PLACE_DETAILS },
@@ -784,7 +783,7 @@ const PROJECTS = [
     desc: "Un puzzle-platformer 2D où les échos des actions passées deviennent des clones permettant de résoudre des énigmes environnementales.",
     challenge: "Piloter une production de 9 mois, fédérer une vision commune et anticiper les risques autour d'un projet personnel devenu collectif.",
     result: "Projet actuellement en cours de développement sur Unity.",
-    tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity", "Lead", "Direction Artistique", "UI/UX", "Game Design"],
+    tags: ["Projet en cours", "Puzzle-platformer", "2D", "Unity"],
     img: ijanooMenu,
     tools: ["Gestion de projet", "Direction artistique", "UI/UX", "Support développement"],
     details: IJANOO_DETAILS },
@@ -794,7 +793,7 @@ const PROJECTS = [
     desc: "Le joueur devient metteur en scène en assemblant et réparant des figurines en bois qui prennent vie lorsque le rideau s'ouvre.",
     challenge: "Coordonner les pôles Game Design et 3D, construire une arborescence de 12 fins et maintenir 60 FPS constants sur Meta Quest 3.",
     result: "Expérience exposée au festival MOBART le 3 juin 2026 et naissance de Gariguette Studio.",
-    tags: ["Réalité virtuelle", "Narratif", "Festival", "Scénario interactif", "Gestion de projet", "Communication", "Unity"],
+    tags: ["Réalité virtuelle", "Narratif", "Festival", "Scénario interactif", "Unity"],
     img: theatrePoster,
     tools: ["Unity", "Meta Quest 3", "Narrative Design", "Level Design"],
     details: THEATRE_DETAILS },
@@ -804,7 +803,7 @@ const PROJECTS = [
     desc: "Une entité de lumière apprend à maîtriser différentes formes animales et doit provoquer sa propre mort pour se réincarner dans celle dont elle a besoin.",
     challenge: "Concevoir les compétences animales, le système de réincarnation et un environnement final cohérent à partir du greybox.",
     result: "Une démo jouable réalisée en un mois par une équipe de 5 personnes.",
-    tags: ["Puzzle", "Unreal Engine", "Réincarnation", "Prototype", "Développement", "Gestion de production"],
+    tags: ["Puzzle", "Unreal Engine", "Réincarnation", "Prototype"],
     img: lifePoster,
     tools: ["Unreal Engine", "Blueprint", "Level Design", "Direction artistique", "GDD"],
     details: LIFE_CYCLE_DETAILS },
@@ -833,7 +832,7 @@ const ITCH_PAGES: Partial<Record<ProjectDetails["kind"], string>> = {
 
 function localizeDetails(details: ProjectDetails, language: Language): ProjectDetails {
   if (language === "fr") return details;
-  const gallery = (captions: string[]) => details.gallery.map((image, index) => ({ ...image, alt: captions[index] }));
+  const gallery = (captions: string[]) => details.gallery.map((image, index) => ({ ...image, alt: captions[index] ?? image.alt }));
   switch (details.kind) {
     case "waza": return { ...details, ...englishProjects.waza, gallery: gallery(englishProjects.waza.captions) };
     case "hub": return { ...details, ...englishProjects.hub, gallery: gallery(englishProjects.hub.captions) };
@@ -883,7 +882,7 @@ const HOBBIES = [
     hl: ["images, le son et le montage", "redécouvrir les souvenirs"],
   },
 ];
-const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Level design","UI/UX","Gestion de projet","Réflexions artistiques"];
+const SKILLS = ["System design","Équilibrage","Prototypage","Narration","Réflexions artistiques"];
 
 const TOOLS = [
   { label: "Unreal",      bg: "#1a1a1a", logo: unrealLogo,     invert: true  },
@@ -944,13 +943,14 @@ function UploadedDecos() {
 }
 
 function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
-  images: Array<{ src: string; alt: string }>;
+  images: Array<{ src: string; alt: string; background?: string }>;
   title: string;
   eyebrow: string;
   accent?: string;
 }) {
   const t = useTranslate();
   const [activeImage, setActiveImage] = useState(0);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const currentImage = images[activeImage];
   const showPrevious = () => setActiveImage(index => (index - 1 + images.length) % images.length);
   const showNext = () => setActiveImage(index => (index + 1) % images.length);
@@ -965,12 +965,20 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
 
       <figure className="rounded-3xl overflow-hidden p-3 md:p-4" style={{ background: "#f0ece2" }}>
         <div className="relative">
-          <img
-            src={currentImage.src}
-            alt={currentImage.alt}
-            className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
-            aria-live="polite"
-          />
+          {failedImages[currentImage.src] ? (
+            <div className="grid h-72 place-items-center rounded-2xl bg-[#e5ead8] px-16 text-center text-sm font-medium md:h-[430px]">
+              {t("Image indisponible")}
+            </div>
+          ) : (
+            <img
+              key={currentImage.src}
+              src={currentImage.src}
+              alt={currentImage.alt}
+              className="w-full h-72 md:h-[430px] object-contain rounded-2xl"
+              style={{ backgroundColor: currentImage.background }}
+              onError={() => setFailedImages(previous => ({ ...previous, [currentImage.src]: true }))}
+            />
+          )}
           <button
             type="button"
             onClick={showPrevious}
@@ -990,7 +998,7 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
             ›
           </button>
         </div>
-        <figcaption className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>{currentImage.alt}</figcaption>
+        <figcaption aria-live="polite" className="text-sm text-center px-3 pt-3 pb-1" style={{ color: "#5a5550" }}>{currentImage.alt}</figcaption>
       </figure>
 
       <div className="flex gap-2 overflow-x-auto py-3" aria-label={`${t("Miniatures")} — ${t(title)}`}>
@@ -1002,9 +1010,9 @@ function ProjectCarousel({ images, title, eyebrow, accent = "#5a7a40" }: {
             aria-label={`${t("Afficher")} — ${image.alt}`}
             aria-pressed={activeImage === index}
             className="flex-shrink-0 w-16 h-14 rounded-xl overflow-hidden transition-opacity"
-            style={{ border: activeImage === index ? `3px solid ${accent}` : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62 }}
+            style={{ border: activeImage === index ? `3px solid ${accent}` : "3px solid transparent", opacity: activeImage === index ? 1 : 0.62, backgroundColor: image.background }}
           >
-            <img src={image.src} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+            <img src={image.src} alt="" className={`w-full h-full ${image.background ? "object-contain" : "object-cover"}`} aria-hidden="true" />
           </button>
         ))}
       </div>
@@ -1399,9 +1407,9 @@ function IjanooProjectContent({ details }: {
         <div className="font-script text-lg mb-1" style={{ color: "#5d6f8a" }}><T>pilotage et vision</T></div>
         <h2 className="font-display text-3xl mb-3" style={{ color: "#1c1a16" }}><T>Mon rôle</T></h2>
         <p className="text-sm leading-relaxed mb-5" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.roleIntro} /></p>
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <div className="project-role-panel rounded-3xl p-5">
-            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}><T>Cheffe de projet</T></h3>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}>Co-Lead</h3>
             <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.projectManagement} /></p>
           </div>
           <div className="project-role-panel rounded-3xl p-5">
@@ -1413,8 +1421,8 @@ function IjanooProjectContent({ details }: {
             </div>
           </div>
           <div className="project-role-panel rounded-3xl p-5">
-            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}><T>Support au développement</T></h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.developmentSupport} /></p>
+            <h3 className="font-display text-xl mb-3" style={{ color: "#1c1a16" }}><T>Support au Level Design</T></h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.levelDesignSupport} /></p>
           </div>
         </div>
       </section>
@@ -1431,15 +1439,6 @@ function IjanooProjectContent({ details }: {
           ))}
         </div>
         <p className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={details.productionConclusion} /></p>
-      </section>
-
-      <section className="project-learning-block rounded-3xl p-6 md:p-8">
-        <h2 className="font-display text-3xl mb-4" style={{ color: "#1c1a16" }}><T>Ce que j'apprends</T></h2>
-        <div className="space-y-3">
-          {details.learnings.map(paragraph => (
-            <p key={paragraph} className="text-sm leading-relaxed" style={{ color: "#3a3830" }}><HighlightedProjectText text={paragraph} /></p>
-          ))}
-        </div>
       </section>
 
       <ProjectTeam groups={details.team} accent="#5d6f8a" />
@@ -1894,15 +1893,18 @@ function ProfilePage() {
           <div className="font-script mb-0.5" style={{ color: "#5a7a40", fontSize: "1rem" }}><T>mon parcours</T></div>
           <h2 className="font-display mb-3" style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)", color: "#1c1a16" }}><T>Envie d'en savoir plus ?</T></h2>
           <p className="text-sm mb-6 max-w-lg mx-auto" style={{ color: "#7a7570" }}><T>Retrouvez mon parcours, mes expériences et mes compétences dans mon CV complet.</T></p>
-          <a
-            href={language === "en" ? `${import.meta.env.BASE_URL}julie-manceau-cv-en.html` : cvPdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ background: "#3d5525", color: "#fff" }}
-          >
-            <T>Consulter mon CV</T> <span aria-hidden="true">→</span>
-          </a>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              { href: cvEnglish, label: "CV en anglais (PDF)" },
+              { href: cvFrench, label: "CV en français (PDF)" },
+            ].map(({ href, label }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+                style={{ background: "#3d5525", color: "#fff" }}>
+                <T>{label}</T> <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -2042,6 +2044,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                           ))}
                         </ul>
                       </div>
+                      {"hoverLearnings" in preview && (
                       <div>
                         <div className="font-script text-base mb-1.5" style={{ color: "#5a7a40" }}><T>Ce que j'ai appris</T></div>
                         <ul className="space-y-1">
@@ -2052,6 +2055,7 @@ function ProjetsPage({ onSelectProject, filter, setFilter }: {
                           ))}
                         </ul>
                       </div>
+                      )}
                     </div>
                     </div>
                   </div>
