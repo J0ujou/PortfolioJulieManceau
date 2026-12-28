@@ -1,5 +1,6 @@
 {
-  "description": "Explore Julie Manceau's intimate portfolio showcasing her game design projects, CV, and contact information, presented like a personal diary.",
+  "title": "Julie Manceau Portfolio",
+  "description": "Julie Manceau - Game Designer Portfolio",
   "robots": {
     "index": false
   },
